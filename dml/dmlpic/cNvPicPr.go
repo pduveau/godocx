@@ -4,8 +4,8 @@ import (
 	"encoding/xml"
 	"fmt"
 
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlprops"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlprops"
 )
 
 // Non-Visual Picture Drawing Properties

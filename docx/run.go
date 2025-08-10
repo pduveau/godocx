@@ -1,17 +1,20 @@
 package docx
 
 import (
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 type Run struct {
-	root *RootDoc    // root is the root document to which this run belongs.
-	ct   *ctypes.Run // ct is the underlying run element from the wml/ctypes package.
+	//root *RootDoc    // root is the root document to which this run belongs.
+	ct *ctypes.Run // ct is the underlying run element from the wml/ctypes package.
 }
 
-func newRun(root *RootDoc, ct *ctypes.Run) *Run {
-	return &Run{root: root, ct: ct}
+func newRun(_ *RootDoc, ct *ctypes.Run) *Run {
+	return &Run{
+		//root: root,
+		ct: ct,
+	}
 }
 
 // getProp returns the run properties. If not initialized, it creates and returns a new instance.

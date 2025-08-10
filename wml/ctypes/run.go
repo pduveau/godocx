@@ -3,9 +3,9 @@ package ctypes
 import (
 	"encoding/xml"
 
-	"github.com/mrlijnden/godocx/dml"
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/dml"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // A Run is part of a paragraph that has its own style. It could be
@@ -315,4 +315,12 @@ func (r *Run) MarshalChild(e *xml.Encoder) error {
 		}
 	}
 	return nil
+}
+
+func (r *Run) getText() string {
+	s := ""
+	for _, v := range r.Children {
+		s += v.Text.Text
+	}
+	return s
 }

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlst"
-	"github.com/mrlijnden/godocx/internal"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/internal"
 )
 
 func TestWrapSquare_MarshalXML(t *testing.T) {

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlprops"
-	"github.com/mrlijnden/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlprops"
+	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestMarshalNonVisualPicProp(t *testing.T) {

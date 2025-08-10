@@ -4,7 +4,7 @@ import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/mrlijnden/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestMarshalPoistionH(t *testing.T) {

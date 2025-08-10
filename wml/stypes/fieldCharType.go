@@ -23,7 +23,7 @@ func FieldCharTypeFromStr(value string) (FieldCharType, error) {
 	case "end":
 		return FieldCharTypeEnd, nil
 	default:
-		return "", errors.New("Invalid FieldCharType value")
+		return "", errors.New("invalid FieldCharType value")
 	}
 }
 

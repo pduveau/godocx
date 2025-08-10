@@ -71,6 +71,10 @@ func ThemeColorFromStr(value string) (ThemeColor, error) {
 	}
 }
 
+func NewThemeColor(value ThemeColor) *ThemeColor {
+	return &value
+}
+
 // UnmarshalXMLAttr unmarshals an XML attribute into a ThemeColor.
 func (t *ThemeColor) UnmarshalXMLAttr(attr xml.Attr) error {
 	val, err := ThemeColorFromStr(attr.Value)

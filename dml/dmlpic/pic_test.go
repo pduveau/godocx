@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlprops"
-	"github.com/mrlijnden/godocx/dml/dmlst"
-	"github.com/mrlijnden/godocx/dml/shapes"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlprops"
+	"github.com/pduveau/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/dml/shapes"
 )
 
 func TestPicMarshalXML(t *testing.T) {

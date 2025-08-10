@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/common/units"
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/geom"
-	"github.com/mrlijnden/godocx/dml/shapes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/common/units"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/geom"
+	"github.com/pduveau/godocx/dml/shapes"
 )
 
 type Pic struct {

@@ -50,3 +50,7 @@ func (d *OnOff) UnmarshalXMLAttr(attr xml.Attr) error {
 	return nil
 
 }
+
+func NewOnOff(value OnOff) *OnOff {
+	return &value
+}

@@ -2,9 +2,10 @@ package docx
 
 import (
 	"encoding/xml"
+	"fmt"
 
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 type Table struct {
@@ -87,9 +88,6 @@ func NewTable(root *RootDoc) *Table {
 //   cell := row.AddCell()
 //   cell.AddParagraph("Hello, World!")
 //
-// Parameters:
-//   - rd: A pointer to the RootDoc instance.
-//
 // Returns:
 //   - *elements.Table: A pointer to the newly added table.
 
@@ -127,15 +125,13 @@ func (t *Table) AddRow() *Row {
 	return &row
 }
 
-func (t *Table) ensureProp() {
-}
-
 // Indent sets the indent width for the table.
 //
 // Parameters:
 //   - indent: An integer specifying the indent width
-func (t *Table) Indent(indent int) {
+func (t *Table) Indent(indent int) *Table {
 	t.ct.TableProp.Indent = ctypes.NewTableWidth(indent, stypes.TableWidthAuto)
+	return t
 }
 
 // Style sets the style for the table.
@@ -183,8 +179,48 @@ func (t *Table) Indent(indent int) {
 //
 // Parameters:
 //   - value: A string representing the style value. It should match a valid table style defined in the WordprocessingML specification.
-func (t *Table) Style(value string) {
+type t_TABLE_STYLE_OPTION int
+
+const (
+	TABLE_STYLE_OPTION_FIRST_ROW       t_TABLE_STYLE_OPTION = 0x0020
+	TABLE_STYLE_OPTION_LAST_ROW        t_TABLE_STYLE_OPTION = 0x0040
+	TABLE_STYLE_OPTION_FIRST_COLUMN    t_TABLE_STYLE_OPTION = 0x0080
+	TABLE_STYLE_OPTION_LAST_COLUMN     t_TABLE_STYLE_OPTION = 0x0100
+	TABLE_STYLE_OPTION_HORIZONTAL_BAND t_TABLE_STYLE_OPTION = 0x0200
+	TABLE_STYLE_OPTION_VERTICAL_BAND   t_TABLE_STYLE_OPTION = 0x0400
+)
+
+var v_TABLE_STYLE_OPT []t_TABLE_STYLE_OPTION = []t_TABLE_STYLE_OPTION{
+	TABLE_STYLE_OPTION_FIRST_ROW, TABLE_STYLE_OPTION_LAST_ROW, TABLE_STYLE_OPTION_FIRST_COLUMN,
+	TABLE_STYLE_OPTION_LAST_COLUMN, TABLE_STYLE_OPTION_HORIZONTAL_BAND, TABLE_STYLE_OPTION_VERTICAL_BAND,
+}
+
+func (t *Table) Style(value string, option t_TABLE_STYLE_OPTION) *Table {
 	t.ct.TableProp.Style = ctypes.NewCTString(value)
+	b := option ^ (TABLE_STYLE_OPTION_HORIZONTAL_BAND | TABLE_STYLE_OPTION_VERTICAL_BAND)
+
+	look := ctypes.DefaultTableLook()
+	look.Val = fmt.Sprintf("%04X", b)
+	for _, opt := range v_TABLE_STYLE_OPT {
+		switch option & opt {
+		case TABLE_STYLE_OPTION_FIRST_ROW:
+			look.FirstRow = 1
+		case TABLE_STYLE_OPTION_FIRST_COLUMN:
+			look.FirstCol = 1
+		case TABLE_STYLE_OPTION_LAST_ROW:
+			look.LastRow = 1
+		case TABLE_STYLE_OPTION_LAST_COLUMN:
+			look.LastCol = 1
+		case TABLE_STYLE_OPTION_HORIZONTAL_BAND:
+			look.NoHBand = 0
+		case TABLE_STYLE_OPTION_VERTICAL_BAND:
+			look.NoVBand = 0
+		}
+	}
+
+	t.ct.TableProp.Look = look
+	t.ct.SetConfStyle()
+	return t
 }
 
 // Row Wrapper

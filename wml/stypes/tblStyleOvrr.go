@@ -56,6 +56,10 @@ func TblStyleOverrideTypeFromStr(value string) (TblStyleOverrideType, error) {
 	}
 }
 
+func NewTblStyleOverrideType(value TblStyleOverrideType) *TblStyleOverrideType {
+	return &value
+}
+
 func (t *TblStyleOverrideType) UnmarshalXMLAttr(attr xml.Attr) error {
 	val, err := TblStyleOverrideTypeFromStr(attr.Value)
 	if err != nil {

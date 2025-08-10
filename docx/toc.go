@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/mrlijnden/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 // TOC represents a Table of Contents in a document

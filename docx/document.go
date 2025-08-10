@@ -2,9 +2,10 @@ package docx
 
 import (
 	"encoding/xml"
+	"regexp"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 var docAttrs = map[string]string{
@@ -124,4 +125,119 @@ func (rd *RootDoc) AddPageBreak() *Paragraph {
 	p.AddRun().AddBreak(internal.ToPtr(stypes.BreakTypePage))
 
 	return p
+}
+
+// FindParagraphIndex find a the first paragraph matching a regexp.
+//
+// Returns:
+//   - the position of the first match is the children (-1 if not found).
+//   - the sub match strings see regexp.FindStringSubmatch() for details
+//
+// Example:
+//
+//  re := regexp.MustCompile("^[(.*)]$")
+//	document := godocx.OpenDocument(path)
+//	position, matches := document.FindParagraphIndex(re)
+//  if position > -1 {
+//       some code ...
+//  }
+
+func (rd *RootDoc) FindParagraphIndex(filter *regexp.Regexp) (int, []string) {
+	for i, item := range rd.Document.Body.Children {
+		if item.Para != nil {
+			ok, sub := item.Para.ct.Match(filter)
+			if ok {
+				return i, sub
+			}
+		}
+	}
+	return -1, []string{}
+}
+
+type DocumentFragment struct {
+	_children []DocumentChild
+}
+
+func NewDocumentFragment() *DocumentFragment {
+	return &DocumentFragment{
+		_children: make([]DocumentChild, 0, 64),
+	}
+}
+
+func (df *DocumentFragment) AddParagraph(p *FreeParagraph) {
+	df._children = append(df._children, DocumentChild{
+		Para: p._paragraph,
+	})
+}
+
+func (df *DocumentFragment) AddTable(t *FreeTable) {
+	df._children = append(df._children, DocumentChild{
+		Table: t._table,
+	})
+}
+
+// InsertAt insert FreeParagrap or FreeTables at a given position.
+// if position is < 0 or larger then the document Items array then the item(s) are appended at the end
+// return the position to the next item after insertion or -1 if nothing inserted
+func (rd *RootDoc) InsertAt(position int, fragment *DocumentFragment) int {
+	if len(fragment._children) == 0 {
+		return -1
+	}
+	for i := range fragment._children {
+		if fragment._children[i].Para != nil {
+			fragment._children[i].Para.root = rd
+		}
+		if fragment._children[0].Table != nil {
+			fragment._children[0].Table.root = rd
+		}
+	}
+	if position < 0 || position >= len(rd.Document.Body.Children) {
+		rd.Document.Body.Children = append(rd.Document.Body.Children, fragment._children...)
+		return len(rd.Document.Body.Children)
+	}
+	var start []DocumentChild = make([]DocumentChild, position, len(rd.Document.Body.Children)+len(fragment._children))
+
+	if position > 0 {
+		copy(start, rd.Document.Body.Children[:position])
+	}
+	start = append(start, fragment._children...)
+	l := len(start)
+	rd.Document.Body.Children = append(start, rd.Document.Body.Children[position:]...)
+	return l
+}
+
+// replace at position and length with indepent item(s).
+// if position is < 0 or larger then the document Items array then the item(s) are appended at the end
+// return the position to the next item after insertion or -1 if nothing inserted
+func (rd *RootDoc) ReplaceAt(position, length int, fragment *DocumentFragment) int {
+	if len(fragment._children) == 0 {
+		return -1
+	}
+	for i := range fragment._children {
+		if fragment._children[i].Para != nil {
+			fragment._children[i].Para.root = rd
+		}
+		if fragment._children[0].Table != nil {
+			fragment._children[0].Table.root = rd
+		}
+	}
+	if position < 0 || position >= len(rd.Document.Body.Children) {
+		rd.Document.Body.Children = append(rd.Document.Body.Children, fragment._children...)
+		return len(rd.Document.Body.Children)
+	}
+
+	var start []DocumentChild = make([]DocumentChild, position, len(rd.Document.Body.Children)+len(fragment._children))
+
+	if position > 0 {
+		copy(start, rd.Document.Body.Children[:position])
+	}
+	start = append(start, fragment._children...)
+	l := len(start)
+
+	if position+length < len(rd.Document.Body.Children) {
+		rd.Document.Body.Children = append(start, rd.Document.Body.Children[(position+length):]...)
+	} else {
+		rd.Document.Body.Children = start
+	}
+	return l
 }

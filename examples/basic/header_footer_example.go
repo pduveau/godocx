@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/mrlijnden/godocx"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func main() {

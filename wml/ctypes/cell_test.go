@@ -5,8 +5,8 @@ import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCell_MarshalXML(t *testing.T) {
@@ -104,7 +104,7 @@ func TestCellUnmarshalXML(t *testing.T) {
 	if cell.Property == nil {
 		t.Fatal("cell.Property should not be nil")
 	}
-	if cell.Property.CnfStyle == nil {
+	if cell.Property.ConfStyle == nil {
 		t.Fatal("cell.Property.CnfStyle should not be nil")
 	}
 	if cell.Property.Width == nil {

@@ -19,6 +19,15 @@ type Table struct {
 	RowContents []RowContent
 
 	//4.2 TODO: Remaining choices
+	confStyle struct {
+		firstRow *ConfStyle
+		firstCol *ConfStyle
+		lastRow  *ConfStyle
+		lastCol  *ConfStyle
+		oddHBand *ConfStyle
+		oddVBand *ConfStyle
+		none     *ConfStyle
+	}
 }
 
 func DefaultTable() *Table {
@@ -26,6 +35,101 @@ func DefaultTable() *Table {
 }
 
 func (t Table) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+
+	oddH := 0
+	if t.confStyle.firstRow != nil {
+		oddH = 1
+	}
+	oddV := 0
+	if t.confStyle.firstCol != nil {
+		oddV = 1
+	}
+
+	for i, r := range t.RowContents {
+		if t.confStyle.oddHBand != nil {
+			if i%2 == oddH {
+				r.Row.Property.ConfStyle = t.confStyle.oddHBand
+			}
+		}
+
+		if len(r.Row.Contents) > 0 {
+			ov := 0
+
+			for j, c := range r.Row.Contents {
+
+				var cs *ConfStyle = nil
+
+				// vertical band management first in order to be overwritten later
+				// ov is the odd vertical position with span applied
+				if t.confStyle.oddVBand != nil && ov%2 == oddV {
+					cs = t.confStyle.oddVBand
+				}
+				if c.Cell.Property.GridSpan != nil {
+					ov += c.Cell.Property.GridSpan.Val
+				} else {
+					ov++
+				}
+
+				fc_lc := false
+
+				lc := len(r.Row.Contents)
+				if t.confStyle.lastCol != nil {
+					lc--
+					fc_lc = true
+				}
+
+				fc := -1
+				if t.confStyle.firstCol != nil {
+					fc = 0
+					fc_lc = true
+				}
+
+				if j == fc {
+					cs = t.confStyle.firstCol
+				} else {
+					if j < lc {
+						if fc_lc {
+							for _, p := range c.Cell.Contents {
+								if p.Paragraph != nil {
+									if p.Paragraph.Property == nil {
+										p.Paragraph.Property = &ParagraphProp{}
+									}
+									if i%2 == oddH {
+										p.Paragraph.Property.ConfStyle = t.confStyle.oddHBand
+									} else {
+										p.Paragraph.Property.ConfStyle = t.confStyle.none
+									}
+								}
+							}
+						}
+					} else {
+						cs = t.confStyle.lastCol
+					}
+				}
+
+				if cs != nil {
+					if c.Cell.Property == nil {
+						c.Cell.Property = &CellProperty{}
+					}
+					c.Cell.Property.ConfStyle = cs
+				}
+			}
+		}
+		if t.confStyle.lastRow != nil {
+			lr := len(t.RowContents) - 1
+			if t.RowContents[lr].Row.Property == nil {
+				t.RowContents[lr].Row.Property = &RowProperty{}
+			}
+			t.RowContents[lr].Row.Property.ConfStyle = t.confStyle.lastRow
+		}
+		if t.confStyle.firstRow != nil {
+			if t.RowContents[0].Row.Property == nil {
+				t.RowContents[0].Row.Property = &RowProperty{}
+			}
+			t.RowContents[0].Row.Property.ConfStyle = t.confStyle.firstRow
+		}
+	}
+
 	start.Name.Local = "w:tbl"
 
 	err = e.EncodeToken(start)
@@ -108,4 +212,47 @@ loop:
 	}
 
 	return nil
+}
+
+func (t *Table) SetConfStyle() {
+	g := t.TableProp.Look
+	if g.FirstRow == 1 {
+		t.confStyle.firstRow = &ConfStyle{
+			Val:      "100000000000",
+			FirstRow: 1,
+		}
+	}
+	if g.LastRow == 1 {
+		t.confStyle.lastRow = &ConfStyle{
+			Val:     "010000000000",
+			LastRow: 1,
+		}
+	}
+	if g.FirstCol == 1 {
+		t.confStyle.firstCol = &ConfStyle{
+			Val:      "001000000000",
+			FirstCol: 1,
+		}
+	}
+	if g.LastCol == 1 {
+		t.confStyle.lastCol = &ConfStyle{
+			Val:     "000100000000",
+			LastCol: 1,
+		}
+	}
+	if g.NoHBand == 0 {
+		t.confStyle.oddHBand = &ConfStyle{
+			Val:      "000000100000",
+			OddHBand: 1,
+		}
+	}
+	if g.NoVBand == 0 {
+		t.confStyle.oddVBand = &ConfStyle{
+			Val:      "000010000000",
+			OddVBand: 1,
+		}
+	}
+	t.confStyle.none = &ConfStyle{
+		Val: "000000000000",
+	}
 }

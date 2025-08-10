@@ -19,3 +19,15 @@ const (
 	ColorIndexWhite       = "white"
 	ColorIndexYellow      = "yellow"
 )
+
+func NewString(value string) *string {
+	return &value
+}
+
+func NewUint64(value uint64) *uint64 {
+	return &value
+}
+
+func NewInt(value int) *int {
+	return &value
+}

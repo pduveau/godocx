@@ -36,3 +36,7 @@ func (d *LineSpacingRule) UnmarshalXMLAttr(attr xml.Attr) error {
 
 	return nil
 }
+
+func NewLineSpacingRule(value LineSpacingRule) *LineSpacingRule {
+	return &value
+}

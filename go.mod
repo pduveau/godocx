@@ -1,4 +1,4 @@
-module github.com/mrlijnden/godocx
+module github.com/pduveau/godocx
 
 go 1.18
 

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestDocument_MarshalXML(t *testing.T) {

@@ -4,12 +4,12 @@ import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlpic"
-	"github.com/mrlijnden/godocx/dml/dmlprops"
-	"github.com/mrlijnden/godocx/dml/dmlst"
-	"github.com/mrlijnden/godocx/dml/shapes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlpic"
+	"github.com/pduveau/godocx/dml/dmlprops"
+	"github.com/pduveau/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/dml/shapes"
 )
 
 func TestMarshalGraphic(t *testing.T) {

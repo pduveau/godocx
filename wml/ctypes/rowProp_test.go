@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestRowProperty_MarshalXML(t *testing.T) {
@@ -20,12 +20,12 @@ func TestRowProperty_MarshalXML(t *testing.T) {
 		{
 			name: "Only Cnf populated",
 			input: RowProperty{
-				Cnf: &CTString{
+				ConfStyle: &ConfStyle{
 					Val: "cnfval",
 				},
 			},
 			expectFail:  false,
-			expectedXML: `<w:trPr><w:cnfStyle w:val="cnfval"></w:cnfStyle></w:trPr>`,
+			expectedXML: `<w:trPr><w:cnfStyle w:val="cnfval" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:oddVBand="0" w:evenVBand="0" w:oddHBand="0" w:evenHBand="0" w:firstRowFirstColumn="0" w:firstRowLastColumn="0" w:lastRowFirstColumn="0" w:lastRowLastColumn="0"></w:cnfStyle></w:trPr>`,
 		},
 		{
 			name: "Only DivId populated",
@@ -38,8 +38,20 @@ func TestRowProperty_MarshalXML(t *testing.T) {
 		{
 			name: "All fields populated",
 			input: RowProperty{
-				Cnf: &CTString{
-					Val: "cnftest",
+				ConfStyle: &ConfStyle{
+					Val:              "cnftest",
+					FirstRow:         1,
+					LastRow:          1,
+					FirstCol:         1,
+					LastCol:          1,
+					OddVBand:         1,
+					EvenVBand:        1,
+					OddHBand:         1,
+					EvenHBand:        1,
+					FirstRowFirstCol: 1,
+					FirstRowLastCol:  1,
+					LastRowFirstCol:  1,
+					LastRowLastCol:   1,
 				},
 				DivId:       &DecimalNum{},
 				GridBefore:  &DecimalNum{},
@@ -60,7 +72,7 @@ func TestRowProperty_MarshalXML(t *testing.T) {
 				},
 			},
 			expectFail:  false,
-			expectedXML: `<w:trPr><w:cnfStyle w:val="cnftest"></w:cnfStyle><w:divId w:val="0"></w:divId><w:gridBefore w:val="0"></w:gridBefore><w:gridAfter w:val="0"></w:gridAfter><w:tblWBefore w:w="500" w:type="pct"></w:tblWBefore><w:tblWAfter w:w="300" w:type="dxa"></w:tblWAfter><w:cantSplit w:val="true"></w:cantSplit><w:trHeight w:val="500" w:hRule="atLeast"></w:trHeight><w:tblHeader w:val="true"></w:tblHeader><w:tblCellSpacing w:w="100" w:type="dxa"></w:tblCellSpacing><w:jc w:val="center"></w:jc><w:hidden w:val="false"></w:hidden></w:trPr>`,
+			expectedXML: `<w:trPr><w:cnfStyle w:val="cnftest" w:firstRow="1" w:lastRow="1" w:firstColumn="1" w:lastColumn="1" w:oddVBand="1" w:evenVBand="1" w:oddHBand="1" w:evenHBand="1" w:firstRowFirstColumn="1" w:firstRowLastColumn="1" w:lastRowFirstColumn="1" w:lastRowLastColumn="1"></w:cnfStyle><w:divId w:val="0"></w:divId><w:gridBefore w:val="0"></w:gridBefore><w:gridAfter w:val="0"></w:gridAfter><w:tblWBefore w:w="500" w:type="pct"></w:tblWBefore><w:tblWAfter w:w="300" w:type="dxa"></w:tblWAfter><w:cantSplit w:val="true"></w:cantSplit><w:trHeight w:val="500" w:hRule="atLeast"></w:trHeight><w:tblHeader w:val="true"></w:tblHeader><w:tblCellSpacing w:w="100" w:type="dxa"></w:tblCellSpacing><w:jc w:val="center"></w:jc><w:hidden w:val="false"></w:hidden></w:trPr>`,
 		},
 	}
 
@@ -108,11 +120,36 @@ func TestRowProperty_UnmarshalXML(t *testing.T) {
 		{
 			name: "Only Cnf populated",
 			inputXML: `<w:trPr>
-						<w:cnfStyle val="cnftest"></w:cnfStyle>
+						<w:cnfStyle val="cnftest" 
+							w:firstRow="1" 
+							w:lastRow="1" 
+							w:firstColumn="1" 
+							w:lastColumn="1" 
+							w:oddVBand="1" 
+							w:evenVBand="1" 
+							w:oddHBand="1" 
+							w:evenHBand="1" 
+							w:firstRowFirstColumn="1" 
+							w:firstRowLastColumn="1" 
+							w:lastRowFirstColumn="1" 
+							w:lastRowLastColumn="1">
+						</w:cnfStyle>
 					   </w:trPr>`,
 			expected: RowProperty{
-				Cnf: &CTString{
-					Val: "cnftest",
+				ConfStyle: &ConfStyle{
+					Val:              "cnftest",
+					FirstRow:         1,
+					LastRow:          1,
+					FirstCol:         1,
+					LastCol:          1,
+					OddVBand:         1,
+					EvenVBand:        1,
+					OddHBand:         1,
+					EvenHBand:        1,
+					FirstRowFirstCol: 1,
+					FirstRowLastCol:  1,
+					LastRowFirstCol:  1,
+					LastRowLastCol:   1,
 				},
 			},
 		},
@@ -128,7 +165,20 @@ func TestRowProperty_UnmarshalXML(t *testing.T) {
 		{
 			name: "All fields populated",
 			inputXML: `<w:trPr>
-						<w:cnfStyle val="cnftest"></w:cnfStyle>
+						<w:cnfStyle val="cnftest"
+ 							w:firstRow="1" 
+							w:lastRow="1" 
+							w:firstColumn="1" 
+							w:lastColumn="1" 
+							w:oddVBand="1" 
+							w:evenVBand="1" 
+							w:oddHBand="1" 
+							w:evenHBand="1" 
+							w:firstRowFirstColumn="1" 
+							w:firstRowLastColumn="1" 
+							w:lastRowFirstColumn="1" 
+							w:lastRowLastColumn="1">
+						</w:cnfStyle>
 						<w:divId></w:divId>
 						<w:gridBefore>2</w:gridBefore>
 						<w:gridAfter>3</w:gridAfter>
@@ -142,8 +192,20 @@ func TestRowProperty_UnmarshalXML(t *testing.T) {
 						<w:hidden w:val="off"></w:hidden>
 					   </w:trPr>`,
 			expected: RowProperty{
-				Cnf: &CTString{
-					Val: "cnftest",
+				ConfStyle: &ConfStyle{
+					Val:              "cnftest",
+					FirstRow:         1,
+					LastRow:          1,
+					FirstCol:         1,
+					LastCol:          1,
+					OddVBand:         1,
+					EvenVBand:        1,
+					OddHBand:         1,
+					EvenHBand:        1,
+					FirstRowFirstCol: 1,
+					FirstRowLastCol:  1,
+					LastRowFirstCol:  1,
+					LastRowLastCol:   1,
 				},
 				DivId:       &DecimalNum{},
 				GridBefore:  &DecimalNum{Val: 2},
@@ -196,7 +258,7 @@ func TestRowProperty_UnmarshalXML(t *testing.T) {
 func compareRowProperty(a, b RowProperty) error {
 
 	// Compare Cnf fields
-	if err := internal.ComparePtr("Cnf", a.Cnf, b.Cnf); err != nil {
+	if err := internal.ComparePtr("ConfType", a.ConfStyle, b.ConfStyle); err != nil {
 		return err
 	}
 

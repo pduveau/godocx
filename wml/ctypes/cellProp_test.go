@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCellProperty_MarshalXML(t *testing.T) {
@@ -37,7 +37,7 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 		{
 			name: "With All Fields",
 			input: CellProperty{
-				CnfStyle:      &CTString{Val: "TestCnfStyle"},
+				//				ConfStyle:     see Row test
 				Width:         NewTableWidth(100, stypes.TableWidthDxa),
 				GridSpan:      &DecimalNum{Val: 2},
 				HMerge:        NewGenOptStrVal(stypes.MergeCellContinue),
@@ -53,7 +53,6 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 				PrChange:      &TCPrChange{ID: 1, Author: "Author", Date: nil},
 			},
 			expected: `<w:tcPr>` +
-				`<w:cnfStyle w:val="TestCnfStyle"></w:cnfStyle>` +
 				`<w:tcW w:w="100" w:type="dxa"></w:tcW>` +
 				`<w:gridSpan w:val="2"></w:gridSpan>` +
 				`<w:hMerge w:val="continue"></w:hMerge>` +
@@ -142,7 +141,7 @@ func TestCellProperty_UnmarshalXML(t *testing.T) {
 				`<w:tcPrChange w:id="1" w:author="Author"><w:tcPr></w:tcPr></w:tcPrChange>` +
 				`</w:tcPr>`,
 			expected: CellProperty{
-				CnfStyle:      &CTString{Val: "TestCnfStyle"},
+				ConfStyle:     &ConfStyle{Val: "TestCnfStyle"},
 				Width:         NewTableWidth(100, stypes.TableWidthDxa),
 				GridSpan:      &DecimalNum{Val: 2},
 				HMerge:        NewGenOptStrVal(stypes.MergeCellContinue),
@@ -192,7 +191,7 @@ func TestCellProperty_UnmarshalXML(t *testing.T) {
 
 // Helper function to compare CellProperty structs
 func compareCellProperties(a, b CellProperty) error {
-	if err := internal.ComparePtr("CnfStyle", a.CnfStyle, b.CnfStyle); err != nil {
+	if err := internal.ComparePtr("CnfStyle", a.ConfStyle, b.ConfStyle); err != nil {
 		return err
 	}
 	if err := internal.ComparePtr("Width", a.Width, b.Width); err != nil {

@@ -1,8 +1,8 @@
 package docx
 
 import (
-	"github.com/mrlijnden/godocx/common/units"
-	"github.com/mrlijnden/godocx/dml"
+	"github.com/pduveau/godocx/common/units"
+	"github.com/pduveau/godocx/dml"
 )
 
 type PicMeta struct {

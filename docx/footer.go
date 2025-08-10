@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 var footerAttrs = map[string]string{
@@ -19,12 +19,12 @@ var footerAttrs = map[string]string{
 type Footer struct {
 	Root     *RootDoc
 	Children []DocumentChild
-	rID      int
+	//rID      int
 	filename string
 }
 
 // NewFooter creates a new footer instance
-func NewFooter(root *RootDoc, filename string) *Footer {
+func (root *RootDoc) NewFooter(filename string) *Footer {
 	return &Footer{
 		Root:     root,
 		filename: filename,
@@ -88,7 +88,7 @@ func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *Footer {
 	filename := fmt.Sprintf("word/footer%d.xml", footerCount)
 
 	// Create footer instance
-	footer := NewFooter(rd, filename)
+	footer := rd.NewFooter(filename)
 
 	// Add relationship to document
 	rID := rd.Document.addRelation(constants.SourceRelationshipFooter, "footer"+strconv.Itoa(footerCount)+".xml")

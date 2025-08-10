@@ -4,7 +4,7 @@ import (
 	"encoding/xml"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // This element specifies the set of table-wide properties applied to the current table. These properties affect the appearance of all rows and cells within the parent table, but may be overridden by individual table-level exception, row, and cell level properties as defined by each TableProp.
@@ -93,7 +93,7 @@ type TableProp struct {
 	CellMargin *CellMargins `xml:"tblCellMar,omitempty"`
 
 	// 15. Table Style Conditional Formatting Settings
-	TableLook *CTString `xml:"tblLook,omitempty"`
+	Look *TableLook `xml:"tblLook,omitempty"`
 
 	//16. Revision Information for Table Properties
 	PrChange *TblPrChange `xml:"tblPrChange,omitempty"`
@@ -238,8 +238,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 15. TableLook
-	if t.TableLook != nil {
-		if err = t.TableLook.MarshalXML(e, xml.StartElement{
+	if t.Look != nil {
+		if err = t.Look.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblLook"},
 		}); err != nil {
 			return err

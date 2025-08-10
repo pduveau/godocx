@@ -7,10 +7,10 @@ import (
 	"path"
 	"strings"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/docx"
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/docx"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 // ReadFromZip reads files from a zip archive.

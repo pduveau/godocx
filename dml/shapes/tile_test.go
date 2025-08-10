@@ -4,8 +4,8 @@ import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/mrlijnden/godocx/dml/dmlst"
-	"github.com/mrlijnden/godocx/internal"
+	"github.com/pduveau/godocx/dml/dmlst"
+	"github.com/pduveau/godocx/internal"
 )
 
 func TestTile_MarshalXML(t *testing.T) {

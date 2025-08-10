@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
+	"github.com/pduveau/godocx/internal"
 )
 
 func TestSym_MarshalXML(t *testing.T) {

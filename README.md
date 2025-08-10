@@ -1,7 +1,7 @@
 # Godocx
 
-[![Go CI](https://github.com/gomutex/godocx/actions/workflows/go.yml/badge.svg)](https://github.com/gomutex/godocx/actions/workflows/go.yml) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/gomutex/godocx) [![Go Reference](https://pkg.go.dev/badge/github.com/mrlijnden/godocx.svg)](https://pkg.go.dev/github.com/mrlijnden/godocx)
- [![Go Report Card](https://goreportcard.com/badge/github.com/mrlijnden/godocx)](https://goreportcard.com/report/github.com/mrlijnden/godocx) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Go CI](https://github.com/gomutex/godocx/actions/workflows/go.yml/badge.svg)](https://github.com/gomutex/godocx/actions/workflows/go.yml) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/gomutex/godocx) [![Go Reference](https://pkg.go.dev/badge/github.com/pduveau/godocx.svg)](https://pkg.go.dev/github.com/pduveau/godocx)
+ [![Go Report Card](https://goreportcard.com/badge/github.com/pduveau/godocx)](https://goreportcard.com/report/github.com/pduveau/godocx) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 
 <p align="center"><img width="650" src="./godocx.png" alt="Godocx logo"></p>
@@ -11,7 +11,7 @@ Godocx is a library written in pure Go providing a set of functions that allow y
 
 This library needs Go version 1.18 or later. The usage documentation for the godocx can be accessed via the [Godocx Documentation Page](https://gomutex.github.io/godocx). 
 
-In depth, go docs can be seen using go's built-in documentation tool, or online at [go.dev](https://pkg.go.dev/github.com/mrlijnden/godocx). Please refer the [subpackage docx](https://pkg.go.dev/github.com/mrlijnden/godocx/docx) for the list of functions that can be used.
+In depth, go docs can be seen using go's built-in documentation tool, or online at [go.dev](https://pkg.go.dev/github.com/pduveau/godocx). Please refer the [subpackage docx](https://pkg.go.dev/github.com/pduveau/godocx/docx) for the list of functions that can be used.
 
 ## 🆕 What's New in This Fork
 
@@ -29,8 +29,8 @@ package main
 
 import (
     "log"
-    "github.com/mrlijnden/godocx"
-    "github.com/mrlijnden/godocx/wml/stypes"
+    "github.com/pduveau/godocx"
+    "github.com/pduveau/godocx/wml/stypes"
 )
 
 func main() {
@@ -62,7 +62,7 @@ package main
 
 import (
     "log"
-    "github.com/mrlijnden/godocx"
+    "github.com/pduveau/godocx"
 )
 
 func main() {
@@ -101,7 +101,7 @@ Here's a simple example of how you can use Godocx to create and modify DOCX docu
 ## Installation
 Use the godocx in your project
 ```bash
-go get github.com/mrlijnden/godocx
+go get github.com/pduveau/godocx
 ```
 
 
@@ -124,7 +124,7 @@ package main
 import (
 	"log"
 
-	"github.com/mrlijnden/godocx"
+	"github.com/pduveau/godocx"
 )
 
 func main() {

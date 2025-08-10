@@ -5,7 +5,7 @@ import (
 	"encoding/xml"
 	"io"
 
-	"github.com/mrlijnden/godocx/common/constants"
+	"github.com/pduveau/godocx/common/constants"
 )
 
 // CoreProperties represents the core properties of a document, such as title, creator, and version.
@@ -47,28 +47,28 @@ type sourceCoreProps struct {
 }
 
 // finalCoreProps is the final structure used for encoding core properties data to XML.
-type finalCoreProps struct {
-	FilePath       string       `xml:"-"`
-	XMLName        xml.Name     `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties coreProperties"`
-	Dc             string       `xml:"xmlns:dc,attr"`
-	Dcterms        string       `xml:"xmlns:dcterms,attr"`
-	Dcmitype       string       `xml:"xmlns:dcmitype,attr"`
-	XSI            string       `xml:"xmlns:xsi,attr"`
-	Title          string       `xml:"dc:title,omitempty"`
-	Subject        string       `xml:"dc:subject,omitempty"`
-	Creator        string       `xml:"dc:creator"`
-	Keywords       string       `xml:"keywords,omitempty"`
-	Description    string       `xml:"dc:description,omitempty"`
-	LastModifiedBy string       `xml:"lastModifiedBy"`
-	Language       string       `xml:"dc:language,omitempty"`
-	Identifier     string       `xml:"dc:identifier,omitempty"`
-	Revision       string       `xml:"revision,omitempty"`
-	Created        *docxDcTerms `xml:"dcterms:created"`
-	Modified       *docxDcTerms `xml:"dcterms:modified"`
-	ContentStatus  string       `xml:"contentStatus,omitempty"`
-	Category       string       `xml:"category,omitempty"`
-	Version        string       `xml:"version,omitempty"`
-}
+// type finalCoreProps struct {
+// 	FilePath       string       `xml:"-"`
+// 	XMLName        xml.Name     `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties coreProperties"`
+// 	Dc             string       `xml:"xmlns:dc,attr"`
+// 	Dcterms        string       `xml:"xmlns:dcterms,attr"`
+// 	Dcmitype       string       `xml:"xmlns:dcmitype,attr"`
+// 	XSI            string       `xml:"xmlns:xsi,attr"`
+// 	Title          string       `xml:"dc:title,omitempty"`
+// 	Subject        string       `xml:"dc:subject,omitempty"`
+// 	Creator        string       `xml:"dc:creator"`
+// 	Keywords       string       `xml:"keywords,omitempty"`
+// 	Description    string       `xml:"dc:description,omitempty"`
+// 	LastModifiedBy string       `xml:"lastModifiedBy"`
+// 	Language       string       `xml:"dc:language,omitempty"`
+// 	Identifier     string       `xml:"dc:identifier,omitempty"`
+// 	Revision       string       `xml:"revision,omitempty"`
+// 	Created        *docxDcTerms `xml:"dcterms:created"`
+// 	Modified       *docxDcTerms `xml:"dcterms:modified"`
+// 	ContentStatus  string       `xml:"contentStatus,omitempty"`
+// 	Category       string       `xml:"category,omitempty"`
+// 	Version        string       `xml:"version,omitempty"`
+// }
 
 // ExtendedProperties represents extended properties of a document, such as application details and statistics.
 // It is used to store additional metadata information about the document.

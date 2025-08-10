@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTableProp_MarshalXML(t *testing.T) {
@@ -58,7 +58,7 @@ func TestTableProp_MarshalXML(t *testing.T) {
 				Shading:    &Shading{Val: "clear"},
 				Layout:     &TableLayout{LayoutType: internal.ToPtr(stypes.TableLayoutAutoFit)},
 				CellMargin: &CellMargins{Top: NewTableWidth(40, stypes.TableWidthDxa)},
-				TableLook:  &CTString{Val: "001"},
+				Look:       DefaultTableLook(),
 			},
 			expected: `<w:tblPr>` +
 				`<w:tblStyle w:val="TestStyle"></w:tblStyle>` +
@@ -75,7 +75,7 @@ func TestTableProp_MarshalXML(t *testing.T) {
 				`<w:shd w:val="clear"></w:shd>` +
 				`<w:tblLayout w:type="autofit"></w:tblLayout>` +
 				`<w:tblCellMar><w:top w:w="40" w:type="dxa"></w:top></w:tblCellMar>` +
-				`<w:tblLook w:val="001"></w:tblLook>` +
+				`<w:tblLook w:val="0600" w:firstRow="0" w:="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"></w:tblLook>` +
 				`</w:tblPr>`,
 		},
 	}
@@ -170,7 +170,7 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 				Shading:    &Shading{Val: "clear"},
 				Layout:     &TableLayout{LayoutType: internal.ToPtr(stypes.TableLayoutAutoFit)},
 				CellMargin: &CellMargins{Top: NewTableWidth(40, stypes.TableWidthDxa)},
-				TableLook:  &CTString{Val: "001"},
+				Look:       &TableLook{Val: "001"},
 			},
 		},
 	}

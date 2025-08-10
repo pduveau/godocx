@@ -2,14 +2,13 @@ package ctypes
 
 import (
 	"encoding/xml"
+	"regexp"
 
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 type Paragraph struct {
-	id string
-
 	// Attributes
 	RsidRPr      *stypes.LongHexNum // Revision Identifier for Paragraph Glyph Formatting
 	RsidR        *stypes.LongHexNum // Revision Identifier for Paragraph
@@ -162,4 +161,21 @@ func AddParagraph(text string) *Paragraph {
 	p := Paragraph{}
 	p.AddText(text)
 	return &p
+}
+
+func (p *Paragraph) getText() string {
+	s := ""
+	for _, v := range p.Children {
+		s += v.Run.getText()
+	}
+	return s
+}
+
+func (p *Paragraph) Match(re *regexp.Regexp) (bool, []string) {
+	s := p.getText()
+
+	if re.MatchString(s) {
+		return true, re.FindStringSubmatch(s)
+	}
+	return false, []string{s}
 }

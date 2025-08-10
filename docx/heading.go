@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/mrlijnden/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 // Return a heading paragraph newly added to the end of the document.
@@ -13,8 +13,8 @@ import (
 // The style is set to Heading {level}.
 // if level is outside the range 0-9, error will be returned
 func (rd *RootDoc) AddHeading(text string, level uint) (*Paragraph, error) {
-	if level < 0 || level > 9 {
-		return nil, errors.New("Heading level not supported")
+	if level > 9 {
+		return nil, errors.New("heading level not supported")
 	}
 
 	p := newParagraph(rd)

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/common/units"
+	"github.com/pduveau/godocx/common/units"
 )
 
 func TestNewPSize2D(t *testing.T) {

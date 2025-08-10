@@ -4,8 +4,8 @@ import (
 	"encoding/xml"
 	"fmt"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 var defaultStyleNSAttrs = map[string]string{

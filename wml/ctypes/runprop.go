@@ -4,7 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // RunProperty represents the properties of a run of text within a paragraph.
@@ -157,7 +157,7 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	//2.Run Fonts
 	if rp.Fonts != nil {
 		if err = rp.Fonts.MarshalXML(e, xml.StartElement{}); err != nil {
-			return fmt.Errorf("Fonts: %w", err)
+			return fmt.Errorf("fonts: %w", err)
 		}
 	}
 
@@ -344,7 +344,7 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	//37.East Asian Typography Settings
 	if rp.EALayout != nil {
 		if err = rp.EALayout.MarshalXML(e, xml.StartElement{}); err != nil {
-			return fmt.Errorf("East Asian Typography Settings: %w", err)
+			return fmt.Errorf("east Asian Typography Settings: %w", err)
 		}
 	}
 

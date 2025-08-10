@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestFooter_MarshalXML(t *testing.T) {
@@ -105,7 +105,7 @@ func TestRootDoc_AddFooter(t *testing.T) {
 
 func TestFooter_AddParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	footer := NewFooter(rd, "word/footer1.xml")
+	footer := rd.NewFooter("word/footer1.xml")
 
 	para := footer.AddParagraph("Test Footer Text")
 
@@ -124,7 +124,7 @@ func TestFooter_AddParagraph(t *testing.T) {
 
 func TestFooter_AddEmptyParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	footer := NewFooter(rd, "word/footer1.xml")
+	footer := rd.NewFooter("word/footer1.xml")
 
 	para := footer.AddEmptyParagraph()
 
@@ -143,7 +143,7 @@ func TestFooter_AddEmptyParagraph(t *testing.T) {
 
 func TestRootDoc_SaveFooter(t *testing.T) {
 	rd := NewRootDoc()
-	footer := NewFooter(rd, "word/footer1.xml")
+	footer := rd.NewFooter("word/footer1.xml")
 	footer.AddParagraph("Test Footer")
 
 	err := rd.SaveFooter(footer)

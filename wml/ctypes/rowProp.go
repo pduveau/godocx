@@ -5,15 +5,15 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // Table Row Properties
 type RowProperty struct {
 	//1. Choice - ZeroOrMore
 
-	//Table Row Conditional Formatting
-	Cnf *CTString
+	//17. Conf Style options
+	ConfStyle *ConfStyle
 
 	// Associated HTML div ID
 	DivId *DecimalNum
@@ -108,8 +108,8 @@ loop:
 		case xml.StartElement:
 			switch elem.Name.Local {
 			case "cnfStyle":
-				r.Cnf = &CTString{}
-				if err = d.DecodeElement(r.Cnf, &elem); err != nil {
+				r.ConfStyle = &ConfStyle{}
+				if err = d.DecodeElement(r.ConfStyle, &elem); err != nil {
 					return err
 				}
 
@@ -212,8 +212,8 @@ loop:
 func (r *RowProperty) MarshalChoice(e *xml.Encoder, start xml.StartElement) error {
 	var err error
 
-	if r.Cnf != nil {
-		if err = r.Cnf.MarshalXML(e, xml.StartElement{
+	if r.ConfStyle != nil {
+		if err = r.ConfStyle.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cnfStyle"},
 		}); err != nil {
 			return fmt.Errorf("marshaling cnfstyle failed in table row property: %w", err)

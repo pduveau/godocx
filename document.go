@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/mrlijnden/godocx/docx"
-	"github.com/mrlijnden/godocx/packager"
+	"github.com/pduveau/godocx/docx"
+	"github.com/pduveau/godocx/packager"
 )
 
 //go:embed templates/default.docx

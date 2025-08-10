@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // TableRowHeight represents the height of a table row in a document.
@@ -64,6 +64,6 @@ func HeightRuleFromStr(value string) (stypes.HeightRule, error) {
 	case "atLeast":
 		return stypes.HeightRuleAtLeast, nil
 	default:
-		return "", errors.New("Invalid HeightRule value")
+		return "", errors.New("invalid HeightRule value")
 	}
 }

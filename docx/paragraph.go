@@ -7,14 +7,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/common/units"
-	"github.com/mrlijnden/godocx/dml"
-	"github.com/mrlijnden/godocx/dml/dmlct"
-	"github.com/mrlijnden/godocx/dml/dmlpic"
-	"github.com/mrlijnden/godocx/internal"
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/common/units"
+	"github.com/pduveau/godocx/dml"
+	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlpic"
+	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // Paragraph represents a paragraph in a DOCX document.
@@ -27,13 +27,13 @@ func (p *Paragraph) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 	return p.ct.UnmarshalXML(d, start)
 }
 
-type paraOpts struct {
-	text string
-}
+// type paraOpts struct {
+//	text string
+// }
 
-func newParaOpts() *paraOpts {
-	return &paraOpts{}
-}
+// func newParaOpts() *paraOpts {
+//	return &paraOpts{}
+// }
 
 // paraOption defines a type for functions that can configure a Paragraph.
 type paraOption func(*Paragraph)
@@ -104,9 +104,10 @@ func (p *Paragraph) Spacing(before uint64, after uint64) {
 //
 //	p1 := document.AddParagraph("Example para")
 //	paragraph.Style("List Number")
-func (p *Paragraph) Style(value string) {
+func (p *Paragraph) Style(value string) *Paragraph {
 	p.ensureProp()
 	p.ct.Property.Style = ctypes.NewParagraphStyle(value)
+	return p
 }
 
 // Justification sets the paragraph justification type.
@@ -170,11 +171,133 @@ func (p *Paragraph) Numbering(id int, level int) {
 //
 //	p1 := document.AddParagraph("Example indented para")
 //	p1.Indent(&indent360)
-func (p *Paragraph) Indent(indentProp *ctypes.Indent) {
+func (p *Paragraph) Indent(indentProp *ctypes.Indent) *Paragraph {
 
 	p.ensureProp()
 
 	p.ct.Property.Indent = indentProp
+	return p
+}
+
+// LangCheck set the language parameter
+//
+// Parameter:
+//   - if a parameter is a string it will be used as the language
+//   - if a parameter is a boolean it will be used to set the check (true) or nocheck (false)
+//
+// The two type parameters can be provide together only the last value of each type is keept
+func (p *Paragraph) LangCheck(check ...any) *Paragraph {
+	p.ensureProp()
+	if p.ct.Property.RunProperty == nil {
+		p.ct.Property.RunProperty = &ctypes.RunProperty{}
+	}
+
+	var lang *ctypes.Lang
+	var lang_set bool
+	var nogrammar *ctypes.OnOff = &ctypes.OnOff{}
+
+	for _, c := range check {
+		switch v := c.(type) {
+		case bool:
+			if v {
+				nogrammar = nil
+			}
+		case string:
+			lang_set = true
+			if v != "" {
+				nogrammar = nil
+				lang = &ctypes.Lang{Val: stypes.NewString(v)}
+			}
+		}
+	}
+
+	if lang_set {
+		p.ct.Property.RunProperty.Lang = lang
+	}
+	p.ct.Property.RunProperty.NoGrammar = nogrammar
+
+	for _, child := range p.ct.Children {
+		if child.Run != nil {
+			if child.Run.Property == nil {
+				child.Run.Property = &ctypes.RunProperty{}
+			}
+			child.Run.Property.NoGrammar = nogrammar
+			child.Run.Property.Lang = lang
+		}
+	}
+	return p
+}
+
+// KeepLines set/unset the KeepLines parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (p *Paragraph) KeepLines(val ...bool) *Paragraph {
+	if len(val) == 0 || val[0] {
+		p.ensureProp()
+		p.ct.Property.KeepLines = &ctypes.OnOff{}
+	} else {
+		if p.ct.Property != nil {
+			p.ct.Property.KeepLines = nil
+		}
+	}
+	return p
+}
+
+// KeepNext set/unset the KeepNext parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (p *Paragraph) KeepNext(val ...bool) *Paragraph {
+	if len(val) == 0 || val[0] {
+		p.ensureProp()
+		p.ct.Property.KeepNext = &ctypes.OnOff{}
+	} else {
+		if p.ct.Property != nil {
+			p.ct.Property.KeepNext = nil
+		}
+	}
+	return p
+}
+
+// PageBreakBefore set/unset the PageBreakBefore parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (p *Paragraph) PageBreakBefore(val ...bool) *Paragraph {
+	if len(val) == 0 || val[0] {
+		p.ensureProp()
+		p.ct.Property.PageBreakBefore = &ctypes.OnOff{}
+	} else {
+		if p.ct.Property != nil {
+			p.ct.Property.PageBreakBefore = nil
+		}
+	}
+	return p
+}
+
+// SuppressAutoHyphens set/unset the SuppressAutoHyphens parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (p *Paragraph) SuppressAutoHyphens(val ...bool) *Paragraph {
+	if len(val) == 0 || val[0] {
+		p.ensureProp()
+		p.ct.Property.SuppressAutoHyphens = &ctypes.OnOff{}
+	} else {
+		if p.ct.Property != nil {
+			p.ct.Property.SuppressAutoHyphens = nil
+		}
+	}
+	return p
 }
 
 // Appends a new text to the Paragraph.
@@ -236,12 +359,12 @@ func (p *Paragraph) AddRun() *Run {
 //   - error: An error if the style information is not found.
 func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
 	if p.ct.Property == nil || p.ct.Property.Style == nil {
-		return nil, errors.New("No property for the style")
+		return nil, errors.New("no property for the style")
 	}
 
 	style := p.root.GetStyleByID(p.ct.Property.Style.Val, stypes.StyleTypeParagraph)
 	if style == nil {
-		return nil, errors.New("No style found for the paragraph")
+		return nil, errors.New("no style found for the paragraph")
 	}
 
 	return style, nil

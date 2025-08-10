@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // Numbering Level Associated Paragraph Properties
@@ -117,6 +117,9 @@ type ParagraphProp struct {
 
 	// 36. Revision Information for Paragraph Properties
 	PPrChange *PPrChange `xml:"pPrChange,omitempty"`
+
+	// 37. ConfStyle for table configuration style options
+	ConfStyle *ConfStyle `xml:"confStyle,omitempty"`
 }
 
 type binElems struct {
@@ -271,7 +274,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.Justification.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:jc"},
 		}); err != nil {
-			return fmt.Errorf("Justification: %w", err)
+			return fmt.Errorf("justification: %w", err)
 		}
 	}
 
@@ -280,7 +283,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.TextDirection.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textDirection"},
 		}); err != nil {
-			return fmt.Errorf("TextDirection: %w", err)
+			return fmt.Errorf("textDirection: %w", err)
 		}
 	}
 
@@ -289,7 +292,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.TextAlignment.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textAlignment"},
 		}); err != nil {
-			return fmt.Errorf("TextAlignment: %w", err)
+			return fmt.Errorf("textAlignment: %w", err)
 		}
 	}
 
@@ -298,7 +301,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.TextboxTightWrap.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textboxTightWrap"},
 		}); err != nil {
-			return fmt.Errorf("TextboxTightWrap: %w", err)
+			return fmt.Errorf("textboxTightWrap: %w", err)
 		}
 	}
 
@@ -307,7 +310,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.OutlineLvl.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:outlineLvl"},
 		}); err != nil {
-			return fmt.Errorf("OutlineLvl: %w", err)
+			return fmt.Errorf("outlineLvl: %w", err)
 		}
 	}
 
@@ -316,7 +319,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.DivID.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:divId"},
 		}); err != nil {
-			return fmt.Errorf("DivID: %w", err)
+			return fmt.Errorf("divID: %w", err)
 		}
 	}
 
@@ -325,7 +328,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.CnfStyle.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cnfStyle"},
 		}); err != nil {
-			return fmt.Errorf("CnfStyle: %w", err)
+			return fmt.Errorf("cnfStyle: %w", err)
 		}
 	}
 
@@ -341,7 +344,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.SectPr.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:sectPr"},
 		}); err != nil {
-			return fmt.Errorf("PPrChange: %w", err)
+			return fmt.Errorf("pPrChange: %w", err)
 		}
 	}
 
@@ -350,7 +353,16 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		if err = pp.PPrChange.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:pPrChange"},
 		}); err != nil {
-			return fmt.Errorf("PPrChange: %w", err)
+			return fmt.Errorf("pPrChange: %w", err)
+		}
+	}
+
+	//37. confStyle
+	if pp.PPrChange != nil {
+		if err = pp.ConfStyle.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:confStyle"},
+		}); err != nil {
+			return fmt.Errorf("pPrChange: %w", err)
 		}
 	}
 

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/common/constants"
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 var headerAttrs = map[string]string{
@@ -19,12 +19,12 @@ var headerAttrs = map[string]string{
 type Header struct {
 	Root     *RootDoc
 	Children []DocumentChild
-	rID      int
+	//rID      int
 	filename string
 }
 
 // NewHeader creates a new header instance
-func NewHeader(root *RootDoc, filename string) *Header {
+func (root *RootDoc) NewHeader(filename string) *Header {
 	return &Header{
 		Root:     root,
 		filename: filename,
@@ -88,7 +88,7 @@ func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *Header {
 	filename := fmt.Sprintf("word/header%d.xml", headerCount)
 
 	// Create header instance
-	header := NewHeader(rd, filename)
+	header := rd.NewHeader(filename)
 
 	// Add relationship to document
 	rID := rd.Document.addRelation(constants.SourceRelationshipHeader, "header"+strconv.Itoa(headerCount)+".xml")

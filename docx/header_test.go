@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/wml/ctypes"
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestHeader_MarshalXML(t *testing.T) {
@@ -106,7 +106,7 @@ func TestRootDoc_AddHeader(t *testing.T) {
 
 func TestHeader_AddParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	header := NewHeader(rd, "word/header1.xml")
+	header := rd.NewHeader("word/header1.xml")
 
 	para := header.AddParagraph("Test Header Text")
 
@@ -125,7 +125,7 @@ func TestHeader_AddParagraph(t *testing.T) {
 
 func TestHeader_AddEmptyParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	header := NewHeader(rd, "word/header1.xml")
+	header := rd.NewHeader("word/header1.xml")
 
 	para := header.AddEmptyParagraph()
 
@@ -144,7 +144,7 @@ func TestHeader_AddEmptyParagraph(t *testing.T) {
 
 func TestRootDoc_SaveHeader(t *testing.T) {
 	rd := NewRootDoc()
-	header := NewHeader(rd, "word/header1.xml")
+	header := rd.NewHeader("word/header1.xml")
 	header.AddParagraph("Test Header")
 
 	err := rd.SaveHeader(header)

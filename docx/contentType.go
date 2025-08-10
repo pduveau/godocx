@@ -43,9 +43,7 @@ func (c *ContentTypes) AddOverride(partName, contentType string) error {
 }
 
 func MIMEFromExt(extension string) (string, error) {
-	if strings.HasPrefix(extension, ".") {
-		extension = strings.TrimPrefix(extension, ".")
-	}
+	extension = strings.TrimPrefix(extension, ".")
 
 	switch extension {
 	case "rels":

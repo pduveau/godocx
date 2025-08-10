@@ -2,9 +2,10 @@ package ctypes
 
 import (
 	"encoding/xml"
+	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 type CellProperty struct {
@@ -12,7 +13,7 @@ type CellProperty struct {
 	// Sequnce:
 
 	// 1. Table Cell Conditional Formatting
-	CnfStyle *CTString `xml:"cnfStyle,omitempty"`
+	ConfStyle *ConfStyle `xml:"cnfStyle,omitempty"`
 
 	// 2. Preferred Table Cell Width
 	Width *TableWidth `xml:"tcW,omitempty"`
@@ -75,9 +76,11 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 	}
 
 	//1. Table Cell Conditional Formatting
-	if t.CnfStyle != nil {
-		if err = t.CnfStyle.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:cnfStyle"}}); err != nil {
-			return err
+	if t.ConfStyle != nil {
+		if err = t.ConfStyle.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:cnfStyle"},
+		}); err != nil {
+			return fmt.Errorf("marshaling cnfstyle failed in table cell property: %w", err)
 		}
 	}
 

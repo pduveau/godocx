@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/mrlijnden/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlct"
 )
 
 type Anchor struct {

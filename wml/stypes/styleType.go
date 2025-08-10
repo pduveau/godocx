@@ -39,3 +39,7 @@ func (s *StyleType) UnmarshalXMLAttr(attr xml.Attr) error {
 
 	return nil
 }
+
+func NewStyleType(value StyleType) *StyleType {
+	return &value
+}

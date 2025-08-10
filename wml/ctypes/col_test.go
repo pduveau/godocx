@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mrlijnden/godocx/internal"
+	"github.com/pduveau/godocx/internal"
 )
 
 func TestColumn_MarshalXML(t *testing.T) {
