@@ -33,7 +33,7 @@ func TestTableBorders_MarshalXML(t *testing.T) {
 	}
 
 	expectedXMLString := `<w:tblBorders>` +
-		`<w:top w:val="single" w:color="red" w:themeColor="accent1" w:themeTint="80" w:themeShade="20" w:space="4" w:shadow="true" w:frame="false"></w:top>` +
+		`<w:top w:val="single" w:space="4" w:color="red" w:themeColor="accent1" w:themeTint="80" w:themeShade="20" w:shadow="true" w:frame="false"></w:top>` +
 		`<w:left w:val="double"></w:left>` +
 		`<w:bottom w:val="dashed"></w:bottom>` +
 		`<w:right w:val="dotted"></w:right>` +
@@ -42,7 +42,7 @@ func TestTableBorders_MarshalXML(t *testing.T) {
 		`</w:tblBorders>`
 
 	if !bytes.Contains(xmlData, []byte(expectedXMLString)) {
-		t.Errorf("Expected XML string %s, got %s", expectedXMLString, string(xmlData))
+		t.Errorf("Expected XML string\n%s, got\n%s", expectedXMLString, string(xmlData))
 	}
 }
 

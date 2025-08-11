@@ -99,10 +99,10 @@ func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *Header {
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.Document.Body.SectPr.HeaderReference = &ctypes.HeaderReference{
+	rd.Document.Body.SectPr.HeaderReference = append(rd.Document.Body.SectPr.HeaderReference, ctypes.HeaderReference{
 		Type: hdrType,
 		ID:   rID,
-	}
+	})
 
 	// Store header for automatic serialization
 	rd.Headers = append(rd.Headers, header)

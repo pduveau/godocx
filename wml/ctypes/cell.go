@@ -17,9 +17,7 @@ type Cell struct {
 
 func DefaultCell() *Cell {
 	return &Cell{
-		Property: &CellProperty{
-			Shading: DefaultShading(),
-		},
+		Property: &CellProperty{},
 	}
 }
 

@@ -24,11 +24,6 @@ type ConfStyle struct {
 func (t *ConfStyle) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 	start.Name.Local = "w:cnfStyle"
 
-	err = e.EncodeToken(start)
-	if err != nil {
-		return err
-	}
-
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:val"}, Value: t.Val})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:firstRow"}, Value: strconv.Itoa(t.FirstRow)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:lastRow"}, Value: strconv.Itoa(t.LastRow)})

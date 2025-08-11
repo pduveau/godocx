@@ -41,7 +41,7 @@ func TestWrapFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid Wrap value"
+	expectedError := "invalid Wrap value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -97,7 +97,7 @@ func TestWrap_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid Wrap value"
+	expectedError := "invalid Wrap value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}

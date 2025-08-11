@@ -55,7 +55,7 @@ func TestCustLeadChar_UnmarshalXMLAttr(t *testing.T) {
 			expected: CustLeadCharHyphen,
 		},
 		{
-			name:     "Invalid attribute",
+			name:     "invalid attribute",
 			inputXML: `<element leader="invalid"></element>`,
 			expected: CustLeadCharInvalid,
 		},

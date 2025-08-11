@@ -37,7 +37,7 @@ func TestTableLayoutFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid Table Layout Type"
+	expectedError := "invalid Table Layout Type"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -89,7 +89,7 @@ func TestTableLayout_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid Table Layout Type"
+	expectedError := "invalid Table Layout Type"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}

@@ -39,7 +39,7 @@ func TestTableWidthFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid TableWidth value"
+	expectedError := "invalid TableWidth value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -77,7 +77,7 @@ func TestTableWidth_UnmarshalXMLAttr(t *testing.T) {
 			expectError:  false,
 		},
 		{
-			name:         "Invalid attribute value",
+			name:         "invalid attribute value",
 			xmlAttrValue: "invalid",
 			expectError:  true,
 		},

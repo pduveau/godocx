@@ -25,7 +25,7 @@ func TestTableStyleProp_MarshalXML(t *testing.T) {
 				CellProp:  &ctypes.CellProperty{},
 				Type:      stypes.TblStyleOverrideType("testType"),
 			},
-			expected: `<w:tblStylePr w:type="testType"><w:pPr></w:pPr><w:rPr></w:rPr><w:tblPr></w:tblPr><w:trPr></w:trPr><w:tcPr></w:tcPr></w:tblStylePr>`,
+			expected: `<w:tblStylePr w:type="testType"><w:tblPr></w:tblPr></w:tblStylePr>`,
 		},
 		{
 			name: "some properties nil",
@@ -37,7 +37,7 @@ func TestTableStyleProp_MarshalXML(t *testing.T) {
 				CellProp:  nil,
 				Type:      stypes.TblStyleOverrideType("testType"),
 			},
-			expected: `<w:tblStylePr w:type="testType"><w:rPr></w:rPr><w:trPr></w:trPr></w:tblStylePr>`,
+			expected: `<w:tblStylePr w:type="testType"></w:tblStylePr>`,
 		},
 		{
 			name: "all properties nil",
@@ -60,7 +60,7 @@ func TestTableStyleProp_MarshalXML(t *testing.T) {
 				t.Fatalf("unexpected error: %v", err)
 			}
 			if got := string(output); got != tt.expected {
-				t.Errorf("expected %s, but got %s", tt.expected, got)
+				t.Errorf("expected\n%s\n But got\n%s", tt.expected, got)
 			}
 		})
 	}
@@ -119,7 +119,7 @@ func TestTableStyleProp_UnmarshalXML(t *testing.T) {
 				t.Fatalf("unexpected error: %v", err)
 			}
 			if !reflect.DeepEqual(&prop, tt.expected) {
-				t.Errorf("expected %+v, but got %+v", tt.expected, &prop)
+				t.Errorf("expected\n%+v\nBut got\n%+v", tt.expected, &prop)
 			}
 		})
 	}

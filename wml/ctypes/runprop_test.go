@@ -70,7 +70,7 @@ func TestRunProperty_MarshalXML(t *testing.T) {
 		{
 			name:     "No attributes set",
 			prop:     RunProperty{},
-			expected: `<w:rPr></w:rPr>`,
+			expected: "",
 		},
 	}
 
@@ -98,8 +98,33 @@ func TestRunProperty_UnmarshalXML(t *testing.T) {
 		expectedProp RunProperty
 	}{
 		{
-			name:     "All attributes set",
-			inputXML: `<w:rPr><w:rStyle w:val="Heading1"></w:rStyle><w:b></w:b><w:bCs></w:bCs><w:i></w:i><w:iCs></w:iCs><w:caps></w:caps><w:smallCaps></w:smallCaps><w:strike></w:strike><w:dstrike></w:dstrike><w:outline></w:outline><w:shadow></w:shadow><w:emboss></w:emboss><w:imprint></w:imprint><w:noProof></w:noProof><w:snapToGrid></w:snapToGrid><w:vanish></w:vanish><w:webHidden></w:webHidden><w:spacing w:val="100"></w:spacing><w:kern w:val="20"></w:kern><w:position w:val="10"></w:position><w:rtl></w:rtl><w:cs></w:cs><w:specVanish></w:specVanish><w:oMath></w:oMath></w:rPr>`,
+			name: "All attributes set",
+			inputXML: `<w:rPr>
+				<w:rStyle w:val="Heading1"></w:rStyle>
+				<w:b></w:b>
+				<w:bCs></w:bCs>
+				<w:i></w:i>
+				<w:iCs></w:iCs>
+				<w:caps></w:caps>
+				<w:smallCaps></w:smallCaps>
+				<w:strike></w:strike>
+				<w:dstrike></w:dstrike>
+				<w:outline></w:outline>
+				<w:shadow></w:shadow>
+				<w:emboss></w:emboss>
+				<w:imprint></w:imprint>
+				<w:noProof></w:noProof>
+				<w:snapToGrid></w:snapToGrid>
+				<w:vanish></w:vanish>
+				<w:webHidden></w:webHidden>
+				<w:spacing w:val="100"></w:spacing>
+				<w:kern w:val="20"></w:kern>
+				<w:position w:val="10"></w:position>
+				<w:rtl></w:rtl>
+				<w:cs></w:cs>
+				<w:specVanish></w:specVanish>
+				<w:oMath></w:oMath>
+			</w:rPr>`,
 			expectedProp: RunProperty{
 				Bold:         optBoolElemPtr(OnOff{}),
 				BoldCS:       optBoolElemPtr(OnOff{}),
@@ -133,11 +158,6 @@ func TestRunProperty_UnmarshalXML(t *testing.T) {
 			expectedProp: RunProperty{
 				Bold: optBoolElemPtr(OnOff{}),
 			},
-		},
-		{
-			name:         "No attributes set",
-			inputXML:     `<w:rPr></w:rPr>`,
-			expectedProp: RunProperty{},
 		},
 	}
 

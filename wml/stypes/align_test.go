@@ -40,7 +40,7 @@ func TestXAlignFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid XAlign value"
+	expectedError := "invalid XAlign value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -95,7 +95,7 @@ func TestXAlign_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid XAlign value"
+	expectedError := "invalid XAlign value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -137,7 +137,7 @@ func TestYAlignFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid YAlign value"
+	expectedError := "invalid YAlign value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -193,7 +193,7 @@ func TestYAlign_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid YAlign value"
+	expectedError := "invalid YAlign value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}

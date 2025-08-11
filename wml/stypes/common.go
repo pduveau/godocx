@@ -1,7 +1,7 @@
 package stypes
 
 const (
-	ColorIndexAuto        = "default"
+	ColorIndexAuto        = "auto"
 	ColorIndexBlack       = "black"
 	ColorIndexBlue        = "blue"
 	ColorIndexBrightGreen = "green"

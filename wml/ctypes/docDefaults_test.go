@@ -23,7 +23,7 @@ func TestDocDefault_MarshalXML(t *testing.T) {
 					ParaProp: &ParagraphProp{},
 				},
 			},
-			expected: `<w:docDefaults><w:rPrDefault><w:rPr></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr></w:pPr></w:pPrDefault></w:docDefaults>`,
+			expected: `<w:docDefaults><w:rPrDefault></w:rPrDefault><w:pPrDefault></w:pPrDefault></w:docDefaults>`,
 		},
 		{
 			name:     "Marshal DocDefault with nil RunPropDefault and ParaPropDefault",
@@ -65,7 +65,7 @@ func TestRunPropDefault_MarshalXML(t *testing.T) {
 			runProp: RunPropDefault{
 				RunProp: &RunProperty{},
 			},
-			expected: `<w:rPrDefault><w:rPr></w:rPr></w:rPrDefault>`,
+			expected: `<w:rPrDefault></w:rPrDefault>`,
 		},
 		{
 			name:     "Marshal RunPropDefault with nil RunProperty",
@@ -108,7 +108,7 @@ func TestParaPropDefault_MarshalXML(t *testing.T) {
 			paraProp: ParaPropDefault{
 				ParaProp: &ParagraphProp{},
 			},
-			expected: `<w:pPrDefault><w:pPr></w:pPr></w:pPrDefault>`,
+			expected: `<w:pPrDefault></w:pPrDefault>`,
 		},
 		{
 			name:     "Marshal ParaPropDefault with nil ParagraphProp",

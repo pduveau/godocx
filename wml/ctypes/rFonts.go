@@ -47,12 +47,12 @@ func (rf RunFonts) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:asciiTheme"}, Value: string(rf.AsciiTheme)})
 	}
 
-	if rf.HAnsiTheme != "" {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:hAnsiTheme"}, Value: string(rf.HAnsiTheme)})
-	}
-
 	if rf.EastAsiaTheme != "" {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:eastAsiaTheme"}, Value: string(rf.EastAsiaTheme)})
+	}
+
+	if rf.HAnsiTheme != "" {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:hAnsiTheme"}, Value: string(rf.HAnsiTheme)})
 	}
 
 	if rf.CSTheme != "" {

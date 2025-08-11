@@ -113,7 +113,7 @@ func TestParagraphProp_MarshalUnmarshal(t *testing.T) {
 		DivID: &DecimalNum{
 			Val: 2222222,
 		},
-		CnfStyle: &CTString{
+		ConfStyle: &ConfStyle{
 			Val: "cnftest",
 		},
 		RunProperty: &RunProperty{
@@ -301,7 +301,7 @@ func TestPPrChange_MarshalXML(t *testing.T) {
 					// Initialize ParagraphProp fields here if needed
 				},
 			},
-			expected: `<w:pPrChange id="123" author="John Doe" date="2024-06-19"><w:pPr></w:pPr></w:pPrChange>`,
+			expected: `<w:pPrChange id="123" author="John Doe" date="2024-06-19"></w:pPrChange>`,
 		},
 		{
 			name: "Without date attribute",
@@ -312,7 +312,7 @@ func TestPPrChange_MarshalXML(t *testing.T) {
 					// Initialize ParagraphProp fields here if needed
 				},
 			},
-			expected: `<w:pPrChange id="456" author="Jane Smith"><w:pPr></w:pPr></w:pPrChange>`,
+			expected: `<w:pPrChange id="456" author="Jane Smith"></w:pPrChange>`,
 		},
 		{
 			name: "Without paraProp",

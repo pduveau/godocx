@@ -90,6 +90,8 @@ func (p Paragraph) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 }
 
 func (p *Paragraph) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) {
+	p.Property = &ParagraphProp{}
+
 	// Decode attributes
 	for _, attr := range start.Attr {
 		switch attr.Name.Local {
@@ -124,7 +126,6 @@ loop:
 
 				p.Children = append(p.Children, ParagraphChild{Run: r})
 			case "pPr":
-				p.Property = &ParagraphProp{}
 				if err = d.DecodeElement(p.Property, &elem); err != nil {
 					return err
 				}
@@ -141,7 +142,7 @@ loop:
 	return nil
 }
 
-func (p *Paragraph) AddText(text string) *Run {
+func (p *Paragraph) addText(text string) *Run {
 	t := TextFromString(text)
 
 	runChildren := []RunChild{}
@@ -158,8 +159,10 @@ func (p *Paragraph) AddText(text string) *Run {
 }
 
 func AddParagraph(text string) *Paragraph {
-	p := Paragraph{}
-	p.AddText(text)
+	p := Paragraph{
+		Property: &ParagraphProp{},
+	}
+	p.addText(text)
 	return &p
 }
 

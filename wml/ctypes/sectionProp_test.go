@@ -18,8 +18,8 @@ func TestSectionProp_MarshalXML(t *testing.T) {
 		{
 			name: "All attributes",
 			input: SectionProp{
-				HeaderReference: &HeaderReference{Type: "default", ID: "rId1"},
-				FooterReference: &FooterReference{Type: "default", ID: "rId2"},
+				HeaderReference: []HeaderReference{{Type: "default", ID: "rId1"}},
+				FooterReference: []FooterReference{{Type: "default", ID: "rId2"}},
 				PageSize: &PageSize{
 					Width:  uint64Ptr(12240),
 					Height: uint64Ptr(15840),
@@ -32,7 +32,7 @@ func TestSectionProp_MarshalXML(t *testing.T) {
 				TextDir:    NewGenSingleStrVal(stypes.TextDirectionLrTb),
 				DocGrid:    &DocGrid{Type: "default", LinePitch: intPtr(360)},
 			},
-			expected: `<w:sectPr><w:headerReference w:type="default" r:id="rId1"></w:headerReference><w:footerReference w:type="default" r:id="rId2"></w:footerReference><w:type w:val="nextPage"></w:type><w:pgSz w:w="12240" w:h="15840"></w:pgSz><w:pgMar w:left="1440" w:right="1440" w:top="1440" w:bottom="1440"></w:pgMar><w:pgNumType w:fmt="decimal"></w:pgNumType><w:formProt w:val="true"></w:formProt><w:titlePg w:val="true"></w:titlePg><w:textDirection w:val="lrTb"></w:textDirection><w:docGrid w:type="default" w:linePitch="360"></w:docGrid></w:sectPr>`,
+			expected: `<w:sectPr><w:headerReference w:type="default" r:id="rId1"></w:headerReference><w:footerReference w:type="default" r:id="rId2"></w:footerReference><w:type w:val="nextPage"></w:type><w:pgSz w:w="12240" w:h="15840"></w:pgSz><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"></w:pgMar><w:pgNumType w:fmt="decimal"></w:pgNumType><w:formProt w:val="true"></w:formProt><w:titlePg w:val="true"></w:titlePg><w:textDirection w:val="lrTb"></w:textDirection><w:docGrid w:type="default" w:linePitch="360"></w:docGrid></w:sectPr>`,
 		},
 		{
 			name:     "No attributes",
@@ -109,8 +109,8 @@ func TestSectionProp_UnmarshalXML(t *testing.T) {
 				<w:docGrid w:type="default" w:linePitch="360"></w:docGrid>
 			</w:sectPr>`,
 			expected: SectionProp{
-				HeaderReference: &HeaderReference{Type: "default", ID: "rId1"},
-				FooterReference: &FooterReference{Type: "default", ID: "rId2"},
+				HeaderReference: []HeaderReference{{Type: "default", ID: "rId1"}},
+				FooterReference: []FooterReference{{Type: "default", ID: "rId2"}},
 				PageSize: &PageSize{
 					Width:  uint64Ptr(12240),
 					Height: uint64Ptr(15840),

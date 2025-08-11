@@ -26,7 +26,7 @@ func TestLsdException_MarshalXML(t *testing.T) {
 				UnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
 				QFormat:        internal.ToPtr(stypes.OnOffOn),
 			},
-			expected: `<w:lsdException w:name="Heading1" w:locked="on" w:uiPriority="99" w:semiHidden="on" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException>`,
+			expected: `<w:lsdException w:name="Heading1" w:locked="on" w:semiHidden="on" w:uiPriority="99" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException>`,
 		},
 		{
 			name: "Only name set",

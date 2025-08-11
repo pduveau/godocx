@@ -95,11 +95,11 @@ func TestRootDoc_AddHeader(t *testing.T) {
 	}
 
 	// Check that header reference was added
-	if rd.Document.Body.SectPr.HeaderReference == nil {
+	if len(rd.Document.Body.SectPr.HeaderReference) == 0 {
 		t.Error("Header reference was not added to section properties")
 	}
 
-	if rd.Document.Body.SectPr.HeaderReference.Type != stypes.HdrFtrDefault {
+	if rd.Document.Body.SectPr.HeaderReference[0].Type != stypes.HdrFtrDefault {
 		t.Error("Header reference type is incorrect")
 	}
 }

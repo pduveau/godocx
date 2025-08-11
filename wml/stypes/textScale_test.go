@@ -37,7 +37,7 @@ func TestTextScaleFromUint16_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %d, but got none", input)
 	}
 
-	expectedError := "Invalid Text Scale"
+	expectedError := "invalid Text Scale"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -74,7 +74,7 @@ func TestTextScaleFromStr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value %s, but got none", input)
 	}
 
-	expectedError := "Invalid Text Scale"
+	expectedError := "invalid Text Scale"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -126,7 +126,7 @@ func TestTextScale_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid Text Scale"
+	expectedError := "invalid Text Scale"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}

@@ -36,7 +36,7 @@ func TestShd_MarshalXML(t *testing.T) {
 				ThemeFillTint:  stringPtr("600"),
 				ThemeFillShade: stringPtr("300"),
 			},
-			expected: `<w:shd w:val="solid" w:color="FFFFFF" w:themeColor="accent2" w:themeFill="accent1" w:themeTint="500" w:themeShade="200" w:fill="000000" w:themeFillTint="600" w:themeFillShade="300"></w:shd>`,
+			expected: `<w:shd w:val="solid" w:color="FFFFFF" w:themeColor="accent2" w:fill="000000" w:themeFill="accent1" w:themeTint="500" w:themeShade="200" w:themeFillTint="600" w:themeFillShade="300"></w:shd>`,
 		},
 		{
 			name: "Shd with some attributes nil",

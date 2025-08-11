@@ -29,6 +29,9 @@ func (s Shading) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	if s.ThemeColor != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:themeColor"}, Value: string(*s.ThemeColor)})
 	}
+	if s.Fill != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:fill"}, Value: *s.Fill})
+	}
 	if s.ThemeFill != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:themeFill"}, Value: string(*s.ThemeFill)})
 	}
@@ -37,9 +40,6 @@ func (s Shading) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 	if s.ThemeShade != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:themeShade"}, Value: *s.ThemeShade})
-	}
-	if s.Fill != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:fill"}, Value: *s.Fill})
 	}
 	if s.ThemeFillTint != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:themeFillTint"}, Value: *s.ThemeFillTint})

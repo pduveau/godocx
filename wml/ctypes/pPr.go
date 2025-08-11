@@ -106,8 +106,8 @@ type ParagraphProp struct {
 	// 32. Associated HTML div ID
 	DivID *DecimalNum `xml:"divId,omitempty"`
 
-	// 33. Paragraph Conditional Formatting
-	CnfStyle *CTString `xml:"cnfStyle,omitempty"`
+	// 34. Paragraph Conditional Formatting
+	ConfStyle *ConfStyle `xml:"confStyle,omitempty"`
 
 	// 34. Run Properties for the Paragraph Mark
 	RunProperty *RunProperty `xml:"rPr,omitempty"`
@@ -117,9 +117,6 @@ type ParagraphProp struct {
 
 	// 36. Revision Information for Paragraph Properties
 	PPrChange *PPrChange `xml:"pPrChange,omitempty"`
-
-	// 37. ConfStyle for table configuration style options
-	ConfStyle *ConfStyle `xml:"confStyle,omitempty"`
 }
 
 type binElems struct {
@@ -127,7 +124,11 @@ type binElems struct {
 	XMLName string
 }
 
-func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+	if pp.NoMarshalling() {
+		return nil
+	}
+
 	elem := xml.StartElement{Name: xml.Name{Local: "w:pPr"}}
 
 	// Opening <w:pPr> element
@@ -323,12 +324,12 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		}
 	}
 
-	// 33. CnfStyle
-	if pp.CnfStyle != nil {
-		if err = pp.CnfStyle.MarshalXML(e, xml.StartElement{
-			Name: xml.Name{Local: "w:cnfStyle"},
+	//33. confStyle
+	if pp.ConfStyle != nil {
+		if err = pp.ConfStyle.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:confStyle"},
 		}); err != nil {
-			return fmt.Errorf("cnfStyle: %w", err)
+			return fmt.Errorf("pPrChange: %w", err)
 		}
 	}
 
@@ -340,6 +341,7 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		}
 	}
 
+	//35. SectPr
 	if pp.SectPr != nil {
 		if err = pp.SectPr.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:sectPr"},
@@ -357,16 +359,21 @@ func (pp ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err 
 		}
 	}
 
-	//37. confStyle
-	if pp.PPrChange != nil {
-		if err = pp.ConfStyle.MarshalXML(e, xml.StartElement{
-			Name: xml.Name{Local: "w:confStyle"},
-		}); err != nil {
-			return fmt.Errorf("pPrChange: %w", err)
-		}
+	return e.EncodeToken(elem.End())
+}
+
+func (pp *ParagraphProp) NoMarshalling() bool {
+
+	if pp.Style != nil || pp.KeepNext != nil || pp.KeepLines != nil || pp.PageBreakBefore != nil || pp.FrameProp != nil || pp.WindowControl != nil || pp.NumProp != nil ||
+		pp.SuppressLineNmbrs != nil || pp.Border != nil || pp.Shading != nil || len(pp.Tabs.Tab) > 0 || pp.SuppressAutoHyphens != nil || pp.Kinsoku != nil ||
+		pp.WordWrap != nil || pp.OverflowPunct != nil || pp.TopLinePunct != nil || pp.AutoSpaceDE != nil || pp.AutoSpaceDN != nil || pp.Bidi != nil ||
+		pp.AdjustRightInd != nil || pp.SnapToGrid != nil || pp.Spacing != nil || pp.Indent != nil || pp.CtxlSpacing != nil || pp.MirrorIndents != nil ||
+		pp.SuppressOverlap != nil || pp.Justification != nil || pp.TextDirection != nil || pp.TextAlignment != nil || pp.TextboxTightWrap != nil ||
+		pp.OutlineLvl != nil || pp.DivID != nil || pp.RunProperty != nil || pp.SectPr != nil || pp.PPrChange != nil || pp.ConfStyle != nil {
+		return false
 	}
 
-	return e.EncodeToken(elem.End())
+	return true
 }
 
 // NewParagraphStyle creates a new ParagraphStyle.

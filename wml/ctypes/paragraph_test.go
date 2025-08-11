@@ -11,10 +11,7 @@ import (
 
 func TestParagraphXML(t *testing.T) {
 	// Create a sample paragraph
-	p := Paragraph{}
-	// p.Style("Heading1")
-	// p.Numbering(1, 0)
-	p.AddText("This is a sample paragraph.")
+	p := AddParagraph("This is a sample paragraph.")
 
 	// Marshal the paragraph to XML
 	var buf bytes.Buffer
@@ -44,7 +41,7 @@ func TestParagraphXML(t *testing.T) {
 		return
 	}
 
-	if !reflect.DeepEqual(p, paraUnmarshaled) {
+	if !reflect.DeepEqual(p, &paraUnmarshaled) {
 		t.Errorf("Original and unmarshaled paragraphs are not equal.")
 	}
 }

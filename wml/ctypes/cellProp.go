@@ -68,6 +68,9 @@ type CellProperty struct {
 }
 
 func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+	if t.NoMarshaliing() {
+		return nil
+	}
 	start.Name.Local = "w:tcPr"
 
 	err = e.EncodeToken(start)
@@ -201,6 +204,17 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 	}
 
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
+}
+
+func (t CellProperty) NoMarshaliing() bool {
+
+	if t.ConfStyle != nil || t.Width != nil || t.GridSpan != nil || t.HMerge != nil || t.VMerge != nil || t.Borders != nil || t.Shading != nil || t.NoWrap != nil ||
+		t.Margins != nil || t.TextDirection != nil || t.FitText != nil || t.VAlign != nil || t.HideMark != nil || t.CellInsertion != nil || t.CellDeletion != nil ||
+		t.CellMerge != nil || t.PrChange != nil {
+		return false
+	}
+
+	return true
 }
 
 type TCPrChange struct {

@@ -18,7 +18,7 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 		{
 			name:     "Empty CellProperty",
 			input:    CellProperty{},
-			expected: `<w:tcPr></w:tcPr>`,
+			expected: ``,
 		},
 		{
 			name: "With Width",
@@ -65,7 +65,7 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 				`<w:tcFitText w:val="true"></w:tcFitText>` +
 				`<w:vAlign w:val="center"></w:vAlign>` +
 				`<w:hideMark w:val="true"></w:hideMark>` +
-				`<w:tcPrChange w:id="1" w:author="Author"><w:tcPr></w:tcPr></w:tcPrChange>` +
+				`<w:tcPrChange w:id="1" w:author="Author"></w:tcPrChange>` +
 				`</w:tcPr>`,
 		},
 	}

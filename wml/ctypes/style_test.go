@@ -56,7 +56,7 @@ func TestStyle_MarshalXML(t *testing.T) {
 				Default:     internal.ToPtr(stypes.OnOffOn),
 				CustomStyle: internal.ToPtr(stypes.OnOffOff),
 			},
-			expected: `<w:style w:type="character" w:styleId="styleID" w:default="on" w:customStyle="off">` +
+			expected: `<w:style w:type="character" w:default="on" w:customStyle="off" w:styleId="styleID">` +
 				`<w:name w:val="StyleName"></w:name>` +
 				`<w:alias w:val="Alias"></w:alias>` +
 				`<w:basedOn w:val="BaseStyle"></w:basedOn>` +
@@ -73,11 +73,7 @@ func TestStyle_MarshalXML(t *testing.T) {
 				`<w:personalCompose w:val="off"></w:personalCompose>` +
 				`<w:personalReply w:val="off"></w:personalReply>` +
 				`<w:rsid w:val="FF00"></w:rsid>` +
-				`<w:pPr></w:pPr>` +
-				`<w:rPr></w:rPr>` +
 				`<w:tblPr></w:tblPr>` +
-				`<w:trPr></w:trPr>` +
-				`<w:tcPr></w:tcPr>` +
 				`<w:tblStylePr w:type="wholeTable"></w:tblStylePr>` +
 				`</w:style>`,
 		},
@@ -90,7 +86,7 @@ func TestStyle_MarshalXML(t *testing.T) {
 				t.Fatalf("unexpected error: %v", err)
 			}
 			if got := string(output); got != tt.expected {
-				t.Errorf("expected %s, but got %s", tt.expected, got)
+				t.Errorf("Expected:\n%s,\nBut got:\n%s", tt.expected, got)
 			}
 		})
 	}
@@ -103,7 +99,7 @@ func TestStyle_UnmarshalXML(t *testing.T) {
 	}{
 		{
 			name: "all properties set",
-			xmlInput: `<w:style w:type="character" w:styleId="styleID" w:default="on" w:customStyle="off">
+			xmlInput: `<w:style w:type="character" w:default="on" w:customStyle="off" w:styleId="styleID">
 							<w:name w:val="StyleName"></w:name>
 							<w:alias w:val="Alias"></w:alias>
 							<w:basedOn w:val="BaseStyle"></w:basedOn>
@@ -170,7 +166,7 @@ func TestStyle_UnmarshalXML(t *testing.T) {
 				t.Fatalf("unexpected error: %v", err)
 			}
 			if !reflect.DeepEqual(&style, tt.expected) {
-				t.Errorf("expected %+v, but got %+v", tt.expected, &style)
+				t.Errorf("\nExpected\n%+v,\nBut got\n%+v", tt.expected, &style)
 			}
 		})
 	}

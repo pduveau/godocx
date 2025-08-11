@@ -23,7 +23,7 @@ func TestPageMargin_MarshalXML(t *testing.T) {
 				Footer: intPtr(720),
 				Bottom: intPtr(1440),
 			},
-			expected: `<w:pgMar w:left="1440" w:right="1440" w:gutter="0" w:header="720" w:top="1440" w:footer="720" w:bottom="1440"></w:pgMar>`,
+			expected: `<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"></w:pgMar>`,
 		},
 		{
 			name: "Some attributes",
@@ -33,7 +33,7 @@ func TestPageMargin_MarshalXML(t *testing.T) {
 				Top:    intPtr(1440),
 				Bottom: intPtr(1440),
 			},
-			expected: `<w:pgMar w:left="1440" w:right="1440" w:top="1440" w:bottom="1440"></w:pgMar>`,
+			expected: `<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"></w:pgMar>`,
 		},
 		{
 			name:     "No attributes",

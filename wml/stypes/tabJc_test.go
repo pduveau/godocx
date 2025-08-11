@@ -56,7 +56,7 @@ func TestCustTabStop_UnmarshalXMLAttr(t *testing.T) {
 			expected: CustTabStopCenter,
 		},
 		{
-			name:     "Invalid attribute",
+			name:     "invalid attribute",
 			inputXML: `<element tab="invalid"></element>`,
 			expected: CustTabStopInvalid,
 		},

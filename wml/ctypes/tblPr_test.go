@@ -75,7 +75,7 @@ func TestTableProp_MarshalXML(t *testing.T) {
 				`<w:shd w:val="clear"></w:shd>` +
 				`<w:tblLayout w:type="autofit"></w:tblLayout>` +
 				`<w:tblCellMar><w:top w:w="40" w:type="dxa"></w:top></w:tblCellMar>` +
-				`<w:tblLook w:val="0600" w:firstRow="0" w:="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"></w:tblLook>` +
+				`<w:tblLook w:val="0600" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"></w:tblLook>` +
 				`</w:tblPr>`,
 		},
 	}

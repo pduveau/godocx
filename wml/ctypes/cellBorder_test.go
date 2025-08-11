@@ -36,7 +36,7 @@ func TestCellBorders_MarshalXML(t *testing.T) {
 	}
 
 	expectedXMLString := `<w:tcBorders>` +
-		`<w:top w:val="single" w:color="red" w:themeColor="accent1" w:themeTint="80" w:themeShade="20" w:space="4" w:shadow="true" w:frame="false"></w:top>` +
+		`<w:top w:val="single" w:space="4" w:color="red" w:themeColor="accent1" w:themeTint="80" w:themeShade="20" w:shadow="true" w:frame="false"></w:top>` +
 		`<w:left w:val="double"></w:left>` +
 		`<w:bottom w:val="dashed"></w:bottom>` +
 		`<w:right w:val="dotted"></w:right>` +

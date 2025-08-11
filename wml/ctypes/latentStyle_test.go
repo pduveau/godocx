@@ -39,7 +39,7 @@ func TestLatentStyle_MarshalXML(t *testing.T) {
 					},
 				},
 			},
-			expected: `<w:latentStyles w:defLockedState="on" w:defUIPriority="99" w:defSemiHidden="on" w:defUnhideWhenUsed="on" w:defQFormat="on" w:count="3"><w:lsdException w:name="Heading1" w:locked="on" w:uiPriority="99" w:semiHidden="on" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException><w:lsdException w:name="Heading2"></w:lsdException></w:latentStyles>`,
+			expected: `<w:latentStyles w:defLockedState="on" w:defUIPriority="99" w:defSemiHidden="on" w:defUnhideWhenUsed="on" w:defQFormat="on" w:count="3"><w:lsdException w:name="Heading1" w:locked="on" w:semiHidden="on" w:uiPriority="99" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException><w:lsdException w:name="Heading2"></w:lsdException></w:latentStyles>`,
 		},
 		{
 			name: "Only required attributes set",

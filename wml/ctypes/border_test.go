@@ -26,7 +26,7 @@ func TestBorder_MarshalXML(t *testing.T) {
 				Shadow:     OnOffPtr(stypes.OnOffTrue),
 				Frame:      OnOffPtr(stypes.OnOffTrue),
 			},
-			expected: `<w:bdr w:val="single" w:color="FF0000" w:themeColor="accent1" w:themeTint="500" w:themeShade="200" w:space="0" w:shadow="true" w:frame="true"></w:bdr>`,
+			expected: `<w:bdr w:val="single" w:space="0" w:color="FF0000" w:themeColor="accent1" w:themeTint="500" w:themeShade="200" w:shadow="true" w:frame="true"></w:bdr>`,
 		},
 		{
 			name: "Without optional attributes",

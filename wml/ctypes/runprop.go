@@ -139,6 +139,10 @@ type optBoolElems struct {
 
 // MarshalXML marshals RunProperty to XML.
 func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if rp.NoMarshalling() {
+		return nil
+	}
+
 	start.Name.Local = "w:rPr"
 	err := e.EncodeToken(start)
 	if err != nil {
@@ -367,4 +371,19 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	return e.EncodeToken(start.End())
+}
+
+// MarshalXML marshals RunProperty to XML.
+func (rp RunProperty) NoMarshalling() bool {
+
+	if rp.Style != nil || rp.Fonts != nil || rp.Bold != nil || rp.BoldCS != nil || rp.Italic != nil || rp.ItalicCS != nil || rp.Caps != nil || rp.SmallCaps != nil ||
+		rp.Strike != nil || rp.DoubleStrike != nil || rp.Outline != nil || rp.Shadow != nil || rp.Emboss != nil || rp.Imprint != nil || rp.NoGrammar != nil ||
+		rp.SnapToGrid != nil || rp.Vanish != nil || rp.WebHidden != nil || rp.Color != nil || rp.Spacing != nil || rp.ExpaComp != nil || rp.Kern != nil ||
+		rp.Position != nil || rp.Size != nil || rp.SizeCs != nil || rp.Highlight != nil || rp.Underline != nil || rp.Effect != nil || rp.Border != nil ||
+		rp.Shading != nil || rp.FitText != nil || rp.VertAlign != nil || rp.RightToLeft != nil || rp.CSFormat != nil || rp.Em != nil || rp.Lang != nil ||
+		rp.EALayout != nil || rp.SpecVanish != nil || rp.OMath != nil {
+		return false
+	}
+
+	return true
 }

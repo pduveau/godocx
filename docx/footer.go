@@ -99,10 +99,10 @@ func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *Footer {
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.Document.Body.SectPr.FooterReference = &ctypes.FooterReference{
+	rd.Document.Body.SectPr.FooterReference = append(rd.Document.Body.SectPr.FooterReference, ctypes.FooterReference{
 		Type: ftrType,
 		ID:   rID,
-	}
+	})
 
 	// Store footer for automatic serialization
 	rd.Footers = append(rd.Footers, footer)

@@ -41,6 +41,12 @@ func NewCellBorder(style stypes.BorderStyle, color string, space string, size in
 func (t Border) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:val"}, Value: string(t.Val)})
 
+	if t.Size != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:sz"}, Value: strconv.Itoa(*t.Size)})
+	}
+	if t.Space != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:space"}, Value: *t.Space})
+	}
 	if t.Color != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:color"}, Value: *t.Color})
 	}
@@ -53,9 +59,6 @@ func (t Border) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	if t.ThemeShade != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:themeShade"}, Value: *t.ThemeShade})
 	}
-	if t.Space != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:space"}, Value: *t.Space})
-	}
 
 	if t.Shadow != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:shadow"}, Value: string(*t.Shadow)})
@@ -63,10 +66,6 @@ func (t Border) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 	if t.Frame != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:frame"}, Value: string(*t.Frame)})
-	}
-
-	if t.Size != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:sz"}, Value: strconv.Itoa(*t.Size)})
 	}
 
 	return e.EncodeElement("", start)

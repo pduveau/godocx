@@ -8,8 +8,8 @@ import (
 
 // Document Final Section Properties : w:sectPr
 type SectionProp struct {
-	HeaderReference *HeaderReference                       `xml:"headerReference,omitempty"`
-	FooterReference *FooterReference                       `xml:"footerReference,omitempty"`
+	HeaderReference []HeaderReference                      `xml:"headerReference,omitempty"`
+	FooterReference []FooterReference                      `xml:"footerReference,omitempty"`
 	PageSize        *PageSize                              `xml:"pgSz,omitempty"`
 	Type            *GenSingleStrVal[stypes.SectionMark]   `xml:"type,omitempty"`
 	PageMargin      *PageMargin                            `xml:"pgMar,omitempty"`
@@ -17,6 +17,7 @@ type SectionProp struct {
 	FormProt        *GenSingleStrVal[stypes.OnOff]         `xml:"formProt,omitempty"`
 	TitlePg         *GenSingleStrVal[stypes.OnOff]         `xml:"titlePg,omitempty"`
 	TextDir         *GenSingleStrVal[stypes.TextDirection] `xml:"textDirection,omitempty"`
+	Cols            *Cols                                  `xml:"cols,omitempty"`
 	DocGrid         *DocGrid                               `xml:"docGrid,omitempty"`
 }
 
@@ -32,14 +33,14 @@ func (s SectionProp) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 		return err
 	}
 
-	if s.HeaderReference != nil {
-		if err := s.HeaderReference.MarshalXML(e, xml.StartElement{}); err != nil {
+	for _, v := range s.HeaderReference {
+		if err := v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return err
 		}
 	}
 
-	if s.FooterReference != nil {
-		if err := s.FooterReference.MarshalXML(e, xml.StartElement{}); err != nil {
+	for _, v := range s.FooterReference {
+		if err := v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return err
 		}
 	}
@@ -90,6 +91,12 @@ func (s SectionProp) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 		if s.TextDir.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textDirection"},
 		}); err != nil {
+			return err
+		}
+	}
+
+	if s.Cols != nil {
+		if s.Cols.MarshalXML(e, xml.StartElement{}); err != nil {
 			return err
 		}
 	}

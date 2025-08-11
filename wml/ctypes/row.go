@@ -56,6 +56,7 @@ func (r Row) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 }
 
 func (r *Row) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) {
+	r.Property = &RowProperty{}
 loop:
 	for {
 		currentToken, err := d.Token()
@@ -67,12 +68,10 @@ loop:
 		case xml.StartElement:
 			switch elem.Name.Local {
 			case "trPr":
-				prop := RowProperty{}
-				if err = d.DecodeElement(&prop, &elem); err != nil {
+				if err = d.DecodeElement(r.Property, &elem); err != nil {
 					return err
 				}
 
-				r.Property = &prop
 			case "tblPrEx":
 				propEx := PropException{}
 				if err = d.DecodeElement(&propEx, &elem); err != nil {

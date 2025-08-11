@@ -64,6 +64,10 @@ func DefaultRowProperty() *RowProperty {
 }
 
 func (r *RowProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	if r.NoMarshalling() {
+		return nil
+	}
+
 	start.Name.Local = "w:trPr"
 
 	err := e.EncodeToken(start)
@@ -92,6 +96,7 @@ func (r *RowProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 			return err
 		}
 	}
+
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
 }
 
@@ -268,7 +273,6 @@ func (r *RowProperty) MarshalChoice(e *xml.Encoder, start xml.StartElement) erro
 		if err = r.Header.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tblHeader"}}); err != nil {
 			return fmt.Errorf("marshaling tblHeader failed in table row property: %w", err)
 		}
-
 	}
 
 	if r.CellSpacing != nil {
@@ -290,6 +294,17 @@ func (r *RowProperty) MarshalChoice(e *xml.Encoder, start xml.StartElement) erro
 	}
 
 	return nil
+}
+
+func (r *RowProperty) NoMarshalling() bool {
+
+	if r.ConfStyle != nil || r.DivId != nil || r.GridBefore != nil || r.GridAfter != nil || r.WidthBefore != nil || r.WidthAfter != nil ||
+		r.CantSplit != nil || r.Height != nil || r.Header != nil || r.CellSpacing != nil || r.JC != nil || r.Hidden != nil ||
+		r.Ins != nil || r.Del != nil || r.Change != nil {
+		return false
+	}
+
+	return true
 }
 
 type TRPrChange struct {

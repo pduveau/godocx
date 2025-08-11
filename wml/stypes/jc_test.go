@@ -119,7 +119,7 @@ func TestJustification_UnmarshalXMLAttr(t *testing.T) {
 			expectError:  false,
 		},
 		{
-			name:         "Invalid attribute value",
+			name:         "invalid attribute value",
 			xmlAttrValue: "invalid",
 			expectError:  true,
 		},

@@ -8,11 +8,20 @@ import (
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
-var defaultStyleNSAttrs = map[string]string{
-	"xmlns:w":      "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
-	"xmlns:mc":     "http://schemas.openxmlformats.org/markup-compatibility/2006",
-	"xmlns:w14":    "http://schemas.microsoft.com/office/word/2010/wordml",
-	"mc:Ignorable": "w14",
+var defaultStyleNSAttrs = []string{
+	"xmlns:mc", "http://schemas.openxmlformats.org/markup-compatibility/2006",
+	"xmlns:r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+	"xmlns:w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+	"xmlns:w14", "http://schemas.microsoft.com/office/word/2010/wordml",
+	"xmlns:w15", "http://schemas.microsoft.com/office/word/2012/wordml",
+	"xmlns:w16cex", "http://schemas.microsoft.com/office/word/2018/wordml/cex",
+	"xmlns:w16cid", "http://schemas.microsoft.com/office/word/2016/wordml/cid",
+	"xmlns:w16", "http://schemas.microsoft.com/office/word/2018/wordml",
+	"xmlns:w16du", "http://schemas.microsoft.com/office/word/2023/wordml/word16du",
+	"xmlns:w16sdtdh", "http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash",
+	"xmlns:w16sdtfl", "http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock",
+	"xmlns:w16se", "http://schemas.microsoft.com/office/word/2015/wordml/symex",
+	"mc:Ignorable", "w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du",
 }
 
 // Style Definitions
@@ -36,9 +45,10 @@ func (s *Styles) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	start.Name.Local = "w:styles"
 
 	if len(s.Attr) == 0 {
-		for key, value := range defaultStyleNSAttrs {
-			attr := xml.Attr{Name: xml.Name{Local: key}, Value: value}
+		for i := 0; i < len(defaultStyleNSAttrs); {
+			attr := xml.Attr{Name: xml.Name{Local: defaultStyleNSAttrs[i]}, Value: defaultStyleNSAttrs[i+1]}
 			start.Attr = append(start.Attr, attr)
+			i += 2
 		}
 	} else {
 		start.Attr = s.Attr
@@ -227,15 +237,14 @@ func (s *Style) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	if s.Type != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:type"}, Value: string(*s.Type)})
 	}
-	if s.ID != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:styleId"}, Value: *s.ID})
-	}
-
 	if s.Default != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:default"}, Value: string(*s.Default)})
 	}
 	if s.CustomStyle != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:customStyle"}, Value: string(*s.CustomStyle)})
+	}
+	if s.ID != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:styleId"}, Value: *s.ID})
 	}
 
 	if err := e.EncodeToken(start); err != nil {

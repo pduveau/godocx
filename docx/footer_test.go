@@ -94,11 +94,11 @@ func TestRootDoc_AddFooter(t *testing.T) {
 	}
 
 	// Check that footer reference was added
-	if rd.Document.Body.SectPr.FooterReference == nil {
+	if len(rd.Document.Body.SectPr.FooterReference) == 0 {
 		t.Error("Footer reference was not added to section properties")
 	}
 
-	if rd.Document.Body.SectPr.FooterReference.Type != stypes.HdrFtrDefault {
+	if rd.Document.Body.SectPr.FooterReference[0].Type != stypes.HdrFtrDefault {
 		t.Error("Footer reference type is incorrect")
 	}
 }

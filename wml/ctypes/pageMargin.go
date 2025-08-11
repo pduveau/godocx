@@ -27,13 +27,13 @@ func (p PageMargin) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 		local string
 		value *int
 	}{
-		{"w:left", p.Left},
-		{"w:right", p.Right},
-		{"w:gutter", p.Gutter},
-		{"w:header", p.Header},
 		{"w:top", p.Top},
-		{"w:footer", p.Footer},
+		{"w:right", p.Right},
 		{"w:bottom", p.Bottom},
+		{"w:left", p.Left},
+		{"w:header", p.Header},
+		{"w:footer", p.Footer},
+		{"w:gutter", p.Gutter},
 	}
 
 	for _, attr := range attrs {

@@ -28,11 +28,11 @@ func (l LsdException) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	if l.Locked != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:locked"}, Value: string(*l.Locked)})
 	}
-	if l.UIPriority != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:uiPriority"}, Value: strconv.Itoa(*l.UIPriority)})
-	}
 	if l.SemiHidden != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:semiHidden"}, Value: string(*l.SemiHidden)})
+	}
+	if l.UIPriority != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:uiPriority"}, Value: strconv.Itoa(*l.UIPriority)})
 	}
 	if l.UnhideWhenUsed != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:unhideWhenUsed"}, Value: string(*l.UnhideWhenUsed)})
