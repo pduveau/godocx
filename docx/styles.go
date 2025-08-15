@@ -32,3 +32,34 @@ func (rd *RootDoc) GetStyleByID(styleID string, styleType stypes.StyleType) *cty
 	}
 	return nil
 }
+
+// AddOrReplaceStyle append or replace a style (identified by the ID attribut)
+//
+// Parameters:
+// - style the style to append or replace
+//
+// Returns:
+// - error in case of failure otherwise nil
+//
+// This method searches through the document's style list to find a style with the specified ID.
+// The provided ID cannot be blank or an ErrorInvalidStyleDefinition is return.
+// If the style with the provided ID is found and the type does not match the provide an
+// ErrorDifferentTypeStyleAlreadyExists error is return otherwise it is replaced.
+// If no matching style is found then the provided style is append to the list of styles.
+
+func (d *RootDoc) AddOrReplaceStyle(style ctypes.Style) error {
+	if *style.ID == "" {
+		return &ErrorInvalidStyleDefinition{}
+	}
+	for i, t := range d.DocStyles.StyleList {
+		if t.ID == style.ID {
+			if t.Type == style.Type {
+				d.DocStyles.StyleList[i] = style
+				return nil
+			}
+			return &ErrorDifferentTypeStyleAlreadyExists{}
+		}
+	}
+	d.DocStyles.StyleList = append(d.DocStyles.StyleList, style)
+	return nil
+}

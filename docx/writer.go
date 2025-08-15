@@ -106,22 +106,13 @@ func (rd *RootDoc) writeToZip(zw *zip.Writer) error {
 
 // serializeHeadersAndFooters serializes all headers and footers to the FileMap
 func (rd *RootDoc) serializeHeadersAndFooters() error {
-	// Serialize all headers
-	for _, header := range rd.Headers {
-		xmlData, err := marshal(header)
+	// Serialize all headers and footers
+	for _, headerFooter := range rd.HeadersFooters {
+		xmlData, err := marshal(headerFooter)
 		if err != nil {
 			return err
 		}
-		rd.FileMap.Store(header.filename, xmlData)
-	}
-
-	// Serialize all footers
-	for _, footer := range rd.Footers {
-		xmlData, err := marshal(footer)
-		if err != nil {
-			return err
-		}
-		rd.FileMap.Store(footer.filename, xmlData)
+		rd.FileMap.Store(headerFooter.filename, xmlData)
 	}
 
 	return nil

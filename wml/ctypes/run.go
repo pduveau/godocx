@@ -35,7 +35,7 @@ type RunChild struct {
 	DelText *Text `xml:"delText,omitempty"`
 
 	//Field Code
-	InstrText *Text `xml:"instrText,omitempty"`
+	InstrText *RawText `xml:"instrText,omitempty"`
 
 	//Deleted Field Code
 	DelInstrText *Text `xml:"delInstrText,omitempty"`
@@ -91,10 +91,12 @@ type RunChild struct {
 	//Tab Character
 	Tab *Empty `xml:"tab,omitempty"`
 
+	//Complex Field Character
+	FldChar *FldChar `xml:"fldChar,omitempty"`
+
 	//TODO:
 	// 	w:object    Inline Embedded Object
 	// w:pict    VML Object
-	// w:fldChar    Complex Field Character
 	// w:ruby    Phonetic Guide
 	// w:footnoteReference    Footnote Reference
 	// w:endnoteReference    Endnote Reference
@@ -173,37 +175,79 @@ loop:
 
 		switch elem := currentToken.(type) {
 		case xml.StartElement:
-			switch elem.Name.Local {
-			case "t":
-				txt := NewText()
-				if err = d.DecodeElement(txt, &elem); err != nil {
-					return err
+			child := RunChild{}
+			list := []struct {
+				field interface{}
+				attr  string
+			}{
+				{&child.Text, "t"},
+				{&child.Break, "br"},
+				{&child.DelText, "delText"},
+				{&child.InstrText, "instrText"},
+				{&child.DelInstrText, "delInstrText"},
+				{&child.NoBreakHyphen, "noBreakHyphen"},
+				{&child.SoftHyphen, "softHyphen"},
+				{&child.DayShort, "dayShort"},
+				{&child.MonthShort, "monthShort"},
+				{&child.YearShort, "yearShort"},
+				{&child.DayLong, "dayLong"},
+				{&child.MonthLong, "monthLong"},
+				{&child.YearLong, "yearLong"},
+				{&child.AnnotationRef, "annotationRef"},
+				{&child.FootnoteRef, "footnoteRef"},
+				{&child.EndnoteRef, "endnoteRef"},
+				{&child.Separator, "separator"},
+				{&child.ContSeparator, "continuationSeparator"},
+				{&child.Sym, "sym"},
+				{&child.PgNumBlock, "pgNum"},
+				{&child.CarrRtn, "cr"},
+				{&child.Tab, "tab"},
+				{&child.FldChar, "fldChar"},
+				{&child.LastRenPgBrk, "lastRenderedPageBreak"},
+				{&child.PTab, "ptab"},
+				{&child.CmntRef, "commentReference"},
+			}
+			for _, v := range list {
+				if v.attr == elem.Name.Local {
+					if err = d.DecodeElement(v.field, &elem); err != nil {
+						return err
+					}
+					r.Children = append(r.Children, child)
+					continue loop
 				}
+			}
 
-				r.Children = append(r.Children, RunChild{Text: txt})
+			switch elem.Name.Local {
 			case "rPr":
 				r.Property = &RunProperty{}
 				if err = d.DecodeElement(r.Property, &elem); err != nil {
 					return err
 				}
-			case "tab":
-				tabElem := &Empty{}
-				if err = d.DecodeElement(tabElem, &elem); err != nil {
-					return err
-				}
+			// case "t":
+			// 	txt := NewText()
+			// 	if err = d.DecodeElement(txt, &elem); err != nil {
+			// 		return err
+			// 	}
 
-				r.Children = append(r.Children, RunChild{
-					Tab: tabElem,
-				})
-			case "br":
-				br := Break{}
-				if err = d.DecodeElement(&br, &elem); err != nil {
-					return err
-				}
+			// 	r.Children = append(r.Children, RunChild{Text: txt})
+			// case "tab":
+			// 	tabElem := &Empty{}
+			// 	if err = d.DecodeElement(tabElem, &elem); err != nil {
+			// 		return err
+			// 	}
 
-				r.Children = append(r.Children, RunChild{
-					Break: &br,
-				})
+			// 	r.Children = append(r.Children, RunChild{
+			// 		Tab: tabElem,
+			// 	})
+			// case "br":
+			// 	br := Break{}
+			// 	if err = d.DecodeElement(&br, &elem); err != nil {
+			// 		return err
+			// 	}
+
+			// 	r.Children = append(r.Children, RunChild{
+			// 		Break: &br,
+			// 	})
 			case "drawing":
 				drawingElem := &dml.Drawing{}
 				if err = d.DecodeElement(drawingElem, &elem); err != nil {
@@ -248,6 +292,15 @@ func (s Sym) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:char"}, Value: *s.Char})
 	}
 
+	return e.EncodeElement("", start)
+}
+
+type FldChar struct {
+	FldCharType stypes.FieldCharType `xml:"fldCharType,attr"`
+}
+
+func (s FldChar) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:fldCharType"}, Value: string(s.FldCharType)})
 	return e.EncodeElement("", start)
 }
 
@@ -299,6 +352,8 @@ func (r *Run) MarshalChild(e *xml.Encoder) error {
 			err = child.CarrRtn.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:cr"}})
 		case child.Tab != nil:
 			err = child.Tab.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tab"}})
+		case child.FldChar != nil:
+			err = child.FldChar.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:fldChar"}})
 		case child.Drawing != nil:
 			err = child.Drawing.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:drawing"}})
 		case child.LastRenPgBrk != nil:
@@ -307,7 +362,6 @@ func (r *Run) MarshalChild(e *xml.Encoder) error {
 			err = child.PTab.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:ptab"}})
 		case child.CmntRef != nil:
 			err = child.CmntRef.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:commentReference"}})
-
 		}
 
 		if err != nil {

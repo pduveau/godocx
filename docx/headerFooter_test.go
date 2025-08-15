@@ -9,15 +9,16 @@ import (
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
-func TestHeader_MarshalXML(t *testing.T) {
+func TestHeaderFooter_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Header
+		input    HeaderFooter
 		expected []string
 	}{
 		{
 			name: "Empty Header",
-			input: Header{
+			input: HeaderFooter{
+				xmlname:  "w:hdr",
 				Children: []DocumentChild{},
 			},
 			expected: []string{
@@ -28,17 +29,18 @@ func TestHeader_MarshalXML(t *testing.T) {
 			},
 		},
 		{
-			name: "Header with Paragraph",
-			input: Header{
+			name: "F with Paragraph",
+			input: HeaderFooter{
+				xmlname: "w:ftr",
 				Children: []DocumentChild{
 					{Para: newTestParagraph("Test Header")},
 				},
 			},
 			expected: []string{
-				`<w:hdr`,
+				`<w:ftr`,
 				`xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"`,
 				`xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"`,
-				`</w:hdr>`,
+				`</w:ftr>`,
 			},
 		},
 	}
@@ -106,7 +108,7 @@ func TestRootDoc_AddHeader(t *testing.T) {
 
 func TestHeader_AddParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	header := rd.NewHeader("word/header1.xml")
+	header := rd.newHeader("word/header1.xml")
 
 	para := header.AddParagraph("Test Header Text")
 
@@ -125,7 +127,7 @@ func TestHeader_AddParagraph(t *testing.T) {
 
 func TestHeader_AddEmptyParagraph(t *testing.T) {
 	rd := NewRootDoc()
-	header := rd.NewHeader("word/header1.xml")
+	header := rd.newHeader("word/header1.xml")
 
 	para := header.AddEmptyParagraph()
 
@@ -144,7 +146,7 @@ func TestHeader_AddEmptyParagraph(t *testing.T) {
 
 func TestRootDoc_SaveHeader(t *testing.T) {
 	rd := NewRootDoc()
-	header := rd.NewHeader("word/header1.xml")
+	header := rd.newHeader("word/header1.xml")
 	header.AddParagraph("Test Header")
 
 	err := rd.SaveHeader(header)

@@ -22,8 +22,8 @@ type RootDoc struct {
 	ImageCount uint
 
 	// Headers and footers storage
-	Headers []*Header // Headers stores all headers for automatic serialization
-	Footers []*Footer // Footers stores all footers for automatic serialization
+	HeadersFooters []*HeaderFooter // Headers stores all headers for automatic serialization
+	//	Footers []*Footer // Footers stores all footers for automatic serialization
 }
 
 // NewRootDoc creates a new instance of the RootDoc structure.
@@ -73,4 +73,15 @@ func LoadStyles(fileName string, fileBytes []byte) (*ctypes.Styles, error) {
 
 	styles.RelativePath = fileName
 	return &styles, nil
+}
+
+func LoadHeaderFooter(rd *RootDoc, fileName string, fileBytes []byte) (*HeaderFooter, error) {
+	hf := HeaderFooter{Root: rd, filename: fileName}
+
+	err := xml.Unmarshal(fileBytes, &hf)
+	if err != nil {
+		return nil, err
+	}
+
+	return &hf, nil
 }

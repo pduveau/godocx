@@ -370,6 +370,22 @@ func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
 	return style, nil
 }
 
+// AddTab add the tabulations to the paragraph proprety
+//
+// Parameters:
+// - tab is a tab definition
+//
+// Returns:
+// - pointer to the paragraph
+func (p *Paragraph) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *Paragraph {
+	p.ct.Property.Tabs.Tab = append(p.ct.Property.Tabs.Tab, ctypes.Tab{
+		Val:        val,
+		Position:   position,
+		LeaderChar: &leaderChar,
+	})
+	return p
+}
+
 func (p *Paragraph) AddLink(text string, link string) *Hyperlink {
 	rId := p.root.Document.addLinkRelation(link)
 

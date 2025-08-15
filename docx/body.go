@@ -18,6 +18,7 @@ type Body struct {
 type DocumentChild struct {
 	Para  *Paragraph
 	Table *Table
+	Toc   *toc
 }
 
 // Use this function to initialize a new Body before adding content to it.

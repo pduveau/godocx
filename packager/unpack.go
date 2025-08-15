@@ -127,6 +127,24 @@ func Unpack(content *[]byte) (*docx.RootDoc, error) {
 			}
 			delete(fileIndex, stylesPath)
 			rd.DocStyles = stylesObj
+
+		case constants.Header_Type:
+			fallthrough
+		case constants.Footer_Type:
+			sFileName := relation.Target
+			if sFileName == "" {
+				continue
+			}
+			filePath := path.Join(wordDir, sFileName)
+
+			//Load Styles
+			fileData := fileIndex[filePath]
+			fileObj, err := docx.LoadHeaderFooter(rd, filePath, fileData)
+			if err != nil {
+				return nil, err
+			}
+			delete(fileIndex, filePath)
+			rd.HeadersFooters = append(rd.HeadersFooters, fileObj)
 		}
 	}
 

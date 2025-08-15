@@ -69,3 +69,55 @@ func (t *Text) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) 
 		}
 	}
 }
+
+type RawText struct {
+	XMLName xml.Name
+	Text    string  `xml:",innerxml"`
+	Space   *string `xml:"xml:space,attr,omitempty"`
+}
+
+func (t *RawText) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) {
+	var buf bytes.Buffer
+
+	for _, attr := range start.Attr {
+		if attr.Name.Local == "space" {
+			t.Space = &attr.Value
+			break
+		}
+	}
+
+	for {
+		token, err := d.Token()
+		if err != nil {
+			return err
+		}
+
+		switch tokenElem := token.(type) {
+		case xml.CharData:
+			buf.Write([]byte(tokenElem))
+		case xml.EndElement:
+			if tokenElem == start.End() {
+				t.Text = buf.String()
+				return nil
+			}
+		}
+	}
+}
+
+func (t *RawText) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+	type _rawtext RawText
+	var v = *(*_rawtext)(t)
+
+	v.XMLName.Local = start.Name.Local
+
+	return e.Encode(v)
+}
+
+func RawTextFromString(text string) *RawText {
+	t := &RawText{Text: text}
+	if strings.TrimSpace(text) != text {
+		xmlSpace := "preserve"
+		t.Space = &xmlSpace
+	}
+	return t
+}
