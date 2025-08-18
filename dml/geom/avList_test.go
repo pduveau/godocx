@@ -1,19 +1,21 @@
-package geom
+package geom_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/pduveau/godocx/dml/geom"
 )
 
 func TestMarshalAdjustValues(t *testing.T) {
 	tests := []struct {
-		adjustValues *AdjustValues
+		adjustValues *geom.AdjustValues
 		expectedXML  string
 	}{
 		{
-			adjustValues: &AdjustValues{
-				ShapeGuides: []ShapeGuide{
+			adjustValues: &geom.AdjustValues{
+				ShapeGuides: []geom.ShapeGuide{
 					{Name: "guide1", Formula: "formula1"},
 					{Name: "guide2", Formula: "formula2"},
 				},
@@ -21,8 +23,8 @@ func TestMarshalAdjustValues(t *testing.T) {
 			expectedXML: `<a:avLst><a:gd name="guide1" fmla="formula1"></a:gd><a:gd name="guide2" fmla="formula2"></a:gd></a:avLst>`,
 		},
 		{
-			adjustValues: &AdjustValues{
-				ShapeGuides: []ShapeGuide{},
+			adjustValues: &geom.AdjustValues{
+				ShapeGuides: []geom.ShapeGuide{},
 			},
 			expectedXML: `<a:avLst></a:avLst>`,
 		},
@@ -45,12 +47,12 @@ func TestMarshalAdjustValues(t *testing.T) {
 func TestUnmarshalAdjustValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected AdjustValues
+		expected geom.AdjustValues
 	}{
 		{
 			inputXML: `<a:avLst><a:gd name="guide1" fmla="formula1"></a:gd><a:gd name="guide2" fmla="formula2"></a:gd></a:avLst>`,
-			expected: AdjustValues{
-				ShapeGuides: []ShapeGuide{
+			expected: geom.AdjustValues{
+				ShapeGuides: []geom.ShapeGuide{
 					{Name: "guide1", Formula: "formula1"},
 					{Name: "guide2", Formula: "formula2"},
 				},
@@ -58,15 +60,15 @@ func TestUnmarshalAdjustValues(t *testing.T) {
 		},
 		{
 			inputXML: `<a:avLst></a:avLst>`,
-			expected: AdjustValues{
-				ShapeGuides: []ShapeGuide{},
+			expected: geom.AdjustValues{
+				ShapeGuides: []geom.ShapeGuide{},
 			},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var adjustValues AdjustValues
+			var adjustValues geom.AdjustValues
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &adjustValues)
 			if err != nil {

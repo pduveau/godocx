@@ -1,4 +1,4 @@
-package dmlct
+package dmlct_test
 
 import (
 	"fmt"

@@ -1,22 +1,24 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTblOverlapFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TblOverlap
+		expected stypes.TblOverlap
 	}{
-		{"never", TblOverlapNever},
-		{"overlap", TblOverlapOverlap},
+		{"never", stypes.TblOverlapNever},
+		{"overlap", stypes.TblOverlapOverlap},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TblOverlapFromStr(tt.input)
+			result, err := stypes.TblOverlapFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -31,7 +33,7 @@ func TestTblOverlapFromStr_ValidValues(t *testing.T) {
 func TestTblOverlapFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TblOverlapFromStr(input)
+	result, err := stypes.TblOverlapFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -46,17 +48,17 @@ func TestTblOverlapFromStr_InvalidValue(t *testing.T) {
 func TestTblOverlap_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TblOverlap
+		expected stypes.TblOverlap
 	}{
-		{`<element overlap="never"></element>`, TblOverlapNever},
-		{`<element overlap="overlap"></element>`, TblOverlapOverlap},
+		{`<element overlap="never"></element>`, stypes.TblOverlapNever},
+		{`<element overlap="overlap"></element>`, stypes.TblOverlapOverlap},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name   `xml:"element"`
-				Overlap TblOverlap `xml:"overlap,attr"`
+				XMLName xml.Name          `xml:"element"`
+				Overlap stypes.TblOverlap `xml:"overlap,attr"`
 			}
 
 			var elem Element
@@ -77,8 +79,8 @@ func TestTblOverlap_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element overlap="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name   `xml:"element"`
-		Overlap TblOverlap `xml:"overlap,attr"`
+		XMLName xml.Name          `xml:"element"`
+		Overlap stypes.TblOverlap `xml:"overlap,attr"`
 	}
 
 	var elem Element

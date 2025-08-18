@@ -1,25 +1,27 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTextboxTightWrapFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TextboxTightWrap
+		expected stypes.TextboxTightWrap
 	}{
-		{"none", TextboxTightWrapNone},
-		{"allLines", TextboxTightWrapAllLines},
-		{"firstAndLastLine", TextboxTightWrapFirstAndLastLine},
-		{"firstLineOnly", TextboxTightWrapFirstLineOnly},
-		{"lastLineOnly", TextboxTightWrapLastLineOnly},
+		{"none", stypes.TextboxTightWrapNone},
+		{"allLines", stypes.TextboxTightWrapAllLines},
+		{"firstAndLastLine", stypes.TextboxTightWrapFirstAndLastLine},
+		{"firstLineOnly", stypes.TextboxTightWrapFirstLineOnly},
+		{"lastLineOnly", stypes.TextboxTightWrapLastLineOnly},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TextboxTightWrapFromStr(tt.input)
+			result, err := stypes.TextboxTightWrapFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -34,7 +36,7 @@ func TestTextboxTightWrapFromStr_ValidValues(t *testing.T) {
 func TestTextboxTightWrapFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TextboxTightWrapFromStr(input)
+	result, err := stypes.TextboxTightWrapFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -49,20 +51,20 @@ func TestTextboxTightWrapFromStr_InvalidValue(t *testing.T) {
 func TestTextboxTightWrap_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TextboxTightWrap
+		expected stypes.TextboxTightWrap
 	}{
-		{`<element val="none"></element>`, TextboxTightWrapNone},
-		{`<element val="allLines"></element>`, TextboxTightWrapAllLines},
-		{`<element val="firstAndLastLine"></element>`, TextboxTightWrapFirstAndLastLine},
-		{`<element val="firstLineOnly"></element>`, TextboxTightWrapFirstLineOnly},
-		{`<element val="lastLineOnly"></element>`, TextboxTightWrapLastLineOnly},
+		{`<element val="none"></element>`, stypes.TextboxTightWrapNone},
+		{`<element val="allLines"></element>`, stypes.TextboxTightWrapAllLines},
+		{`<element val="firstAndLastLine"></element>`, stypes.TextboxTightWrapFirstAndLastLine},
+		{`<element val="firstLineOnly"></element>`, stypes.TextboxTightWrapFirstLineOnly},
+		{`<element val="lastLineOnly"></element>`, stypes.TextboxTightWrapLastLineOnly},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name         `xml:"element"`
-				Val     TextboxTightWrap `xml:"val,attr"`
+				XMLName xml.Name                `xml:"element"`
+				Val     stypes.TextboxTightWrap `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -83,8 +85,8 @@ func TestTextboxTightWrap_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name         `xml:"element"`
-		Val     TextboxTightWrap `xml:"val,attr"`
+		XMLName xml.Name                `xml:"element"`
+		Val     stypes.TextboxTightWrap `xml:"val,attr"`
 	}
 
 	var elem Element

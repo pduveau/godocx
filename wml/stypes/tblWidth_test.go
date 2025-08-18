@@ -1,24 +1,26 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTableWidthFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TableWidth
+		expected stypes.TableWidth
 	}{
-		{"dxa", TableWidthDxa},
-		{"auto", TableWidthAuto},
-		{"pct", TableWidthPct},
-		{"nil", TableWidthNil},
+		{"dxa", stypes.TableWidthDxa},
+		{"auto", stypes.TableWidthAuto},
+		{"pct", stypes.TableWidthPct},
+		{"nil", stypes.TableWidthNil},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TableWidthFromStr(tt.input)
+			result, err := stypes.TableWidthFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -33,7 +35,7 @@ func TestTableWidthFromStr_ValidValues(t *testing.T) {
 func TestTableWidthFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TableWidthFromStr(input)
+	result, err := stypes.TableWidthFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -49,31 +51,31 @@ func TestTableWidth_UnmarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		name         string
 		xmlAttrValue string
-		expected     TableWidth
+		expected     stypes.TableWidth
 		expectError  bool
 	}{
 		{
 			name:         "Valid attribute 'dxa'",
 			xmlAttrValue: "dxa",
-			expected:     TableWidthDxa,
+			expected:     stypes.TableWidthDxa,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'auto'",
 			xmlAttrValue: "auto",
-			expected:     TableWidthAuto,
+			expected:     stypes.TableWidthAuto,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'pct'",
 			xmlAttrValue: "pct",
-			expected:     TableWidthPct,
+			expected:     stypes.TableWidthPct,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'nil'",
 			xmlAttrValue: "nil",
-			expected:     TableWidthNil,
+			expected:     stypes.TableWidthNil,
 			expectError:  false,
 		},
 		{
@@ -85,7 +87,7 @@ func TestTableWidth_UnmarshalXMLAttr(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var tw TableWidth
+			var tw stypes.TableWidth
 			attr := xml.Attr{Name: xml.Name{Local: "width"}, Value: tt.xmlAttrValue}
 
 			err := tw.UnmarshalXMLAttr(attr)

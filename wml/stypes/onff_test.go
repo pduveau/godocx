@@ -1,26 +1,28 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestOnOffFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected OnOff
+		expected stypes.OnOff
 	}{
-		{"0", OnOffZero},
-		{"1", OnOffOne},
-		{"false", OnOffFalse},
-		{"true", OnOffTrue},
-		{"off", OnOffOff},
-		{"on", OnOffOn},
+		{"0", stypes.OnOffZero},
+		{"1", stypes.OnOffOne},
+		{"false", stypes.OnOffFalse},
+		{"true", stypes.OnOffTrue},
+		{"off", stypes.OnOffOff},
+		{"on", stypes.OnOffOn},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := OnOffFromStr(tt.input)
+			result, err := stypes.OnOffFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -35,7 +37,7 @@ func TestOnOffFromStr_ValidValues(t *testing.T) {
 func TestOnOffFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := OnOffFromStr(input)
+	result, err := stypes.OnOffFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -50,21 +52,21 @@ func TestOnOffFromStr_InvalidValue(t *testing.T) {
 func TestOnOff_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected OnOff
+		expected stypes.OnOff
 	}{
-		{`<element onOff="0"></element>`, OnOffZero},
-		{`<element onOff="1"></element>`, OnOffOne},
-		{`<element onOff="false"></element>`, OnOffFalse},
-		{`<element onOff="true"></element>`, OnOffTrue},
-		{`<element onOff="off"></element>`, OnOffOff},
-		{`<element onOff="on"></element>`, OnOffOn},
+		{`<element onOff="0"></element>`, stypes.OnOffZero},
+		{`<element onOff="1"></element>`, stypes.OnOffOne},
+		{`<element onOff="false"></element>`, stypes.OnOffFalse},
+		{`<element onOff="true"></element>`, stypes.OnOffTrue},
+		{`<element onOff="off"></element>`, stypes.OnOffOff},
+		{`<element onOff="on"></element>`, stypes.OnOffOn},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				OnOff   OnOff    `xml:"onOff,attr"`
+				XMLName xml.Name     `xml:"element"`
+				OnOff   stypes.OnOff `xml:"onOff,attr"`
 			}
 
 			var elem Element
@@ -85,8 +87,8 @@ func TestOnOff_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element onOff="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		OnOff   OnOff    `xml:"onOff,attr"`
+		XMLName xml.Name     `xml:"element"`
+		OnOff   stypes.OnOff `xml:"onOff,attr"`
 	}
 
 	var elem Element

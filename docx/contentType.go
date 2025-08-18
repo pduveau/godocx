@@ -7,7 +7,7 @@ import (
 )
 
 // Types represents the root structure of the XML document.
-type contentTypes struct {
+type ContentTypes struct {
 	XMLName  xml.Name   `xml:"http://schemas.openxmlformats.org/package/2006/content-types Types"`
 	Default  []Default  `xml:"Default"`
 	Override []Override `xml:"Override"`
@@ -25,7 +25,7 @@ type Override struct {
 	ContentType string `xml:"ContentType,attr"`
 }
 
-func (c *contentTypes) AddExtension(extension, contentType string) error {
+func (c *ContentTypes) AddExtension(extension, contentType string) error {
 	c.Default = append(c.Default, Default{
 		Extension:   extension,
 		ContentType: contentType,
@@ -34,7 +34,7 @@ func (c *contentTypes) AddExtension(extension, contentType string) error {
 	return nil
 }
 
-func (c *contentTypes) AddOverride(partName, contentType string) error {
+func (c *ContentTypes) AddOverride(partName, contentType string) error {
 	c.Override = append(c.Override, Override{
 		PartName:    partName,
 		ContentType: contentType,

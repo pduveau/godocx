@@ -1,20 +1,21 @@
-package docx
+package docx_test
 
 import (
 	"encoding/xml"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/docx"
 )
 
 func TestMarshal(t *testing.T) {
-	types := contentTypes{
-		Default: []Default{
+	types := docx.ContentTypes{
+		Default: []docx.Default{
 			{"xml", "application/xml"},
 			{"rels", "application/vnd.openxmlformats-package.relationships+xml"},
 			{"jpeg", "image/jpeg"},
 		},
-		Override: []Override{
+		Override: []docx.Override{
 			{"/word/document.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"},
 			{"/customXml/itemProps1.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml"},
 			{"/word/numbering.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"},
@@ -29,7 +30,7 @@ func TestMarshal(t *testing.T) {
 		},
 	}
 
-	contentType, err := MIMEFromExt(".png")
+	contentType, err := docx.MIMEFromExt(".png")
 	if err != nil {
 		t.Error(err)
 	}
@@ -70,20 +71,20 @@ func TestUnmarshal(t *testing.T) {
 	<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 </Types>`
 
-	var types contentTypes
+	var types docx.ContentTypes
 	err := xml.Unmarshal([]byte(xmlData), &types)
 	if err != nil {
 		t.Fatalf("Error unmarshalling XML: %v", err)
 	}
 
-	expected := contentTypes{
+	expected := docx.ContentTypes{
 		XMLName: xml.Name{Space: "http://schemas.openxmlformats.org/package/2006/content-types", Local: "Types"},
-		Default: []Default{
+		Default: []docx.Default{
 			{"xml", "application/xml"},
 			{"rels", "application/vnd.openxmlformats-package.relationships+xml"},
 			{"jpeg", "image/jpeg"},
 		},
-		Override: []Override{
+		Override: []docx.Override{
 			{"/word/document.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"},
 			{"/customXml/itemProps1.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml"},
 			{"/word/numbering.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"},
@@ -106,8 +107,8 @@ func TestUnmarshal(t *testing.T) {
 }
 
 func TestAddExtension(t *testing.T) {
-	types := contentTypes{}
-	mime, err := MIMEFromExt(".png")
+	types := docx.ContentTypes{}
+	mime, err := docx.MIMEFromExt(".png")
 	if err != nil {
 		t.Error(err)
 	}
@@ -116,8 +117,8 @@ func TestAddExtension(t *testing.T) {
 		t.Errorf("Expected no error but got %v", err)
 	}
 
-	expected := contentTypes{
-		Default: []Default{
+	expected := docx.ContentTypes{
+		Default: []docx.Default{
 			{"png", "image/png"},
 		},
 	}
@@ -130,11 +131,11 @@ func TestAddExtension(t *testing.T) {
 }
 
 func TestAddOverride(t *testing.T) {
-	types := contentTypes{}
+	types := docx.ContentTypes{}
 	types.AddOverride("/customXml/item2.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml")
 
-	expected := contentTypes{
-		Override: []Override{
+	expected := docx.ContentTypes{
+		Override: []docx.Override{
 			{"/customXml/item2.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml"},
 		},
 	}

@@ -1,18 +1,21 @@
-package dmlct
+package dmlct_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml/dmlct"
 )
 
 func TestMarshalCNvPr(t *testing.T) {
 	tests := []struct {
-		cnvpr       *CNvPr
+		cnvpr       *dmlct.CNvPr
 		expectedXML string
 	}{
 		{
-			cnvpr: &CNvPr{
+			cnvpr: &dmlct.CNvPr{
 				ID:          1,
 				Name:        "Drawing1",
 				Description: "Description of Drawing1",
@@ -20,7 +23,7 @@ func TestMarshalCNvPr(t *testing.T) {
 			expectedXML: `<pic:cNvPr id="1" name="Drawing1" descr="Description of Drawing1"></pic:cNvPr>`,
 		},
 		{
-			cnvpr: &CNvPr{
+			cnvpr: &dmlct.CNvPr{
 				ID:   2,
 				Name: "Drawing2",
 			},
@@ -54,11 +57,11 @@ func TestMarshalCNvPr(t *testing.T) {
 func TestUnmarshalCNvPr(t *testing.T) {
 	tests := []struct {
 		inputXML      string
-		expectedCNvPr CNvPr
+		expectedCNvPr dmlct.CNvPr
 	}{
 		{
 			inputXML: `<pic:cNvPr id="1" name="Drawing1" descr="Description of Drawing1"></pic:cNvPr>`,
-			expectedCNvPr: CNvPr{
+			expectedCNvPr: dmlct.CNvPr{
 				ID:          1,
 				Name:        "Drawing1",
 				Description: "Description of Drawing1",
@@ -66,7 +69,7 @@ func TestUnmarshalCNvPr(t *testing.T) {
 		},
 		{
 			inputXML: `<pic:cNvPr id="2" name="Drawing2"></pic:cNvPr>`,
-			expectedCNvPr: CNvPr{
+			expectedCNvPr: dmlct.CNvPr{
 				ID:   2,
 				Name: "Drawing2",
 			},
@@ -75,21 +78,17 @@ func TestUnmarshalCNvPr(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var cnvpr CNvPr
+			var cnvpr dmlct.CNvPr
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &cnvpr)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if cnvpr.ID != tt.expectedCNvPr.ID {
-				t.Errorf("Expected ID %d, but got %d", tt.expectedCNvPr.ID, cnvpr.ID)
-			}
-			if cnvpr.Name != tt.expectedCNvPr.Name {
-				t.Errorf("Expected Name %s, but got %s", tt.expectedCNvPr.Name, cnvpr.Name)
-			}
-			if cnvpr.Description != tt.expectedCNvPr.Description {
-				t.Errorf("Expected Description %s, but got %s", tt.expectedCNvPr.Description, cnvpr.Description)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expectedCNvPr, cnvpr, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

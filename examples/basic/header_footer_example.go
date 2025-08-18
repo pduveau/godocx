@@ -21,11 +21,11 @@ func main() {
 
 	// Add a default header (no manual save needed!)
 	header := doc.AddHeader(stypes.HdrFtrDefault)
-	header.AddParagraph("This is the default header - appears on all pages")
+	header.AddParagraphText("This is the default header - appears on all pages")
 
 	// Add a default footer (no manual save needed!)
 	footer := doc.AddFooter(stypes.HdrFtrDefault)
-	footer.AddParagraph("This is the default footer - appears on all pages")
+	footer.AddParagraphText("This is the default footer - appears on all pages")
 
 	// Save the document (headers and footers are automatically included)
 	if err := doc.SaveTo("header_footer_example.docx"); err != nil {

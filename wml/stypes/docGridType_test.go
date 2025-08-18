@@ -1,24 +1,26 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestDocGridTypeFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected DocGridType
+		expected stypes.DocGridType
 	}{
-		{"default", DocGridDefault},
-		{"lines", DocGridLines},
-		{"linesAndChars", DocGridLinesAndChars},
-		{"snapToChars", DocGridSnapToChars},
+		{"default", stypes.DocGridDefault},
+		{"lines", stypes.DocGridLines},
+		{"linesAndChars", stypes.DocGridLinesAndChars},
+		{"snapToChars", stypes.DocGridSnapToChars},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := DocGridTypeFromStr(tt.input)
+			result, err := stypes.DocGridTypeFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -33,7 +35,7 @@ func TestDocGridTypeFromStr_ValidValues(t *testing.T) {
 func TestDocGridTypeFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := DocGridTypeFromStr(input)
+	result, err := stypes.DocGridTypeFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -48,19 +50,19 @@ func TestDocGridTypeFromStr_InvalidValue(t *testing.T) {
 func TestDocGridType_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected DocGridType
+		expected stypes.DocGridType
 	}{
-		{`<element gridType="default"></element>`, DocGridDefault},
-		{`<element gridType="lines"></element>`, DocGridLines},
-		{`<element gridType="linesAndChars"></element>`, DocGridLinesAndChars},
-		{`<element gridType="snapToChars"></element>`, DocGridSnapToChars},
+		{`<element gridType="default"></element>`, stypes.DocGridDefault},
+		{`<element gridType="lines"></element>`, stypes.DocGridLines},
+		{`<element gridType="linesAndChars"></element>`, stypes.DocGridLinesAndChars},
+		{`<element gridType="snapToChars"></element>`, stypes.DocGridSnapToChars},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName  xml.Name    `xml:"element"`
-				GridType DocGridType `xml:"gridType,attr"`
+				XMLName  xml.Name           `xml:"element"`
+				GridType stypes.DocGridType `xml:"gridType,attr"`
 			}
 
 			var elem Element
@@ -81,8 +83,8 @@ func TestDocGridType_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element gridType="invalidValue"></element>`
 
 	type Element struct {
-		XMLName  xml.Name    `xml:"element"`
-		GridType DocGridType `xml:"gridType,attr"`
+		XMLName  xml.Name           `xml:"element"`
+		GridType stypes.DocGridType `xml:"gridType,attr"`
 	}
 
 	var elem Element

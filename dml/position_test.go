@@ -1,19 +1,20 @@
-package dml
+package dml_test
 
 import (
 	"encoding/xml"
 	"testing"
 
+	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestMarshalPoistionH(t *testing.T) {
 	tests := []struct {
-		positionH   *PoistionH
+		positionH   *dml.PositionH
 		expectedXML string
 	}{
 		{
-			positionH: &PoistionH{
+			positionH: &dml.PositionH{
 				RelativeFrom: dmlst.RelFromHMargin,
 				PosOffset:    100,
 			},
@@ -38,11 +39,11 @@ func TestMarshalPoistionH(t *testing.T) {
 func TestUnmarshalPoistionH(t *testing.T) {
 	tests := []struct {
 		inputXML    string
-		expectedPos PoistionH
+		expectedPos dml.PositionH
 	}{
 		{
 			inputXML: `<wp:positionH relativeFrom="margin"><wp:posOffset>100</wp:posOffset></wp:positionH>`,
-			expectedPos: PoistionH{
+			expectedPos: dml.PositionH{
 				RelativeFrom: dmlst.RelFromHMargin,
 				PosOffset:    100,
 			},
@@ -51,7 +52,7 @@ func TestUnmarshalPoistionH(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var pos PoistionH
+			var pos dml.PositionH
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &pos)
 			if err != nil {
@@ -70,11 +71,11 @@ func TestUnmarshalPoistionH(t *testing.T) {
 
 func TestMarshalPoistionV(t *testing.T) {
 	tests := []struct {
-		positionV   *PoistionV
+		positionV   *dml.PositionV
 		expectedXML string
 	}{
 		{
-			positionV: &PoistionV{
+			positionV: &dml.PositionV{
 				RelativeFrom: dmlst.RelFromVParagraph,
 				PosOffset:    200,
 			},
@@ -99,11 +100,11 @@ func TestMarshalPoistionV(t *testing.T) {
 func TestUnmarshalPoistionV(t *testing.T) {
 	tests := []struct {
 		inputXML    string
-		expectedPos PoistionV
+		expectedPos dml.PositionV
 	}{
 		{
 			inputXML: `<wp:positionV relativeFrom="paragraph"><wp:posOffset>200</wp:posOffset></wp:positionV>`,
-			expectedPos: PoistionV{
+			expectedPos: dml.PositionV{
 				RelativeFrom: dmlst.RelFromVParagraph,
 				PosOffset:    200,
 			},
@@ -112,7 +113,7 @@ func TestUnmarshalPoistionV(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var pos PoistionV
+			var pos dml.PositionV
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &pos)
 			if err != nil {

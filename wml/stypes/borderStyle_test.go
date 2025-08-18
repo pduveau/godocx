@@ -1,25 +1,27 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 // TestBorderStyleFromStr tests the BorderStyleFromStr function with a few example values.
 func TestBorderStyleFromStr(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected BorderStyle
+		expected stypes.BorderStyle
 		hasError bool
 	}{
-		{"nil", BorderStyleNil, false},
-		{"single", BorderStyleSingle, false},
-		{"double", BorderStyleDouble, false},
+		{"nil", stypes.BorderStyleNil, false},
+		{"single", stypes.BorderStyleSingle, false},
+		{"double", stypes.BorderStyleDouble, false},
 		{"invalid", "", true},
 	}
 
 	for _, test := range tests {
-		result, err := BorderStyleFromStr(test.input)
+		result, err := stypes.BorderStyleFromStr(test.input)
 		if (err != nil) != test.hasError {
 			t.Errorf("BorderStyleFromStr(%q) error = %v, hasError %v", test.input, err, test.hasError)
 		}
@@ -29,20 +31,20 @@ func TestBorderStyleFromStr(t *testing.T) {
 	}
 }
 
-// TestUnmarshalXMLAttr tests the UnmarshalXMLAttr method for the BorderStyle type.
+// TestUnmarshalXMLAttr tests the UnmarshalXMLAttr method for the stypes.BorderStyle type.
 func TestBorderStyleUnmarshal(t *testing.T) {
 	tests := []struct {
 		input    xml.Attr
-		expected BorderStyle
+		expected stypes.BorderStyle
 		hasError bool
 	}{
-		{xml.Attr{Name: xml.Name{Local: "border"}, Value: "dotted"}, BorderStyleDotted, false},
-		{xml.Attr{Name: xml.Name{Local: "border"}, Value: "dashed"}, BorderStyleDashed, false},
+		{xml.Attr{Name: xml.Name{Local: "border"}, Value: "dotted"}, stypes.BorderStyleDotted, false},
+		{xml.Attr{Name: xml.Name{Local: "border"}, Value: "dashed"}, stypes.BorderStyleDashed, false},
 		{xml.Attr{Name: xml.Name{Local: "border"}, Value: "invalid"}, "", true},
 	}
 
 	for _, test := range tests {
-		var result BorderStyle
+		var result stypes.BorderStyle
 		err := result.UnmarshalXMLAttr(test.input)
 		if (err != nil) != test.hasError {
 			t.Errorf("UnmarshalXMLAttr(%v) error = %v, hasError %v", test.input, err, test.hasError)

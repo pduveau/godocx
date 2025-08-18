@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestBreakTypeFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected BreakType
+		expected stypes.BreakType
 	}{
-		{"page", BreakTypePage},
-		{"column", BreakTypeColumn},
-		{"textWrapping", BreakTypeTextWrapping},
+		{"page", stypes.BreakTypePage},
+		{"column", stypes.BreakTypeColumn},
+		{"textWrapping", stypes.BreakTypeTextWrapping},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := BreakTypeFromStr(tt.input)
+			result, err := stypes.BreakTypeFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestBreakTypeFromStr_ValidValues(t *testing.T) {
 func TestBreakTypeFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := BreakTypeFromStr(input)
+	result, err := stypes.BreakTypeFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestBreakTypeFromStr_InvalidValue(t *testing.T) {
 func TestBreakType_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected BreakType
+		expected stypes.BreakType
 	}{
-		{`<element breakType="page"></element>`, BreakTypePage},
-		{`<element breakType="column"></element>`, BreakTypeColumn},
-		{`<element breakType="textWrapping"></element>`, BreakTypeTextWrapping},
+		{`<element breakType="page"></element>`, stypes.BreakTypePage},
+		{`<element breakType="column"></element>`, stypes.BreakTypeColumn},
+		{`<element breakType="textWrapping"></element>`, stypes.BreakTypeTextWrapping},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName   xml.Name  `xml:"element"`
-				BreakType BreakType `xml:"breakType,attr"`
+				XMLName   xml.Name         `xml:"element"`
+				BreakType stypes.BreakType `xml:"breakType,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestBreakType_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element breakType="invalidValue"></element>`
 
 	type Element struct {
-		XMLName   xml.Name  `xml:"element"`
-		BreakType BreakType `xml:"breakType,attr"`
+		XMLName   xml.Name         `xml:"element"`
+		BreakType stypes.BreakType `xml:"breakType,attr"`
 	}
 
 	var elem Element
@@ -100,17 +102,17 @@ func TestBreakType_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 func TestBreakClearFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected BreakClear
+		expected stypes.BreakClear
 	}{
-		{"none", BreakClearNone},
-		{"left", BreakClearLeft},
-		{"right", BreakClearRight},
-		{"all", BreakClearAll},
+		{"none", stypes.BreakClearNone},
+		{"left", stypes.BreakClearLeft},
+		{"right", stypes.BreakClearRight},
+		{"all", stypes.BreakClearAll},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := BreakClearFromStr(tt.input)
+			result, err := stypes.BreakClearFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -125,7 +127,7 @@ func TestBreakClearFromStr_ValidValues(t *testing.T) {
 func TestBreakClearFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := BreakClearFromStr(input)
+	result, err := stypes.BreakClearFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -140,19 +142,19 @@ func TestBreakClearFromStr_InvalidValue(t *testing.T) {
 func TestBreakClear_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected BreakClear
+		expected stypes.BreakClear
 	}{
-		{`<element breakClear="none"></element>`, BreakClearNone},
-		{`<element breakClear="left"></element>`, BreakClearLeft},
-		{`<element breakClear="right"></element>`, BreakClearRight},
-		{`<element breakClear="all"></element>`, BreakClearAll},
+		{`<element breakClear="none"></element>`, stypes.BreakClearNone},
+		{`<element breakClear="left"></element>`, stypes.BreakClearLeft},
+		{`<element breakClear="right"></element>`, stypes.BreakClearRight},
+		{`<element breakClear="all"></element>`, stypes.BreakClearAll},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName    xml.Name   `xml:"element"`
-				BreakClear BreakClear `xml:"breakClear,attr"`
+				XMLName    xml.Name          `xml:"element"`
+				BreakClear stypes.BreakClear `xml:"breakClear,attr"`
 			}
 
 			var elem Element
@@ -173,8 +175,8 @@ func TestBreakClear_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element breakClear="invalidValue"></element>`
 
 	type Element struct {
-		XMLName    xml.Name   `xml:"element"`
-		BreakClear BreakClear `xml:"breakClear,attr"`
+		XMLName    xml.Name          `xml:"element"`
+		BreakClear stypes.BreakClear `xml:"breakClear,attr"`
 	}
 
 	var elem Element

@@ -43,7 +43,7 @@ func (root *RootDoc) newFooter(filename string) *HeaderFooter {
 }
 
 // AddParagraph adds a paragraph to the header/footer
-func (h *HeaderFooter) AddParagraph(text string) *Paragraph {
+func (h *HeaderFooter) AddParagraphText(text string) *Paragraph {
 	p := newParagraph(h.root)
 	p.AddText(text)
 	h.children = append(h.children, DocumentChild{Para: p})
@@ -51,7 +51,7 @@ func (h *HeaderFooter) AddParagraph(text string) *Paragraph {
 }
 
 // AddEmptyParagraph adds an empty paragraph to the header/footer
-func (h *HeaderFooter) AddEmptyParagraph() *Paragraph {
+func (h *HeaderFooter) AddParagraph() *Paragraph {
 	p := newParagraph(h.root)
 	h.children = append(h.children, DocumentChild{Para: p})
 	return p

@@ -9,7 +9,6 @@ import (
 )
 
 type WrapNone struct {
-	XMLName xml.Name `xml:"wrapNone"`
 }
 
 func (w WrapNone) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
@@ -24,7 +23,7 @@ func (w WrapNone) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // func (w WrapTopBtm) getWrapName()  {}
 
 type WrapSquare struct {
-	XMLName xml.Name `xml:"wrapSquare"`
+	// XMLName xml.Name `xml:"wrapSquare"`
 
 	//Text Wrapping Location
 	WrapText dmlst.WrapText `xml:"wrapText,attr"`
@@ -121,7 +120,7 @@ func (wp WrapPolygon) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 // Tight Wrapping
 type WrapTight struct {
-	XMLName xml.Name `xml:"wrapTight"`
+	// XMLName xml.Name `xml:"wrapTight"`
 
 	//Tight Wrapping Extents Polygon
 	WrapPolygon WrapPolygon `xml:"wrapPolygon"`
@@ -164,7 +163,7 @@ func (w WrapTight) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 // Through Wrapping
 type WrapThrough struct {
-	XMLName xml.Name `xml:"wrapThrough"`
+	// XMLName xml.Name `xml:"wrapThrough"`
 
 	//Tight Wrapping Extents Polygon
 	WrapPolygon WrapPolygon `xml:"wrapPolygon"`
@@ -207,7 +206,7 @@ func (w WrapThrough) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 // Top and Bottom Wrapping
 type WrapTopBtm struct {
-	XMLName xml.Name `xml:"wrapTopAndBottom"`
+	// XMLName xml.Name `xml:"wrapTopAndBottom"`
 
 	//Distance From Text (Top)
 	DistT *uint `xml:"distT,attr,omitempty"`

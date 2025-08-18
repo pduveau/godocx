@@ -1,25 +1,27 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestEmFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected Em
+		expected stypes.Em
 	}{
-		{"none", EmNone},
-		{"dot", EmDot},
-		{"comma", EmComma},
-		{"circle", EmCircle},
-		{"underDot", EmUnderDot},
+		{"none", stypes.EmNone},
+		{"dot", stypes.EmDot},
+		{"comma", stypes.EmComma},
+		{"circle", stypes.EmCircle},
+		{"underDot", stypes.EmUnderDot},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := EmFromStr(tt.input)
+			result, err := stypes.EmFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -34,7 +36,7 @@ func TestEmFromStr_ValidValues(t *testing.T) {
 func TestEmFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := EmFromStr(input)
+	result, err := stypes.EmFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -49,20 +51,20 @@ func TestEmFromStr_InvalidValue(t *testing.T) {
 func TestEm_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected Em
+		expected stypes.Em
 	}{
-		{`<element val="none"></element>`, EmNone},
-		{`<element val="dot"></element>`, EmDot},
-		{`<element val="comma"></element>`, EmComma},
-		{`<element val="circle"></element>`, EmCircle},
-		{`<element val="underDot"></element>`, EmUnderDot},
+		{`<element val="none"></element>`, stypes.EmNone},
+		{`<element val="dot"></element>`, stypes.EmDot},
+		{`<element val="comma"></element>`, stypes.EmComma},
+		{`<element val="circle"></element>`, stypes.EmCircle},
+		{`<element val="underDot"></element>`, stypes.EmUnderDot},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     Em       `xml:"val,attr"`
+				XMLName xml.Name  `xml:"element"`
+				Val     stypes.Em `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -83,8 +85,8 @@ func TestEm_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     Em       `xml:"val,attr"`
+		XMLName xml.Name  `xml:"element"`
+		Val     stypes.Em `xml:"val,attr"`
 	}
 
 	var elem Element

@@ -1,4 +1,4 @@
-package dml
+package dml_test
 
 import (
 	"encoding/xml"
@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlst"
 	"github.com/pduveau/godocx/wml/stypes"
@@ -14,18 +15,18 @@ import (
 func TestWrapSquare_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    WrapSquare
+		input    dml.WrapSquare
 		expected string
 	}{
 		{
 			name: "With all attributes and EffectExtent",
-			input: WrapSquare{
+			input: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 				DistT:    stypes.NewUint(10),
 				DistB:    stypes.NewUint(15),
 				DistL:    stypes.NewUint(5),
 				DistR:    stypes.NewUint(8),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -36,14 +37,14 @@ func TestWrapSquare_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Only WrapText attribute",
-			input: WrapSquare{
+			input: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 			},
 			expected: `<wp:wrapSquare wrapText="left"></wp:wrapSquare>`,
 		},
 		{
 			name: "With DistT and DistR attributes",
-			input: WrapSquare{
+			input: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 				DistT:    stypes.NewUint(10),
 				DistR:    stypes.NewUint(8),
@@ -76,18 +77,18 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected WrapSquare
+		expected dml.WrapSquare
 	}{
 		{
 			name:     "With all attributes and EffectExtent",
 			inputXML: `<wp:wrapSquare wrapText="left" distT="10" distB="15" distL="5" distR="8"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapSquare>`,
-			expected: WrapSquare{
+			expected: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 				DistT:    stypes.NewUint(10),
 				DistB:    stypes.NewUint(15),
 				DistL:    stypes.NewUint(5),
 				DistR:    stypes.NewUint(8),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -98,14 +99,14 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Only WrapText attribute",
 			inputXML: `<wp:wrapSquare wrapText="left"></wp:wrapSquare>`,
-			expected: WrapSquare{
+			expected: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 			},
 		},
 		{
 			name:     "With DistT and DistR attributes",
 			inputXML: `<wp:wrapSquare wrapText="left" distT="10" distR="8"></wp:wrapSquare>`,
-			expected: WrapSquare{
+			expected: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
 				DistT:    stypes.NewUint(10),
 				DistR:    stypes.NewUint(8),
@@ -115,7 +116,7 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result WrapSquare
+			var result dml.WrapSquare
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -137,12 +138,12 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 func TestWrapPolygon_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    WrapPolygon
+		input    dml.WrapPolygon
 		expected string
 	}{
 		{
 			name: "With all attributes and edited true",
-			input: WrapPolygon{
+			input: dml.WrapPolygon{
 				Start:  dmlct.NewPoint2D(1, 2),
 				LineTo: []dmlct.Point2D{dmlct.NewPoint2D(3, 4), dmlct.NewPoint2D(5, 6)},
 				Edited: stypes.NewBool(true),
@@ -151,7 +152,7 @@ func TestWrapPolygon_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With no edited attribute",
-			input: WrapPolygon{
+			input: dml.WrapPolygon{
 				Start:  dmlct.NewPoint2D(1, 2),
 				LineTo: []dmlct.Point2D{dmlct.NewPoint2D(3, 4), dmlct.NewPoint2D(5, 6), dmlct.NewPoint2D(7, 8)},
 				Edited: nil,
@@ -184,12 +185,12 @@ func TestWrapPolygon_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected WrapPolygon
+		expected dml.WrapPolygon
 	}{
 		{
 			name:     "With all attributes and edited true",
 			inputXML: `<wp:wrapPolygon xmlns:wp="wp" edited="true"><wp:start x="1" y="2"></wp:start><wp:lineTo x="3" y="4"></wp:lineTo><wp:lineTo x="5" y="6"></wp:lineTo></wp:wrapPolygon>`,
-			expected: WrapPolygon{
+			expected: dml.WrapPolygon{
 				Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 				LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 				Edited: stypes.NewBool(true),
@@ -198,7 +199,7 @@ func TestWrapPolygon_UnmarshalXML(t *testing.T) {
 		{
 			name:     "With no edited attribute",
 			inputXML: `<wp:wrapPolygon xmlns:wp="wp"><wp:start x="1" y="2"></wp:start><wp:lineTo x="3" y="4"></wp:lineTo><wp:lineTo x="5" y="6"></wp:lineTo><wp:lineTo x="7" y="8"></wp:lineTo></wp:wrapPolygon>`,
-			expected: WrapPolygon{
+			expected: dml.WrapPolygon{
 				Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 				LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}, {XAxis: 7, YAxis: 8}},
 				Edited: nil,
@@ -208,7 +209,7 @@ func TestWrapPolygon_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result WrapPolygon
+			var result dml.WrapPolygon
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -237,13 +238,13 @@ func TestWrapPolygon_UnmarshalXML(t *testing.T) {
 func TestWrapTight_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    WrapTight
+		input    dml.WrapTight
 		expected string
 	}{
 		{
 			name: "With all attributes and DistL, DistR",
-			input: WrapTight{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(true),
@@ -256,8 +257,8 @@ func TestWrapTight_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With no DistL and DistR",
-			input: WrapTight{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(false),
@@ -270,8 +271,8 @@ func TestWrapTight_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With minimal attributes",
-			input: WrapTight{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}},
 					Edited: nil,
@@ -308,7 +309,7 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name        string
 		inputXML    string
-		expected    WrapTight
+		expected    dml.WrapTight
 		expectedErr bool
 	}{
 		{
@@ -320,8 +321,8 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 						    <wp:lineTo x="5" y="6"></wp:lineTo>
 						  </wp:wrapPolygon>
 						</wp:wrapTight>`,
-			expected: WrapTight{
-				WrapPolygon: WrapPolygon{
+			expected: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(true),
@@ -340,8 +341,8 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 						    <wp:lineTo x="3" y="4"></wp:lineTo>
 						  </wp:wrapPolygon>
 						</wp:wrapTight>`,
-			expected: WrapTight{
-				WrapPolygon: WrapPolygon{
+			expected: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}},
 					Edited: nil,
@@ -356,8 +357,8 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 			name: "With no WrapPolygon",
 			inputXML: `<wp:wrapTight xmlns:wp="wp" wrapText="right">
 						</wp:wrapTight>`,
-			expected: WrapTight{
-				WrapPolygon: WrapPolygon{},
+			expected: dml.WrapTight{
+				WrapPolygon: dml.WrapPolygon{},
 				WrapText:    dmlst.WrapTextRight,
 				DistL:       nil,
 				DistR:       nil,
@@ -368,7 +369,7 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result WrapTight
+			var result dml.WrapTight
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if (err != nil) != tt.expectedErr {
@@ -387,13 +388,13 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 func TestWrapThrough_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    WrapThrough
+		input    dml.WrapThrough
 		expected string
 	}{
 		{
 			name: "With all attributes and DistL, DistR",
-			input: WrapThrough{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(true),
@@ -406,8 +407,8 @@ func TestWrapThrough_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With no DistL and DistR",
-			input: WrapThrough{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(false),
@@ -420,8 +421,8 @@ func TestWrapThrough_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With minimal attributes",
-			input: WrapThrough{
-				WrapPolygon: WrapPolygon{
+			input: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}},
 					Edited: nil,
@@ -458,7 +459,7 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name        string
 		inputXML    string
-		expected    WrapThrough
+		expected    dml.WrapThrough
 		expectedErr bool
 	}{
 		{
@@ -470,8 +471,8 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 						    <wp:lineTo x="5" y="6"></wp:lineTo>
 						  </wp:wrapPolygon>
 						</wp:wrapThrough>`,
-			expected: WrapThrough{
-				WrapPolygon: WrapPolygon{
+			expected: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
 					Edited: stypes.NewBool(true),
@@ -490,8 +491,8 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 						    <wp:lineTo x="3" y="4"></wp:lineTo>
 						  </wp:wrapPolygon>
 						</wp:wrapThrough>`,
-			expected: WrapThrough{
-				WrapPolygon: WrapPolygon{
+			expected: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}},
 					Edited: nil,
@@ -506,8 +507,8 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 			name: "With no WrapPolygon",
 			inputXML: `<wp:wrapThrough xmlns:wp="wp" wrapText="right">
 						</wp:wrapThrough>`,
-			expected: WrapThrough{
-				WrapPolygon: WrapPolygon{},
+			expected: dml.WrapThrough{
+				WrapPolygon: dml.WrapPolygon{},
 				WrapText:    dmlst.WrapTextRight,
 				DistL:       nil,
 				DistR:       nil,
@@ -518,7 +519,7 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result WrapThrough
+			var result dml.WrapThrough
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if (err != nil) != tt.expectedErr {
@@ -537,15 +538,15 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 func TestWrapTopBtm_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    WrapTopBtm
+		input    dml.WrapTopBtm
 		expected string
 	}{
 		{
 			name: "With all attributes and EffectExtent",
-			input: WrapTopBtm{
+			input: dml.WrapTopBtm{
 				DistT: stypes.NewUint(10),
 				DistB: stypes.NewUint(15),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -556,9 +557,9 @@ func TestWrapTopBtm_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With DistT and EffectExtent",
-			input: WrapTopBtm{
+			input: dml.WrapTopBtm{
 				DistT: stypes.NewUint(10),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -569,14 +570,14 @@ func TestWrapTopBtm_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "With DistB only",
-			input: WrapTopBtm{
+			input: dml.WrapTopBtm{
 				DistB: stypes.NewUint(15),
 			},
 			expected: `<wp:wrapTopAndBottom distB="15"></wp:wrapTopAndBottom>`,
 		},
 		{
 			name:     "With no attributes",
-			input:    WrapTopBtm{},
+			input:    dml.WrapTopBtm{},
 			expected: `<wp:wrapTopAndBottom></wp:wrapTopAndBottom>`,
 		},
 	}
@@ -605,15 +606,15 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xmlInput string
-		expected WrapTopBtm
+		expected dml.WrapTopBtm
 	}{
 		{
 			name:     "With all attributes and EffectExtent",
 			xmlInput: `<wp:wrapTopAndBottom distT="10" distB="15"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapTopAndBottom>`,
-			expected: WrapTopBtm{
+			expected: dml.WrapTopBtm{
 				DistT: stypes.NewUint(10),
 				DistB: stypes.NewUint(15),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -624,9 +625,9 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 		{
 			name:     "With DistT and EffectExtent",
 			xmlInput: `<wp:wrapTopAndBottom distT="10"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapTopAndBottom>`,
-			expected: WrapTopBtm{
+			expected: dml.WrapTopBtm{
 				DistT: stypes.NewUint(10),
-				EffectExtent: &EffectExtent{
+				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
 					RightEdge:  3,
@@ -637,20 +638,20 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 		{
 			name:     "With DistB only",
 			xmlInput: `<wp:wrapTopAndBottom distB="15"></wp:wrapTopAndBottom>`,
-			expected: WrapTopBtm{
+			expected: dml.WrapTopBtm{
 				DistB: stypes.NewUint(15),
 			},
 		},
 		{
 			name:     "With no attributes",
 			xmlInput: `<wp:wrapTopAndBottom></wp:wrapTopAndBottom>`,
-			expected: WrapTopBtm{},
+			expected: dml.WrapTopBtm{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var w WrapTopBtm
+			var w dml.WrapTopBtm
 			err := xml.Unmarshal([]byte(tt.xmlInput), &w)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)

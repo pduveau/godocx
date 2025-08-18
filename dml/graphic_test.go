@@ -1,10 +1,11 @@
-package dml
+package dml_test
 
 import (
 	"encoding/xml"
 	"testing"
 
 	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlpic"
 	"github.com/pduveau/godocx/dml/dmlprops"
@@ -14,12 +15,12 @@ import (
 
 func TestMarshalGraphic(t *testing.T) {
 	tests := []struct {
-		graphic     *Graphic
+		graphic     *dml.Graphic
 		expectedXML string
 		xmlName     string
 	}{
 		{
-			graphic: NewPicGraphic(&dmlpic.Pic{
+			graphic: dml.NewPicGraphic(&dmlpic.Pic{
 				NonVisualPicProp: dmlpic.NonVisualPicProp{
 					CNvPr: dmlct.CNvPr{
 						ID:          1,
@@ -63,7 +64,7 @@ func TestMarshalGraphic(t *testing.T) {
 			xmlName:     "a:graphic",
 		},
 		{
-			graphic:     DefaultGraphic(),
+			graphic:     dml.DefaultGraphic(),
 			expectedXML: `<a:graphic xmlns:a="` + constants.DrawingMLMainNS + `"></a:graphic>`,
 			xmlName:     "a:graphic",
 		},
@@ -86,12 +87,12 @@ func TestMarshalGraphic(t *testing.T) {
 func TestUnmarshalGraphic(t *testing.T) {
 	tests := []struct {
 		inputXML        string
-		expectedGraphic Graphic
+		expectedGraphic dml.Graphic
 	}{
 		{
 			inputXML: `<a:graphic xmlns:a="` + constants.DrawingMLMainNS + `"><a:graphicData uri="` + constants.DrawingMLPicNS + `"><pic:pic></pic:pic></a:graphicData></a:graphic>`,
-			expectedGraphic: Graphic{
-				Data: &GraphicData{
+			expectedGraphic: dml.Graphic{
+				Data: &dml.GraphicData{
 					URI: constants.DrawingMLPicNS,
 					Pic: &dmlpic.Pic{},
 				},
@@ -99,7 +100,7 @@ func TestUnmarshalGraphic(t *testing.T) {
 		},
 		{
 			inputXML: `<a:graphic xmlns:a="` + constants.DrawingMLMainNS + `"></a:graphic>`,
-			expectedGraphic: Graphic{
+			expectedGraphic: dml.Graphic{
 				Data: nil,
 			},
 		},
@@ -107,7 +108,7 @@ func TestUnmarshalGraphic(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var graphic Graphic
+			var graphic dml.Graphic
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &graphic)
 			if err != nil {

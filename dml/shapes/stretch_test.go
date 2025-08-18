@@ -1,26 +1,27 @@
-package shapes
+package shapes_test
 
 import (
 	"encoding/xml"
 	"testing"
 
 	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/shapes"
 )
 
 func TestMarshalStretch(t *testing.T) {
 	tests := []struct {
 		name        string
-		stretch     *Stretch
+		stretch     *shapes.Stretch
 		expectedXML string
 	}{
 		{
 			name:        "With FillRect",
-			stretch:     &Stretch{FillRect: &dmlct.RelativeRect{}},
+			stretch:     &shapes.Stretch{FillRect: &dmlct.RelativeRect{}},
 			expectedXML: `<a:stretch><a:fillRect></a:fillRect></a:stretch>`,
 		},
 		{
 			name:        "Without FillRect",
-			stretch:     &Stretch{},
+			stretch:     &shapes.Stretch{},
 			expectedXML: `<a:stretch></a:stretch>`,
 		},
 	}
@@ -43,25 +44,25 @@ func TestUnmarshalStretch(t *testing.T) {
 	tests := []struct {
 		name           string
 		inputXML       string
-		expectedResult Stretch
+		expectedResult shapes.Stretch
 	}{
 		{
 			name:     "With FillRect",
 			inputXML: `<a:stretch><a:fillRect></a:fillRect></a:stretch>`,
-			expectedResult: Stretch{
+			expectedResult: shapes.Stretch{
 				FillRect: &dmlct.RelativeRect{},
 			},
 		},
 		{
 			name:           "Without FillRect",
 			inputXML:       `<a:stretch></a:stretch>`,
-			expectedResult: Stretch{},
+			expectedResult: shapes.Stretch{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Stretch
+			var result shapes.Stretch
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {

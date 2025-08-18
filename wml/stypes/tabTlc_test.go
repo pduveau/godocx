@@ -1,28 +1,30 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCustLeadCharFromStr(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected CustLeadChar
+		expected stypes.CustLeadChar
 	}{
-		{"none", CustLeadCharNone},
-		{"dot", CustLeadCharDot},
-		{"hyphen", CustLeadCharHyphen},
-		{"underscore", CustLeadCharUnderScore},
-		{"heavy", CustLeadCharHeavy},
-		{"middleDot", CustLeadCharMiddleDot},
-		{"invalid", CustLeadCharInvalid},
+		{"none", stypes.CustLeadCharNone},
+		{"dot", stypes.CustLeadCharDot},
+		{"hyphen", stypes.CustLeadCharHyphen},
+		{"underscore", stypes.CustLeadCharUnderScore},
+		{"heavy", stypes.CustLeadCharHeavy},
+		{"middleDot", stypes.CustLeadCharMiddleDot},
+		{"invalid", stypes.CustLeadCharInvalid},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := CustLeadCharFromStr(tt.input)
-			if tt.expected == CustLeadCharInvalid && err == nil {
+			result, err := stypes.CustLeadCharFromStr(tt.input)
+			if tt.expected == stypes.CustLeadCharInvalid && err == nil {
 				t.Fatalf("Expected error for input %s but got none", tt.input)
 			}
 
@@ -37,41 +39,41 @@ func TestCustLeadChar_UnmarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected CustLeadChar
+		expected stypes.CustLeadChar
 	}{
 		{
 			name:     "Valid attribute none",
 			inputXML: `<element leader="none"></element>`,
-			expected: CustLeadCharNone,
+			expected: stypes.CustLeadCharNone,
 		},
 		{
 			name:     "Valid attribute dot",
 			inputXML: `<element leader="dot"></element>`,
-			expected: CustLeadCharDot,
+			expected: stypes.CustLeadCharDot,
 		},
 		{
 			name:     "Valid attribute hyphen",
 			inputXML: `<element leader="hyphen"></element>`,
-			expected: CustLeadCharHyphen,
+			expected: stypes.CustLeadCharHyphen,
 		},
 		{
 			name:     "invalid attribute",
 			inputXML: `<element leader="invalid"></element>`,
-			expected: CustLeadCharInvalid,
+			expected: stypes.CustLeadCharInvalid,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name     `xml:"element"`
-				Leader  CustLeadChar `xml:"leader,attr"`
+				XMLName xml.Name            `xml:"element"`
+				Leader  stypes.CustLeadChar `xml:"leader,attr"`
 			}
 
 			var elem Element
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &elem)
-			if tt.expected == CustLeadCharInvalid && err == nil {
+			if tt.expected == stypes.CustLeadCharInvalid && err == nil {
 				t.Fatalf("Expected error for input XML %s but got none", tt.inputXML)
 			}
 

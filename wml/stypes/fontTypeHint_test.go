@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestFontTypeHintFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected FontTypeHint
+		expected stypes.FontTypeHint
 	}{
-		{"default", FontTypeHintDefault},
-		{"eastAsia", FontTypeHintEastAsia},
-		{"cs", FontTypeHintCS},
+		{"default", stypes.FontTypeHintDefault},
+		{"eastAsia", stypes.FontTypeHintEastAsia},
+		{"cs", stypes.FontTypeHintCS},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := FontTypeHintFromStr(tt.input)
+			result, err := stypes.FontTypeHintFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestFontTypeHintFromStr_ValidValues(t *testing.T) {
 func TestFontTypeHintFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := FontTypeHintFromStr(input)
+	result, err := stypes.FontTypeHintFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestFontTypeHintFromStr_InvalidValue(t *testing.T) {
 func TestFontTypeHint_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected FontTypeHint
+		expected stypes.FontTypeHint
 	}{
-		{`<element theme="default"></element>`, FontTypeHintDefault},
-		{`<element theme="eastAsia"></element>`, FontTypeHintEastAsia},
-		{`<element theme="cs"></element>`, FontTypeHintCS},
+		{`<element theme="default"></element>`, stypes.FontTypeHintDefault},
+		{`<element theme="eastAsia"></element>`, stypes.FontTypeHintEastAsia},
+		{`<element theme="cs"></element>`, stypes.FontTypeHintCS},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name     `xml:"element"`
-				Theme   FontTypeHint `xml:"theme,attr"`
+				XMLName xml.Name            `xml:"element"`
+				Theme   stypes.FontTypeHint `xml:"theme,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestFontTypeHint_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element theme="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name     `xml:"element"`
-		Theme   FontTypeHint `xml:"theme,attr"`
+		XMLName xml.Name            `xml:"element"`
+		Theme   stypes.FontTypeHint `xml:"theme,attr"`
 	}
 
 	var elem Element

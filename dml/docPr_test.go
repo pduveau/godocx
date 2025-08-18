@@ -1,18 +1,21 @@
-package dml
+package dml_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml"
 )
 
 func TestMarshalDocProp(t *testing.T) {
 	tests := []struct {
-		docProp     *DocProp
+		docProp     *dml.DocProp
 		expectedXML string
 	}{
 		{
-			docProp: &DocProp{
+			docProp: &dml.DocProp{
 				ID:          1,
 				Name:        "Document1",
 				Description: "Description of Document1",
@@ -20,7 +23,7 @@ func TestMarshalDocProp(t *testing.T) {
 			expectedXML: `<wp:docPr id="1" name="Document1" descr="Description of Document1"></wp:docPr>`,
 		},
 		{
-			docProp: &DocProp{
+			docProp: &dml.DocProp{
 				ID:   2,
 				Name: "Document2",
 			},
@@ -44,12 +47,12 @@ func TestMarshalDocProp(t *testing.T) {
 
 func TestUnmarshalDocProp(t *testing.T) {
 	tests := []struct {
-		inputXML        string
-		expectedDocProp DocProp
+		inputXML string
+		expected dml.DocProp
 	}{
 		{
 			inputXML: `<wp:docPr id="1" name="Document1" descr="Description of Document1"></wp:docPr>`,
-			expectedDocProp: DocProp{
+			expected: dml.DocProp{
 				ID:          1,
 				Name:        "Document1",
 				Description: "Description of Document1",
@@ -57,7 +60,7 @@ func TestUnmarshalDocProp(t *testing.T) {
 		},
 		{
 			inputXML: `<wp:docPr id="2" name="Document2"></wp:docPr>`,
-			expectedDocProp: DocProp{
+			expected: dml.DocProp{
 				ID:   2,
 				Name: "Document2",
 			},
@@ -66,21 +69,17 @@ func TestUnmarshalDocProp(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var docProp DocProp
+			var result dml.DocProp
 
-			err := xml.Unmarshal([]byte(tt.inputXML), &docProp)
+			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if docProp.ID != tt.expectedDocProp.ID {
-				t.Errorf("Expected ID %d, but got %d", tt.expectedDocProp.ID, docProp.ID)
-			}
-			if docProp.Name != tt.expectedDocProp.Name {
-				t.Errorf("Expected Name %s, but got %s", tt.expectedDocProp.Name, docProp.Name)
-			}
-			if docProp.Description != tt.expectedDocProp.Description {
-				t.Errorf("Expected Description %s, but got %s", tt.expectedDocProp.Description, docProp.Description)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

@@ -256,7 +256,7 @@ type Cell struct {
 }
 
 // Adds paragraph with text and returns Paragraph
-func (c *Cell) AddParagraph(text string) *Paragraph {
+func (c *Cell) AddParagraphText(text string) *Paragraph {
 	p := newParagraph(c.root)
 	p.AddText(text)
 	tblContent := ctypes.TCBlockContent{
@@ -269,7 +269,7 @@ func (c *Cell) AddParagraph(text string) *Paragraph {
 }
 
 // Add empty paragraph without any text and returns Paragraph
-func (c *Cell) AddEmptyPara() *Paragraph {
+func (c *Cell) AddParagraph() *Paragraph {
 	p := newParagraph(c.root)
 	tblContent := ctypes.TCBlockContent{
 		Paragraph: &p.ct,

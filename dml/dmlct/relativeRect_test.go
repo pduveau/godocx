@@ -1,4 +1,4 @@
-package dmlct
+package dmlct_test
 
 import (
 	"encoding/xml"
@@ -6,18 +6,19 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestRelativeRect_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    RelativeRect
+		input    dmlct.RelativeRect
 		expected string
 	}{
 		{
 			name: "All fields set",
-			input: RelativeRect{
+			input: dmlct.RelativeRect{
 				Left:   stypes.NewInt(10),
 				Right:  stypes.NewInt(20),
 				Top:    stypes.NewInt(30),
@@ -27,7 +28,7 @@ func TestRelativeRect_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Some fields set",
-			input: RelativeRect{
+			input: dmlct.RelativeRect{
 				Top:    stypes.NewInt(30),
 				Bottom: stypes.NewInt(40),
 			},
@@ -35,7 +36,7 @@ func TestRelativeRect_MarshalXML(t *testing.T) {
 		},
 		{
 			name:     "No fields set",
-			input:    RelativeRect{},
+			input:    dmlct.RelativeRect{},
 			expected: `<RelativeRect></RelativeRect>`,
 		},
 	}
@@ -64,12 +65,12 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected RelativeRect
+		expected dmlct.RelativeRect
 	}{
 		{
 			name:     "All fields set",
 			inputXML: `<RelativeRect l="10" r="20" t="30" b="40"></RelativeRect>`,
-			expected: RelativeRect{
+			expected: dmlct.RelativeRect{
 				Left:   stypes.NewInt(10),
 				Right:  stypes.NewInt(20),
 				Top:    stypes.NewInt(30),
@@ -79,7 +80,7 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Some fields set",
 			inputXML: `<RelativeRect t="30" b="40"></RelativeRect>`,
-			expected: RelativeRect{
+			expected: dmlct.RelativeRect{
 				Top:    stypes.NewInt(30),
 				Bottom: stypes.NewInt(40),
 			},
@@ -87,13 +88,13 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 		{
 			name:     "No fields set",
 			inputXML: `<RelativeRect></RelativeRect>`,
-			expected: RelativeRect{},
+			expected: dmlct.RelativeRect{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result RelativeRect
+			var result dmlct.RelativeRect
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {

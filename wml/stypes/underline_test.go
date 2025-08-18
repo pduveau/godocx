@@ -1,38 +1,40 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestUnderlineFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected Underline
+		expected stypes.Underline
 	}{
-		{"none", UnderlineNone},
-		{"single", UnderlineSingle},
-		{"words", UnderlineWords},
-		{"double", UnderlineDouble},
-		{"dotted", UnderlineDotted},
-		{"thick", UnderlineThick},
-		{"dash", UnderlineDash},
-		{"dotDash", UnderlineDotDash},
-		{"dotDotDash", UnderlineDotDotDash},
-		{"wavy", UnderlineWavy},
-		{"dottedHeavy", UnderlineDottedHeavy},
-		{"dashHeavy", UnderlineDashHeavy},
-		{"dotDashHeavy", UnderlineDotDashHeavy},
-		{"dotDotDashHeavy", UnderlineDotDotDashHeavy},
-		{"wavyHeavy", UnderlineWavyHeavy},
-		{"dashLong", UnderlineDashLong},
-		{"wavyDouble", UnderlineWavyDouble},
-		{"dashLongHeavy", UnderlineDashLongHeavy},
+		{"none", stypes.UnderlineNone},
+		{"single", stypes.UnderlineSingle},
+		{"words", stypes.UnderlineWords},
+		{"double", stypes.UnderlineDouble},
+		{"dotted", stypes.UnderlineDotted},
+		{"thick", stypes.UnderlineThick},
+		{"dash", stypes.UnderlineDash},
+		{"dotDash", stypes.UnderlineDotDash},
+		{"dotDotDash", stypes.UnderlineDotDotDash},
+		{"wavy", stypes.UnderlineWavy},
+		{"dottedHeavy", stypes.UnderlineDottedHeavy},
+		{"dashHeavy", stypes.UnderlineDashHeavy},
+		{"dotDashHeavy", stypes.UnderlineDotDashHeavy},
+		{"dotDotDashHeavy", stypes.UnderlineDotDotDashHeavy},
+		{"wavyHeavy", stypes.UnderlineWavyHeavy},
+		{"dashLong", stypes.UnderlineDashLong},
+		{"wavyDouble", stypes.UnderlineWavyDouble},
+		{"dashLongHeavy", stypes.UnderlineDashLongHeavy},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := UnderlineFromStr(tt.input)
+			result, err := stypes.UnderlineFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -47,7 +49,7 @@ func TestUnderlineFromStr_ValidValues(t *testing.T) {
 func TestUnderlineFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := UnderlineFromStr(input)
+	result, err := stypes.UnderlineFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -62,33 +64,33 @@ func TestUnderlineFromStr_InvalidValue(t *testing.T) {
 func TestUnderline_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected Underline
+		expected stypes.Underline
 	}{
-		{`<element underline="none"></element>`, UnderlineNone},
-		{`<element underline="single"></element>`, UnderlineSingle},
-		{`<element underline="words"></element>`, UnderlineWords},
-		{`<element underline="double"></element>`, UnderlineDouble},
-		{`<element underline="dotted"></element>`, UnderlineDotted},
-		{`<element underline="thick"></element>`, UnderlineThick},
-		{`<element underline="dash"></element>`, UnderlineDash},
-		{`<element underline="dotDash"></element>`, UnderlineDotDash},
-		{`<element underline="dotDotDash"></element>`, UnderlineDotDotDash},
-		{`<element underline="wavy"></element>`, UnderlineWavy},
-		{`<element underline="dottedHeavy"></element>`, UnderlineDottedHeavy},
-		{`<element underline="dashHeavy"></element>`, UnderlineDashHeavy},
-		{`<element underline="dotDashHeavy"></element>`, UnderlineDotDashHeavy},
-		{`<element underline="dotDotDashHeavy"></element>`, UnderlineDotDotDashHeavy},
-		{`<element underline="wavyHeavy"></element>`, UnderlineWavyHeavy},
-		{`<element underline="dashLong"></element>`, UnderlineDashLong},
-		{`<element underline="wavyDouble"></element>`, UnderlineWavyDouble},
-		{`<element underline="dashLongHeavy"></element>`, UnderlineDashLongHeavy},
+		{`<element underline="none"></element>`, stypes.UnderlineNone},
+		{`<element underline="single"></element>`, stypes.UnderlineSingle},
+		{`<element underline="words"></element>`, stypes.UnderlineWords},
+		{`<element underline="double"></element>`, stypes.UnderlineDouble},
+		{`<element underline="dotted"></element>`, stypes.UnderlineDotted},
+		{`<element underline="thick"></element>`, stypes.UnderlineThick},
+		{`<element underline="dash"></element>`, stypes.UnderlineDash},
+		{`<element underline="dotDash"></element>`, stypes.UnderlineDotDash},
+		{`<element underline="dotDotDash"></element>`, stypes.UnderlineDotDotDash},
+		{`<element underline="wavy"></element>`, stypes.UnderlineWavy},
+		{`<element underline="dottedHeavy"></element>`, stypes.UnderlineDottedHeavy},
+		{`<element underline="dashHeavy"></element>`, stypes.UnderlineDashHeavy},
+		{`<element underline="dotDashHeavy"></element>`, stypes.UnderlineDotDashHeavy},
+		{`<element underline="dotDotDashHeavy"></element>`, stypes.UnderlineDotDotDashHeavy},
+		{`<element underline="wavyHeavy"></element>`, stypes.UnderlineWavyHeavy},
+		{`<element underline="dashLong"></element>`, stypes.UnderlineDashLong},
+		{`<element underline="wavyDouble"></element>`, stypes.UnderlineWavyDouble},
+		{`<element underline="dashLongHeavy"></element>`, stypes.UnderlineDashLongHeavy},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName   xml.Name  `xml:"element"`
-				Underline Underline `xml:"underline,attr"`
+				XMLName   xml.Name         `xml:"element"`
+				Underline stypes.Underline `xml:"underline,attr"`
 			}
 
 			var elem Element
@@ -109,8 +111,8 @@ func TestUnderline_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element underline="invalidValue"></element>`
 
 	type Element struct {
-		XMLName   xml.Name  `xml:"element"`
-		Underline Underline `xml:"underline,attr"`
+		XMLName   xml.Name         `xml:"element"`
+		Underline stypes.Underline `xml:"underline,attr"`
 	}
 
 	var elem Element

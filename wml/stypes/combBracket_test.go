@@ -1,25 +1,27 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCombineBracketsFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected CombineBrackets
+		expected stypes.CombineBrackets
 	}{
-		{"none", CombineBracketsNone},
-		{"round", CombineBracketsRound},
-		{"square", CombineBracketsSquare},
-		{"angle", CombineBracketsAngle},
-		{"curly", CombineBracketsCurly},
+		{"none", stypes.CombineBracketsNone},
+		{"round", stypes.CombineBracketsRound},
+		{"square", stypes.CombineBracketsSquare},
+		{"angle", stypes.CombineBracketsAngle},
+		{"curly", stypes.CombineBracketsCurly},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := CombineBracketsFromStr(tt.input)
+			result, err := stypes.CombineBracketsFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -34,7 +36,7 @@ func TestCombineBracketsFromStr_ValidValues(t *testing.T) {
 func TestCombineBracketsFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := CombineBracketsFromStr(input)
+	result, err := stypes.CombineBracketsFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -49,20 +51,20 @@ func TestCombineBracketsFromStr_InvalidValue(t *testing.T) {
 func TestCombineBrackets_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected CombineBrackets
+		expected stypes.CombineBrackets
 	}{
-		{`<element val="none"></element>`, CombineBracketsNone},
-		{`<element val="round"></element>`, CombineBracketsRound},
-		{`<element val="square"></element>`, CombineBracketsSquare},
-		{`<element val="angle"></element>`, CombineBracketsAngle},
-		{`<element val="curly"></element>`, CombineBracketsCurly},
+		{`<element val="none"></element>`, stypes.CombineBracketsNone},
+		{`<element val="round"></element>`, stypes.CombineBracketsRound},
+		{`<element val="square"></element>`, stypes.CombineBracketsSquare},
+		{`<element val="angle"></element>`, stypes.CombineBracketsAngle},
+		{`<element val="curly"></element>`, stypes.CombineBracketsCurly},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name        `xml:"element"`
-				Val     CombineBrackets `xml:"val,attr"`
+				XMLName xml.Name               `xml:"element"`
+				Val     stypes.CombineBrackets `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -83,8 +85,8 @@ func TestCombineBrackets_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name        `xml:"element"`
-		Val     CombineBrackets `xml:"val,attr"`
+		XMLName xml.Name               `xml:"element"`
+		Val     stypes.CombineBrackets `xml:"val,attr"`
 	}
 
 	var elem Element

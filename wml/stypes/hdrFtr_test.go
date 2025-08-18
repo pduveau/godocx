@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestHdrFtrFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected HdrFtrType
+		expected stypes.HdrFtrType
 	}{
-		{"default", HdrFtrDefault},
-		{"even", HdrFtrEven},
-		{"first", HdrFtrFirst},
+		{"default", stypes.HdrFtrDefault},
+		{"even", stypes.HdrFtrEven},
+		{"first", stypes.HdrFtrFirst},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := HdrFtrFromStr(tt.input)
+			result, err := stypes.HdrFtrFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestHdrFtrFromStr_ValidValues(t *testing.T) {
 func TestHdrFtrFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := HdrFtrFromStr(input)
+	result, err := stypes.HdrFtrFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestHdrFtrFromStr_InvalidValue(t *testing.T) {
 func TestHdrFtr_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected HdrFtrType
+		expected stypes.HdrFtrType
 	}{
-		{`<element hdrFtrType="default"></element>`, HdrFtrDefault},
-		{`<element hdrFtrType="even"></element>`, HdrFtrEven},
-		{`<element hdrFtrType="first"></element>`, HdrFtrFirst},
+		{`<element hdrFtrType="default"></element>`, stypes.HdrFtrDefault},
+		{`<element hdrFtrType="even"></element>`, stypes.HdrFtrEven},
+		{`<element hdrFtrType="first"></element>`, stypes.HdrFtrFirst},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName    xml.Name   `xml:"element"`
-				HdrFtrType HdrFtrType `xml:"hdrFtrType,attr"`
+				XMLName    xml.Name          `xml:"element"`
+				HdrFtrType stypes.HdrFtrType `xml:"hdrFtrType,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestHdrFtr_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element hdrFtrType="invalidValue"></element>`
 
 	type Element struct {
-		XMLName    xml.Name   `xml:"element"`
-		HdrFtrType HdrFtrType `xml:"hdrFtrType,attr"`
+		XMLName    xml.Name          `xml:"element"`
+		HdrFtrType stypes.HdrFtrType `xml:"hdrFtrType,attr"`
 	}
 
 	var elem Element

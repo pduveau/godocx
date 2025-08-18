@@ -50,10 +50,10 @@ type Anchor struct {
 	SimplePos dmlct.Point2D `xml:"simplePos"`
 
 	// 2. Horizontal Positioning
-	PositionH PoistionH `xml:"positionH"`
+	PositionH PositionH `xml:"positionH"`
 
 	// 3. Vertical Positioning
-	PositionV PoistionV `xml:"positionV"`
+	PositionV PositionV `xml:"positionV"`
 
 	// 4. Inline Drawing Object Extents
 	Extent dmlct.PSize2D `xml:"extent"`
@@ -91,21 +91,20 @@ func NewAnchor() *Anchor {
 func (a Anchor) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	start.Name.Local = "wp:anchor"
 
-	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "behindDoc"}, Value: strconv.Itoa(a.BehindDoc)})
+	if a.SimplePosAttr != nil {
+		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "simplePos"}, Value: strconv.Itoa(*a.SimplePosAttr)})
+	}
 
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "distT"}, Value: strconv.FormatUint(uint64(a.DistT), 10)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "distB"}, Value: strconv.FormatUint(uint64(a.DistB), 10)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "distL"}, Value: strconv.FormatUint(uint64(a.DistL), 10)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "distR"}, Value: strconv.FormatUint(uint64(a.DistR), 10)})
-
-	if a.SimplePosAttr != nil {
-		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "simplePos"}, Value: strconv.Itoa(*a.SimplePosAttr)})
-	}
-
-	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "locked"}, Value: strconv.Itoa(a.Locked)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "layoutInCell"}, Value: strconv.Itoa(a.LayoutInCell)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "allowOverlap"}, Value: strconv.Itoa(a.AllowOverlap)})
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "relativeHeight"}, Value: strconv.Itoa(a.RelativeHeight)})
+	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "behindDoc"}, Value: strconv.Itoa(a.BehindDoc)})
+	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "locked"}, Value: strconv.Itoa(a.Locked)})
+
 	if a.Hidden != nil {
 		start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "hidden"}, Value: strconv.Itoa(*a.Hidden)})
 	}
@@ -126,22 +125,22 @@ func (a Anchor) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 	// 2. PositionH
 	if err := a.PositionH.MarshalXML(e, xml.StartElement{}); err != nil {
-		return fmt.Errorf("PositionH: %v", err)
+		return fmt.Errorf("positionH: %v", err)
 	}
 
 	// 3. PositionH
 	if err := a.PositionV.MarshalXML(e, xml.StartElement{}); err != nil {
-		return fmt.Errorf("PositionV: %v", err)
+		return fmt.Errorf("positionV: %v", err)
 	}
 
 	// 4. Extent
 	if err := a.Extent.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "wp:extent"}}); err != nil {
-		return fmt.Errorf("Extent: %v", err)
+		return fmt.Errorf("extent: %v", err)
 	}
 
 	// 5. EffectExtent
 	if err := a.EffectExtent.MarshalXML(e, xml.StartElement{}); err != nil {
-		return fmt.Errorf("EffectExtent: %v", err)
+		return fmt.Errorf("effectExtent: %v", err)
 	}
 
 	// 6. Wrap Choice

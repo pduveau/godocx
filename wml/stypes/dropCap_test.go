@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestDropCapFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected DropCap
+		expected stypes.DropCap
 	}{
-		{"none", DropCapNone},
-		{"drop", DropCapInside},
-		{"margin", DropCapMargin},
+		{"none", stypes.DropCapNone},
+		{"drop", stypes.DropCapInside},
+		{"margin", stypes.DropCapMargin},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := DropCapFromStr(tt.input)
+			result, err := stypes.DropCapFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestDropCapFromStr_ValidValues(t *testing.T) {
 func TestDropCapFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := DropCapFromStr(input)
+	result, err := stypes.DropCapFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestDropCapFromStr_InvalidValue(t *testing.T) {
 func TestDropCap_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected DropCap
+		expected stypes.DropCap
 	}{
-		{`<element val="none"></element>`, DropCapNone},
-		{`<element val="drop"></element>`, DropCapInside},
-		{`<element val="margin"></element>`, DropCapMargin},
+		{`<element val="none"></element>`, stypes.DropCapNone},
+		{`<element val="drop"></element>`, stypes.DropCapInside},
+		{`<element val="margin"></element>`, stypes.DropCapMargin},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     DropCap  `xml:"val,attr"`
+				XMLName xml.Name       `xml:"element"`
+				Val     stypes.DropCap `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestDropCap_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     DropCap  `xml:"val,attr"`
+		XMLName xml.Name       `xml:"element"`
+		Val     stypes.DropCap `xml:"val,attr"`
 	}
 
 	var elem Element

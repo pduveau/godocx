@@ -1,29 +1,32 @@
-package dmlpic
+package dmlpic_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml/dmlpic"
 )
 
 func TestMarshalPicShapeProp(t *testing.T) {
-	bwMode := BlackWhiteModeGray
+	bwMode := dmlpic.BlackWhiteModeGray
 
 	tests := []struct {
-		picShapeProp *PicShapeProp
+		picShapeProp *dmlpic.PicShapeProp
 		expectedXML  string
 	}{
 		{
-			picShapeProp: &PicShapeProp{
+			picShapeProp: &dmlpic.PicShapeProp{
 				BwMode:         &bwMode,
-				TransformGroup: &TransformGroup{},
-				PresetGeometry: &PresetGeometry{
+				TransformGroup: &dmlpic.TransformGroup{},
+				PresetGeometry: &dmlpic.PresetGeometry{
 					Preset: "rect",
 				},
 			},
 			expectedXML: `<pic:spPr bwMode="gray"><a:xfrm></a:xfrm><a:prstGeom prst="rect"></a:prstGeom></pic:spPr>`,
 		},
 		{
-			picShapeProp: &PicShapeProp{},
+			picShapeProp: &dmlpic.PicShapeProp{},
 			expectedXML:  `<pic:spPr></pic:spPr>`,
 		},
 	}
@@ -43,49 +46,39 @@ func TestMarshalPicShapeProp(t *testing.T) {
 }
 
 func TestUnmarshalPicShapeProp(t *testing.T) {
-	bwMode := BlackWhiteModeGray
+	bwMode := dmlpic.BlackWhiteModeGray
 
 	tests := []struct {
-		inputXML       string
-		expectedResult PicShapeProp
+		inputXML string
+		expected dmlpic.PicShapeProp
 	}{
 		{
 			inputXML: `<pic:spPr bwMode="gray"><a:xfrm></a:xfrm><a:prstGeom></a:prstGeom></pic:spPr>`,
-			expectedResult: PicShapeProp{
+			expected: dmlpic.PicShapeProp{
 				BwMode:         &bwMode,
-				TransformGroup: &TransformGroup{},
-				PresetGeometry: &PresetGeometry{},
+				TransformGroup: &dmlpic.TransformGroup{},
+				PresetGeometry: &dmlpic.PresetGeometry{},
 			},
 		},
 		{
-			inputXML:       `<pic:spPr></pic:spPr>`,
-			expectedResult: PicShapeProp{},
+			inputXML: `<pic:spPr></pic:spPr>`,
+			expected: dmlpic.PicShapeProp{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var result PicShapeProp
+			var result dmlpic.PicShapeProp
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if result.BwMode == nil && tt.expectedResult.BwMode != nil {
-				t.Errorf("Expected bwMode to be %v, but got nil", *tt.expectedResult.BwMode)
-			} else if result.BwMode != nil && tt.expectedResult.BwMode == nil {
-				t.Errorf("Expected bwMode to be nil, but got %v", *result.BwMode)
-			} else if result.BwMode != nil && tt.expectedResult.BwMode != nil && *result.BwMode != *tt.expectedResult.BwMode {
-				t.Errorf("Expected bwMode %v, but got %v", *tt.expectedResult.BwMode, *result.BwMode)
-			}
-
-			// Check TransformGroup and PresetGeometry
-			if (result.TransformGroup == nil) != (tt.expectedResult.TransformGroup == nil) {
-				t.Errorf("Expected TransformGroup to be %v, but got %v", tt.expectedResult.TransformGroup, result.TransformGroup)
-			}
-			if (result.PresetGeometry == nil) != (tt.expectedResult.PresetGeometry == nil) {
-				t.Errorf("Expected PresetGeometry to be %v, but got %v", tt.expectedResult.PresetGeometry, result.PresetGeometry)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

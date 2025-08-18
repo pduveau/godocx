@@ -1,30 +1,32 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestJustificationFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected Justification
+		expected stypes.Justification
 	}{
-		{"left", JustificationLeft},
-		{"center", JustificationCenter},
-		{"right", JustificationRight},
-		{"both", JustificationBoth},
-		{"mediumKashida", JustificationMediumKashida},
-		{"distribute", JustificationDistribute},
-		{"numTab", JustificationNumTab},
-		{"highKashida", JustificationHighKashida},
-		{"lowKashida", JustificationLowKashida},
-		{"thaiDistribute", JustificationThaiDistribute},
+		{"left", stypes.JustificationLeft},
+		{"center", stypes.JustificationCenter},
+		{"right", stypes.JustificationRight},
+		{"both", stypes.JustificationBoth},
+		{"mediumKashida", stypes.JustificationMediumKashida},
+		{"distribute", stypes.JustificationDistribute},
+		{"numTab", stypes.JustificationNumTab},
+		{"highKashida", stypes.JustificationHighKashida},
+		{"lowKashida", stypes.JustificationLowKashida},
+		{"thaiDistribute", stypes.JustificationThaiDistribute},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := JustificationFromStr(tt.input)
+			result, err := stypes.JustificationFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -39,7 +41,7 @@ func TestJustificationFromStr_ValidValues(t *testing.T) {
 func TestJustificationFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := JustificationFromStr(input)
+	result, err := stypes.JustificationFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -55,67 +57,67 @@ func TestJustification_UnmarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		name         string
 		xmlAttrValue string
-		expected     Justification
+		expected     stypes.Justification
 		expectError  bool
 	}{
 		{
 			name:         "Valid attribute 'left'",
 			xmlAttrValue: "left",
-			expected:     JustificationLeft,
+			expected:     stypes.JustificationLeft,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'center'",
 			xmlAttrValue: "center",
-			expected:     JustificationCenter,
+			expected:     stypes.JustificationCenter,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'right'",
 			xmlAttrValue: "right",
-			expected:     JustificationRight,
+			expected:     stypes.JustificationRight,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'both'",
 			xmlAttrValue: "both",
-			expected:     JustificationBoth,
+			expected:     stypes.JustificationBoth,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'mediumKashida'",
 			xmlAttrValue: "mediumKashida",
-			expected:     JustificationMediumKashida,
+			expected:     stypes.JustificationMediumKashida,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'distribute'",
 			xmlAttrValue: "distribute",
-			expected:     JustificationDistribute,
+			expected:     stypes.JustificationDistribute,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'numTab'",
 			xmlAttrValue: "numTab",
-			expected:     JustificationNumTab,
+			expected:     stypes.JustificationNumTab,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'highKashida'",
 			xmlAttrValue: "highKashida",
-			expected:     JustificationHighKashida,
+			expected:     stypes.JustificationHighKashida,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'lowKashida'",
 			xmlAttrValue: "lowKashida",
-			expected:     JustificationLowKashida,
+			expected:     stypes.JustificationLowKashida,
 			expectError:  false,
 		},
 		{
 			name:         "Valid attribute 'thaiDistribute'",
 			xmlAttrValue: "thaiDistribute",
-			expected:     JustificationThaiDistribute,
+			expected:     stypes.JustificationThaiDistribute,
 			expectError:  false,
 		},
 		{
@@ -127,7 +129,7 @@ func TestJustification_UnmarshalXMLAttr(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var j Justification
+			var j stypes.Justification
 			attr := xml.Attr{Name: xml.Name{Local: "align"}, Value: tt.xmlAttrValue}
 
 			err := j.UnmarshalXMLAttr(attr)

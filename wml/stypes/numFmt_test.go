@@ -1,80 +1,82 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestNumFmtFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected NumFmt
+		expected stypes.NumFmt
 	}{
-		{"decimal", NumFmtDecimal},
-		{"upperRoman", NumFmtUpperRoman},
-		{"lowerRoman", NumFmtLowerRoman},
-		{"upperLetter", NumFmtUpperLetter},
-		{"lowerLetter", NumFmtLowerLetter},
-		{"ordinal", NumFmtOrdinal},
-		{"cardinalText", NumFmtCardinalText},
-		{"ordinalText", NumFmtOrdinalText},
-		{"hex", NumFmtHex},
-		{"chicago", NumFmtChicago},
-		{"ideographDigital", NumFmtIdeographDigital},
-		{"japaneseCounting", NumFmtJapaneseCounting},
-		{"aiueo", NumFmtAIUEO},
-		{"iroha", NumFmtIroha},
-		{"decimalFullWidth", NumFmtDecimalFullWidth},
-		{"decimalHalfWidth", NumFmtDecimalHalfWidth},
-		{"japaneseLegal", NumFmtJapaneseLegal},
-		{"japaneseDigitalTenThousand", NumFmtJapaneseDigitalTenThousand},
-		{"decimalEnclosedCircle", NumFmtDecimalEnclosedCircle},
-		{"decimalFullWidth2", NumFmtDecimalFullWidth2},
-		{"aiueoFullWidth", NumFmtAIUEOFullWidth},
-		{"irohaFullWidth", NumFmtIrohaFullWidth},
-		{"decimalZero", NumFmtDecimalZero},
-		{"bullet", NumFmtBullet},
-		{"ganada", NumFmtGanada},
-		{"chosung", NumFmtChosung},
-		{"decimalEnclosedFullstop", NumFmtDecimalEnclosedFullstop},
-		{"decimalEnclosedParen", NumFmtDecimalEnclosedParen},
-		{"decimalEnclosedCircleChinese", NumFmtDecimalEnclosedCircleChinese},
-		{"ideographEnclosedCircle", NumFmtIdeographEnclosedCircle},
-		{"ideographTraditional", NumFmtIdeographTraditional},
-		{"ideographZodiac", NumFmtIdeographZodiac},
-		{"ideographZodiacTraditional", NumFmtIdeographZodiacTraditional},
-		{"taiwaneseCounting", NumFmtTaiwaneseCounting},
-		{"ideographLegalTraditional", NumFmtIdeographLegalTraditional},
-		{"taiwaneseCountingThousand", NumFmtTaiwaneseCountingThousand},
-		{"taiwaneseDigital", NumFmtTaiwaneseDigital},
-		{"chineseCounting", NumFmtChineseCounting},
-		{"chineseLegalSimplified", NumFmtChineseLegalSimplified},
-		{"chineseCountingThousand", NumFmtChineseCountingThousand},
-		{"koreanDigital", NumFmtKoreanDigital},
-		{"koreanCounting", NumFmtKoreanCounting},
-		{"koreanLegal", NumFmtKoreanLegal},
-		{"koreanDigital2", NumFmtKoreanDigital2},
-		{"vietnameseCounting", NumFmtVietnameseCounting},
-		{"russianLower", NumFmtRussianLower},
-		{"russianUpper", NumFmtRussianUpper},
-		{"none", NumFmtNone},
-		{"numberInDash", NumFmtNumberInDash},
-		{"hebrew1", NumFmtHebrew1},
-		{"hebrew2", NumFmtHebrew2},
-		{"arabicAlpha", NumFmtArabicAlpha},
-		{"arabicAbjad", NumFmtArabicAbjad},
-		{"hindiVowels", NumFmtHindiVowels},
-		{"hindiConsonants", NumFmtHindiConsonants},
-		{"hindiNumbers", NumFmtHindiNumbers},
-		{"hindiCounting", NumFmtHindiCounting},
-		{"thaiLetters", NumFmtThaiLetters},
-		{"thaiNumbers", NumFmtThaiNumbers},
-		{"thaiCounting", NumFmtThaiCounting},
+		{"decimal", stypes.NumFmtDecimal},
+		{"upperRoman", stypes.NumFmtUpperRoman},
+		{"lowerRoman", stypes.NumFmtLowerRoman},
+		{"upperLetter", stypes.NumFmtUpperLetter},
+		{"lowerLetter", stypes.NumFmtLowerLetter},
+		{"ordinal", stypes.NumFmtOrdinal},
+		{"cardinalText", stypes.NumFmtCardinalText},
+		{"ordinalText", stypes.NumFmtOrdinalText},
+		{"hex", stypes.NumFmtHex},
+		{"chicago", stypes.NumFmtChicago},
+		{"ideographDigital", stypes.NumFmtIdeographDigital},
+		{"japaneseCounting", stypes.NumFmtJapaneseCounting},
+		{"aiueo", stypes.NumFmtAIUEO},
+		{"iroha", stypes.NumFmtIroha},
+		{"decimalFullWidth", stypes.NumFmtDecimalFullWidth},
+		{"decimalHalfWidth", stypes.NumFmtDecimalHalfWidth},
+		{"japaneseLegal", stypes.NumFmtJapaneseLegal},
+		{"japaneseDigitalTenThousand", stypes.NumFmtJapaneseDigitalTenThousand},
+		{"decimalEnclosedCircle", stypes.NumFmtDecimalEnclosedCircle},
+		{"decimalFullWidth2", stypes.NumFmtDecimalFullWidth2},
+		{"aiueoFullWidth", stypes.NumFmtAIUEOFullWidth},
+		{"irohaFullWidth", stypes.NumFmtIrohaFullWidth},
+		{"decimalZero", stypes.NumFmtDecimalZero},
+		{"bullet", stypes.NumFmtBullet},
+		{"ganada", stypes.NumFmtGanada},
+		{"chosung", stypes.NumFmtChosung},
+		{"decimalEnclosedFullstop", stypes.NumFmtDecimalEnclosedFullstop},
+		{"decimalEnclosedParen", stypes.NumFmtDecimalEnclosedParen},
+		{"decimalEnclosedCircleChinese", stypes.NumFmtDecimalEnclosedCircleChinese},
+		{"ideographEnclosedCircle", stypes.NumFmtIdeographEnclosedCircle},
+		{"ideographTraditional", stypes.NumFmtIdeographTraditional},
+		{"ideographZodiac", stypes.NumFmtIdeographZodiac},
+		{"ideographZodiacTraditional", stypes.NumFmtIdeographZodiacTraditional},
+		{"taiwaneseCounting", stypes.NumFmtTaiwaneseCounting},
+		{"ideographLegalTraditional", stypes.NumFmtIdeographLegalTraditional},
+		{"taiwaneseCountingThousand", stypes.NumFmtTaiwaneseCountingThousand},
+		{"taiwaneseDigital", stypes.NumFmtTaiwaneseDigital},
+		{"chineseCounting", stypes.NumFmtChineseCounting},
+		{"chineseLegalSimplified", stypes.NumFmtChineseLegalSimplified},
+		{"chineseCountingThousand", stypes.NumFmtChineseCountingThousand},
+		{"koreanDigital", stypes.NumFmtKoreanDigital},
+		{"koreanCounting", stypes.NumFmtKoreanCounting},
+		{"koreanLegal", stypes.NumFmtKoreanLegal},
+		{"koreanDigital2", stypes.NumFmtKoreanDigital2},
+		{"vietnameseCounting", stypes.NumFmtVietnameseCounting},
+		{"russianLower", stypes.NumFmtRussianLower},
+		{"russianUpper", stypes.NumFmtRussianUpper},
+		{"none", stypes.NumFmtNone},
+		{"numberInDash", stypes.NumFmtNumberInDash},
+		{"hebrew1", stypes.NumFmtHebrew1},
+		{"hebrew2", stypes.NumFmtHebrew2},
+		{"arabicAlpha", stypes.NumFmtArabicAlpha},
+		{"arabicAbjad", stypes.NumFmtArabicAbjad},
+		{"hindiVowels", stypes.NumFmtHindiVowels},
+		{"hindiConsonants", stypes.NumFmtHindiConsonants},
+		{"hindiNumbers", stypes.NumFmtHindiNumbers},
+		{"hindiCounting", stypes.NumFmtHindiCounting},
+		{"thaiLetters", stypes.NumFmtThaiLetters},
+		{"thaiNumbers", stypes.NumFmtThaiNumbers},
+		{"thaiCounting", stypes.NumFmtThaiCounting},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := NumFmtFromStr(tt.input)
+			result, err := stypes.NumFmtFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -89,7 +91,7 @@ func TestNumFmtFromStr_ValidValues(t *testing.T) {
 func TestNumFmtFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := NumFmtFromStr(input)
+	result, err := stypes.NumFmtFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -104,21 +106,21 @@ func TestNumFmtFromStr_InvalidValue(t *testing.T) {
 func TestNumFmt_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected NumFmt
+		expected stypes.NumFmt
 	}{
-		{`<element numFmt="decimal"></element>`, NumFmtDecimal},
-		{`<element numFmt="upperRoman"></element>`, NumFmtUpperRoman},
-		{`<element numFmt="lowerRoman"></element>`, NumFmtLowerRoman},
-		{`<element numFmt="upperLetter"></element>`, NumFmtUpperLetter},
-		{`<element numFmt="lowerLetter"></element>`, NumFmtLowerLetter},
+		{`<element numFmt="decimal"></element>`, stypes.NumFmtDecimal},
+		{`<element numFmt="upperRoman"></element>`, stypes.NumFmtUpperRoman},
+		{`<element numFmt="lowerRoman"></element>`, stypes.NumFmtLowerRoman},
+		{`<element numFmt="upperLetter"></element>`, stypes.NumFmtUpperLetter},
+		{`<element numFmt="lowerLetter"></element>`, stypes.NumFmtLowerLetter},
 		// Add more valid values as needed
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				NumFmt  NumFmt   `xml:"numFmt,attr"`
+				XMLName xml.Name      `xml:"element"`
+				NumFmt  stypes.NumFmt `xml:"numFmt,attr"`
 			}
 
 			var elem Element
@@ -139,8 +141,8 @@ func TestNumFmt_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element numFmt="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		NumFmt  NumFmt   `xml:"numFmt,attr"`
+		XMLName xml.Name      `xml:"element"`
+		NumFmt  stypes.NumFmt `xml:"numFmt,attr"`
 	}
 
 	var elem Element

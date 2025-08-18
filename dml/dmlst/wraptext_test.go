@@ -1,24 +1,26 @@
-package dmlst
+package dmlst_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestWrapTextFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected WrapText
+		expected dmlst.WrapText
 	}{
-		{"bothSides", WrapTextBothSides},
-		{"left", WrapTextLeft},
-		{"right", WrapTextRight},
-		{"largest", WrapTextLargest},
+		{"bothSides", dmlst.WrapTextBothSides},
+		{"left", dmlst.WrapTextLeft},
+		{"right", dmlst.WrapTextRight},
+		{"largest", dmlst.WrapTextLargest},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := WrapTextFromStr(tt.input)
+			result, err := dmlst.WrapTextFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -33,13 +35,13 @@ func TestWrapTextFromStr_ValidValues(t *testing.T) {
 func TestWrapTextFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := WrapTextFromStr(input)
+	result, err := dmlst.WrapTextFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
 	}
 
-	expectedError := "Invalid WrapText value"
+	expectedError := "invalid WrapText value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}
@@ -48,19 +50,19 @@ func TestWrapTextFromStr_InvalidValue(t *testing.T) {
 func TestWrapText_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected WrapText
+		expected dmlst.WrapText
 	}{
-		{`<element val="bothSides"></element>`, WrapTextBothSides},
-		{`<element val="left"></element>`, WrapTextLeft},
-		{`<element val="right"></element>`, WrapTextRight},
-		{`<element val="largest"></element>`, WrapTextLargest},
+		{`<element val="bothSides"></element>`, dmlst.WrapTextBothSides},
+		{`<element val="left"></element>`, dmlst.WrapTextLeft},
+		{`<element val="right"></element>`, dmlst.WrapTextRight},
+		{`<element val="largest"></element>`, dmlst.WrapTextLargest},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     WrapText `xml:"val,attr"`
+				XMLName xml.Name       `xml:"element"`
+				Val     dmlst.WrapText `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -81,8 +83,8 @@ func TestWrapText_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     WrapText `xml:"val,attr"`
+		XMLName xml.Name       `xml:"element"`
+		Val     dmlst.WrapText `xml:"val,attr"`
 	}
 
 	var elem Element
@@ -93,7 +95,7 @@ func TestWrapText_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 		t.Fatalf("Expected error for invalid value, but got none")
 	}
 
-	expectedError := "Invalid WrapText value"
+	expectedError := "invalid WrapText value"
 	if err.Error() != expectedError {
 		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
 	}

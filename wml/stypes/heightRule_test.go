@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestHeightRuleFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected HeightRule
+		expected stypes.HeightRule
 	}{
-		{"auto", HeightRuleAuto},
-		{"exact", HeightRuleExact},
-		{"atLeast", HeightRuleAtLeast},
+		{"auto", stypes.HeightRuleAuto},
+		{"exact", stypes.HeightRuleExact},
+		{"atLeast", stypes.HeightRuleAtLeast},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := HeightRuleFromStr(tt.input)
+			result, err := stypes.HeightRuleFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestHeightRuleFromStr_ValidValues(t *testing.T) {
 func TestHeightRuleFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := HeightRuleFromStr(input)
+	result, err := stypes.HeightRuleFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestHeightRuleFromStr_InvalidValue(t *testing.T) {
 func TestHeightRule_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected HeightRule
+		expected stypes.HeightRule
 	}{
-		{`<element val="auto"></element>`, HeightRuleAuto},
-		{`<element val="exact"></element>`, HeightRuleExact},
-		{`<element val="atLeast"></element>`, HeightRuleAtLeast},
+		{`<element val="auto"></element>`, stypes.HeightRuleAuto},
+		{`<element val="exact"></element>`, stypes.HeightRuleExact},
+		{`<element val="atLeast"></element>`, stypes.HeightRuleAtLeast},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name   `xml:"element"`
-				Val     HeightRule `xml:"val,attr"`
+				XMLName xml.Name          `xml:"element"`
+				Val     stypes.HeightRule `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestHeightRule_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name   `xml:"element"`
-		Val     HeightRule `xml:"val,attr"`
+		XMLName xml.Name          `xml:"element"`
+		Val     stypes.HeightRule `xml:"val,attr"`
 	}
 
 	var elem Element

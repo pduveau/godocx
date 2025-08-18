@@ -33,27 +33,27 @@ func main() {
 
 	// Add a first page header (no manual save needed!)
 	firstHeader := doc.AddHeader(stypes.HdrFtrFirst)
-	firstHeader.AddParagraph("FIRST PAGE HEADER - Only on page 1")
+	firstHeader.AddParagraphText("FIRST PAGE HEADER - Only on page 1")
 
 	// Add a default header (no manual save needed!)
 	defaultHeader := doc.AddHeader(stypes.HdrFtrDefault)
-	defaultHeader.AddParagraph("DEFAULT HEADER - Appears on all other pages")
+	defaultHeader.AddParagraphText("DEFAULT HEADER - Appears on all other pages")
 
 	// Add an even page header (no manual save needed!)
 	evenHeader := doc.AddHeader(stypes.HdrFtrEven)
-	evenHeader.AddParagraph("EVEN PAGE HEADER - Only on even pages")
+	evenHeader.AddParagraphText("EVEN PAGE HEADER - Only on even pages")
 
 	// Add a first page footer (no manual save needed!)
 	firstFooter := doc.AddFooter(stypes.HdrFtrFirst)
-	firstFooter.AddParagraph("FIRST PAGE FOOTER - Only on page 1")
+	firstFooter.AddParagraphText("FIRST PAGE FOOTER - Only on page 1")
 
 	// Add a default footer (no manual save needed!)
 	defaultFooter := doc.AddFooter(stypes.HdrFtrDefault)
-	defaultFooter.AddParagraph("DEFAULT FOOTER - Appears on all other pages")
+	defaultFooter.AddParagraphText("DEFAULT FOOTER - Appears on all other pages")
 
 	// Add an even page footer (no manual save needed!)
 	evenFooter := doc.AddFooter(stypes.HdrFtrEven)
-	evenFooter.AddParagraph("EVEN PAGE FOOTER - Only on even pages")
+	evenFooter.AddParagraphText("EVEN PAGE FOOTER - Only on even pages")
 
 	// Save the document (all headers and footers are automatically included)
 	if err := doc.SaveTo("advanced_header_footer_example.docx"); err != nil {

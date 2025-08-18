@@ -1,24 +1,26 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestStyleTypeFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected StyleType
+		expected stypes.StyleType
 	}{
-		{"paragraph", StyleTypeParagraph},
-		{"character", StyleTypeCharacter},
-		{"table", StyleTypeTable},
-		{"numbering", StyleTypeNumbering},
+		{"paragraph", stypes.StyleTypeParagraph},
+		{"character", stypes.StyleTypeCharacter},
+		{"table", stypes.StyleTypeTable},
+		{"numbering", stypes.StyleTypeNumbering},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := StyleTypeFromStr(tt.input)
+			result, err := stypes.StyleTypeFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -33,7 +35,7 @@ func TestStyleTypeFromStr_ValidValues(t *testing.T) {
 func TestStyleTypeFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := StyleTypeFromStr(input)
+	result, err := stypes.StyleTypeFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -48,19 +50,19 @@ func TestStyleTypeFromStr_InvalidValue(t *testing.T) {
 func TestStyleType_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected StyleType
+		expected stypes.StyleType
 	}{
-		{`<element type="paragraph"></element>`, StyleTypeParagraph},
-		{`<element type="character"></element>`, StyleTypeCharacter},
-		{`<element type="table"></element>`, StyleTypeTable},
-		{`<element type="numbering"></element>`, StyleTypeNumbering},
+		{`<element type="paragraph"></element>`, stypes.StyleTypeParagraph},
+		{`<element type="character"></element>`, stypes.StyleTypeCharacter},
+		{`<element type="table"></element>`, stypes.StyleTypeTable},
+		{`<element type="numbering"></element>`, stypes.StyleTypeNumbering},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name  `xml:"element"`
-				Type    StyleType `xml:"type,attr"`
+				XMLName xml.Name         `xml:"element"`
+				Type    stypes.StyleType `xml:"type,attr"`
 			}
 
 			var elem Element
@@ -81,8 +83,8 @@ func TestStyleType_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element type="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name  `xml:"element"`
-		Type    StyleType `xml:"type,attr"`
+		XMLName xml.Name         `xml:"element"`
+		Type    stypes.StyleType `xml:"type,attr"`
 	}
 
 	var elem Element

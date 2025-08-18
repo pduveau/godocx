@@ -1,32 +1,34 @@
-package dmlct
+package dmlct_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestOptBoolElem_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    OptBoolElem
+		input    dmlct.OptBoolElem
 		expected string
 	}{
 		{
 			name:     "Valid true",
-			input:    OptBoolElem{Val: dmlst.NewOptBool(true)},
+			input:    dmlct.OptBoolElem{Val: dmlst.NewOptBool(true)},
 			expected: `<w:b w:val="true"></w:b>`,
 		},
 		{
 			name:     "Valid false",
-			input:    OptBoolElem{Val: dmlst.NewOptBool(false)},
+			input:    dmlct.OptBoolElem{Val: dmlst.NewOptBool(false)},
 			expected: `<w:b w:val="false"></w:b>`,
 		},
 		{
 			name:     "Invalid",
-			input:    OptBoolElem{Val: dmlst.OptBool{Valid: false}},
+			input:    dmlct.OptBoolElem{Val: dmlst.OptBool{Valid: false}},
 			expected: `<w:b></w:b>`,
 		},
 	}
@@ -56,36 +58,38 @@ func TestOptBoolElem_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected OptBoolElem
+		expected dmlct.OptBoolElem
 	}{
 		{
 			name:     "Valid true",
 			inputXML: `<w:b w:val="true"></w:b>`,
-			expected: OptBoolElem{Val: dmlst.NewOptBool(true)},
+			expected: dmlct.OptBoolElem{Val: dmlst.NewOptBool(true)},
 		},
 		{
 			name:     "Valid false",
 			inputXML: `<w:b w:val="false"></w:b>`,
-			expected: OptBoolElem{Val: dmlst.NewOptBool(false)},
+			expected: dmlct.OptBoolElem{Val: dmlst.NewOptBool(false)},
 		},
 		{
 			name:     "Invalid",
 			inputXML: `<w:b></w:b>>`,
-			expected: OptBoolElem{Val: dmlst.OptBool{Valid: false}},
+			expected: dmlct.OptBoolElem{Val: dmlst.OptBool{Valid: false}},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result OptBoolElem
+			var result dmlct.OptBoolElem
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if result.Val.Valid != tt.expected.Val.Valid || result.Val.Bool != tt.expected.Val.Bool {
-				t.Errorf("Expected Val %v but got %v", tt.expected.Val, result.Val)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

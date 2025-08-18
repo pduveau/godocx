@@ -15,7 +15,7 @@ type RootDoc struct {
 	path        string        // Path represents the path of the document.
 	fileMap     sync.Map      // FileMap is a synchronized map for managing files related to the document.
 	rootRels    Relationships // RootRels represents relationships at the root level.
-	contentType contentTypes
+	contentType ContentTypes
 	document    *Document // Document is the main document structure.
 	styles      styles    // Document styles
 
@@ -35,7 +35,7 @@ func newRootDoc() *RootDoc {
 		Body: NewBody(rd),
 	}
 	rd.styles = styles{ct: &ctypes.Styles{}, filename: "word/styles.xml"}
-	rd.contentType = contentTypes{}
+	rd.contentType = ContentTypes{}
 	rd.rootRels = Relationships{}
 	rd.document.docRels = Relationships{}
 	return rd
@@ -49,7 +49,7 @@ func (rd *RootDoc) loadRelationShips(fileName string, fileBytes []byte) error {
 
 // LoadContentTypes loads the content type from the content types file
 func (rd *RootDoc) loadContentTypes(fileBytes []byte) error {
-	rd.contentType = contentTypes{}
+	rd.contentType = ContentTypes{}
 	return xml.Unmarshal(fileBytes, &rd.contentType)
 }
 

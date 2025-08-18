@@ -1,22 +1,24 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestMergeCellFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected MergeCell
+		expected stypes.MergeCell
 	}{
-		{"continue", MergeCellContinue},
-		{"restart", MergeCellRestart},
+		{"continue", stypes.MergeCellContinue},
+		{"restart", stypes.MergeCellRestart},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := MergeCellFromStr(tt.input)
+			result, err := stypes.MergeCellFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -31,7 +33,7 @@ func TestMergeCellFromStr_ValidValues(t *testing.T) {
 func TestMergeCellFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := MergeCellFromStr(input)
+	result, err := stypes.MergeCellFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -46,17 +48,17 @@ func TestMergeCellFromStr_InvalidValue(t *testing.T) {
 func TestMergeCell_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected MergeCell
+		expected stypes.MergeCell
 	}{
-		{`<element val="continue"></element>`, MergeCellContinue},
-		{`<element val="restart"></element>`, MergeCellRestart},
+		{`<element val="continue"></element>`, stypes.MergeCellContinue},
+		{`<element val="restart"></element>`, stypes.MergeCellRestart},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name  `xml:"element"`
-				Val     MergeCell `xml:"val,attr"`
+				XMLName xml.Name         `xml:"element"`
+				Val     stypes.MergeCell `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -77,8 +79,8 @@ func TestMergeCell_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name  `xml:"element"`
-		Val     MergeCell `xml:"val,attr"`
+		XMLName xml.Name         `xml:"element"`
+		Val     stypes.MergeCell `xml:"val,attr"`
 	}
 
 	var elem Element

@@ -1,33 +1,34 @@
-package docx
+package docx_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/pduveau/godocx/docx"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestBackground_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Background
+		input    docx.Background
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: Background{
-				Color:      StringPtr("FFFFFF"),
-				ThemeColor: ThemeColorPtr(stypes.ThemeColorAccent1),
-				ThemeTint:  StringPtr("500"),
-				ThemeShade: StringPtr("200"),
+			input: docx.Background{
+				Color:      stypes.NewString("FFFFFF"),
+				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
+				ThemeTint:  stypes.NewString("500"),
+				ThemeShade: stypes.NewString("200"),
 			},
 			expected: `<w:background w:color="FFFFFF" w:themeColor="accent1" w:themeTint="500" w:themeShade="200"></w:background>`,
 		},
 		{
 			name: "Without optional attributes",
-			input: Background{
-				Color: StringPtr("000000"),
+			input: docx.Background{
+				Color: stypes.NewString("000000"),
 			},
 			expected: `<w:background w:color="000000"></w:background>`,
 		},
@@ -57,30 +58,30 @@ func TestBackground_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Background
+		expected docx.Background
 	}{
 		{
 			name:     "With all attributes",
 			inputXML: `<w:background w:color="FFFFFF" w:themeColor="accent1" w:themeTint="500" w:themeShade="200"></w:background>`,
-			expected: Background{
-				Color:      StringPtr("FFFFFF"),
-				ThemeColor: ThemeColorPtr(stypes.ThemeColorAccent1),
-				ThemeTint:  StringPtr("500"),
-				ThemeShade: StringPtr("200"),
+			expected: docx.Background{
+				Color:      stypes.NewString("FFFFFF"),
+				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
+				ThemeTint:  stypes.NewString("500"),
+				ThemeShade: stypes.NewString("200"),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:background w:color="000000"></w:background>`,
-			expected: Background{
-				Color: StringPtr("000000"),
+			expected: docx.Background{
+				Color: stypes.NewString("000000"),
 			},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Background
+			var result docx.Background
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -128,12 +129,4 @@ func TestBackground_UnmarshalXML(t *testing.T) {
 			}
 		})
 	}
-}
-
-func StringPtr(s string) *string {
-	return &s
-}
-
-func ThemeColorPtr(t stypes.ThemeColor) *stypes.ThemeColor {
-	return &t
 }

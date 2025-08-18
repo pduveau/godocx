@@ -1,17 +1,19 @@
-package dmlct
+package dmlct_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/common/units"
+	"github.com/pduveau/godocx/dml/dmlct"
 )
 
 func TestNewPSize2D(t *testing.T) {
 	width := units.Emu(100)
 	height := units.Emu(200)
-	extent := NewPostvSz2D(width, height)
+	extent := dmlct.NewPostvSz2D(width, height)
 
 	if extent.Width != uint64(width) {
 		t.Errorf("Width does not match. Expected %d, got %d", width, extent.Width)
@@ -24,17 +26,17 @@ func TestNewPSize2D(t *testing.T) {
 
 func TestMarshalPSize2D(t *testing.T) {
 	tests := []struct {
-		extent      *PSize2D
+		extent      *dmlct.PSize2D
 		expectedXML string
 		xmlName     string
 	}{
 		{
-			extent:      NewPostvSz2D(units.Emu(100), units.Emu(200)),
+			extent:      dmlct.NewPostvSz2D(units.Emu(100), units.Emu(200)),
 			expectedXML: `<w:extent cx="100" cy="200"></w:extent>`,
 			xmlName:     "w:extent",
 		},
 		{
-			extent:      NewPostvSz2D(units.Emu(150), units.Emu(250)),
+			extent:      dmlct.NewPostvSz2D(units.Emu(150), units.Emu(250)),
 			expectedXML: `<a:ext cx="150" cy="250"></a:ext>`,
 			xmlName:     "a:ext",
 		},
@@ -65,19 +67,19 @@ func TestMarshalPSize2D(t *testing.T) {
 
 func TestUnmarshalPSize2D(t *testing.T) {
 	tests := []struct {
-		inputXML    string
-		expectedExt PSize2D
+		inputXML string
+		expected dmlct.PSize2D
 	}{
 		{
 			inputXML: `<w:extent cx="100" cy="200"></w:extent>`,
-			expectedExt: PSize2D{
+			expected: dmlct.PSize2D{
 				Width:  100,
 				Height: 200,
 			},
 		},
 		{
 			inputXML: `<a:extent cx="150" cy="250"></a:extent>`,
-			expectedExt: PSize2D{
+			expected: dmlct.PSize2D{
 				Width:  150,
 				Height: 250,
 			},
@@ -86,18 +88,17 @@ func TestUnmarshalPSize2D(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var extent PSize2D
+			var result dmlct.PSize2D
 
-			err := xml.Unmarshal([]byte(tt.inputXML), &extent)
+			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if extent.Width != tt.expectedExt.Width {
-				t.Errorf("Expected width %d, but got %d", tt.expectedExt.Width, extent.Width)
-			}
-			if extent.Height != tt.expectedExt.Height {
-				t.Errorf("Expected height %d, but got %d", tt.expectedExt.Height, extent.Height)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

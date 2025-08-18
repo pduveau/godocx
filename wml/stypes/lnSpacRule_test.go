@@ -1,23 +1,25 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestLineSpacingRuleFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected LineSpacingRule
+		expected stypes.LineSpacingRule
 	}{
-		{"auto", LineSpacingRuleAuto},
-		{"exact", LineSpacingRuleExact},
-		{"atLeast", LineSpacingRuleAtLeast},
+		{"auto", stypes.LineSpacingRuleAuto},
+		{"exact", stypes.LineSpacingRuleExact},
+		{"atLeast", stypes.LineSpacingRuleAtLeast},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := LineSpacingRuleFromStr(tt.input)
+			result, err := stypes.LineSpacingRuleFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestLineSpacingRuleFromStr_ValidValues(t *testing.T) {
 func TestLineSpacingRuleFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := LineSpacingRuleFromStr(input)
+	result, err := stypes.LineSpacingRuleFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -47,18 +49,18 @@ func TestLineSpacingRuleFromStr_InvalidValue(t *testing.T) {
 func TestLineSpacingRule_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected LineSpacingRule
+		expected stypes.LineSpacingRule
 	}{
-		{`<element lineSpacing="auto"></element>`, LineSpacingRuleAuto},
-		{`<element lineSpacing="exact"></element>`, LineSpacingRuleExact},
-		{`<element lineSpacing="atLeast"></element>`, LineSpacingRuleAtLeast},
+		{`<element lineSpacing="auto"></element>`, stypes.LineSpacingRuleAuto},
+		{`<element lineSpacing="exact"></element>`, stypes.LineSpacingRuleExact},
+		{`<element lineSpacing="atLeast"></element>`, stypes.LineSpacingRuleAtLeast},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName     xml.Name        `xml:"element"`
-				LineSpacing LineSpacingRule `xml:"lineSpacing,attr"`
+				XMLName     xml.Name               `xml:"element"`
+				LineSpacing stypes.LineSpacingRule `xml:"lineSpacing,attr"`
 			}
 
 			var elem Element
@@ -79,8 +81,8 @@ func TestLineSpacingRule_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element lineSpacing="invalidValue"></element>`
 
 	type Element struct {
-		XMLName     xml.Name        `xml:"element"`
-		LineSpacing LineSpacingRule `xml:"lineSpacing,attr"`
+		XMLName     xml.Name               `xml:"element"`
+		LineSpacing stypes.LineSpacingRule `xml:"lineSpacing,attr"`
 	}
 
 	var elem Element

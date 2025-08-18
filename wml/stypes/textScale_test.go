@@ -1,15 +1,17 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"strconv"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTextScaleFromUint16_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    uint16
-		expected TextScale
+		expected stypes.TextScale
 	}{
 		{50, 50},
 		{600, 600},
@@ -17,7 +19,7 @@ func TestTextScaleFromUint16_ValidValues(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(strconv.Itoa(int(tt.input)), func(t *testing.T) {
-			result, err := TextScaleFromUint16(tt.input)
+			result, err := stypes.TextScaleFromUint16(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -32,7 +34,7 @@ func TestTextScaleFromUint16_ValidValues(t *testing.T) {
 func TestTextScaleFromUint16_InvalidValue(t *testing.T) {
 	input := uint16(700)
 
-	_, err := TextScaleFromUint16(input)
+	_, err := stypes.TextScaleFromUint16(input)
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %d, but got none", input)
 	}
@@ -46,7 +48,7 @@ func TestTextScaleFromUint16_InvalidValue(t *testing.T) {
 func TestTextScaleFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TextScale
+		expected stypes.TextScale
 	}{
 		{"50", 50},
 		{"600", 600},
@@ -54,7 +56,7 @@ func TestTextScaleFromStr_ValidValues(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TextScaleFromStr(tt.input)
+			result, err := stypes.TextScaleFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -69,7 +71,7 @@ func TestTextScaleFromStr_ValidValues(t *testing.T) {
 func TestTextScaleFromStr_InvalidValue(t *testing.T) {
 	input := "700"
 
-	_, err := TextScaleFromStr(input)
+	_, err := stypes.TextScaleFromStr(input)
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none", input)
 	}
@@ -83,7 +85,7 @@ func TestTextScaleFromStr_InvalidValue(t *testing.T) {
 func TestTextScale_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TextScale
+		expected stypes.TextScale
 	}{
 		{`<element scale="50"></element>`, 50},
 		{`<element scale="600"></element>`, 600},
@@ -92,8 +94,8 @@ func TestTextScale_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name  `xml:"element"`
-				Scale   TextScale `xml:"scale,attr"`
+				XMLName xml.Name         `xml:"element"`
+				Scale   stypes.TextScale `xml:"scale,attr"`
 			}
 
 			var elem Element
@@ -114,8 +116,8 @@ func TestTextScale_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element scale="700"></element>`
 
 	type Element struct {
-		XMLName xml.Name  `xml:"element"`
-		Scale   TextScale `xml:"scale,attr"`
+		XMLName xml.Name         `xml:"element"`
+		Scale   stypes.TextScale `xml:"scale,attr"`
 	}
 
 	var elem Element
@@ -134,7 +136,7 @@ func TestTextScale_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 
 func TestTextScale_ToStr(t *testing.T) {
 	tests := []struct {
-		input    TextScale
+		input    stypes.TextScale
 		expected string
 	}{
 		{50, "50"},

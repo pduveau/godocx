@@ -1,4 +1,4 @@
-package dmlct
+package dmlct_test
 
 import (
 	"encoding/xml"
@@ -6,12 +6,13 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/dml/dmlct"
 )
 
 func TestNewPoint2D(t *testing.T) {
 	x := uint64(100)
 	y := uint64(200)
-	start := NewPoint2D(x, y)
+	start := dmlct.NewPoint2D(x, y)
 
 	if start.XAxis != x {
 		t.Errorf("NewPoint2D() failed: Expected XAxis %d, got %d", x, start.XAxis)
@@ -23,7 +24,7 @@ func TestNewPoint2D(t *testing.T) {
 }
 
 func TestMarshalPoint2D(t *testing.T) {
-	start := &Point2D{
+	start := &dmlct.Point2D{
 		XAxis: 100,
 		YAxis: 200,
 	}
@@ -50,12 +51,12 @@ func TestMarshalPoint2D(t *testing.T) {
 
 func TestUnmarshalPoint2D(t *testing.T) {
 	tests := []struct {
-		inputXML        string
-		expectedPoint2D Point2D
+		inputXML string
+		expected dmlct.Point2D
 	}{
 		{
 			inputXML: `<wp:start x="100" y="200"></wp:start>`,
-			expectedPoint2D: Point2D{
+			expected: dmlct.Point2D{
 				XAxis: 100,
 				YAxis: 200,
 			},
@@ -64,16 +65,16 @@ func TestUnmarshalPoint2D(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var start Point2D
+			var result dmlct.Point2D
 
-			err := xml.Unmarshal([]byte(tt.inputXML), &start)
+			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Unmarshal() failed: %v", err)
 			}
 
 			// Compare the decoded result with the expectedStruct
 			reporter := DiffReporter{}
-			if !cmp.Equal(tt.expectedPoint2D, start, cmp.Reporter(&reporter)) {
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
 				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})

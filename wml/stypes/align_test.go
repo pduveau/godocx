@@ -1,25 +1,27 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestXAlignFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected XAlign
+		expected stypes.XAlign
 	}{
-		{"left", XAlignLeft},
-		{"center", XAlignCenter},
-		{"right", XAlignRight},
-		{"inside", XAlignInside},
-		{"outside", XAlignOutside},
+		{"left", stypes.XAlignLeft},
+		{"center", stypes.XAlignCenter},
+		{"right", stypes.XAlignRight},
+		{"inside", stypes.XAlignInside},
+		{"outside", stypes.XAlignOutside},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := XAlignFromStr(tt.input)
+			result, err := stypes.XAlignFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -34,7 +36,7 @@ func TestXAlignFromStr_ValidValues(t *testing.T) {
 func TestXAlignFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := XAlignFromStr(input)
+	result, err := stypes.XAlignFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -49,20 +51,20 @@ func TestXAlignFromStr_InvalidValue(t *testing.T) {
 func TestXAlign_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected XAlign
+		expected stypes.XAlign
 	}{
-		{`<element val="left"></element>`, XAlignLeft},
-		{`<element val="center"></element>`, XAlignCenter},
-		{`<element val="right"></element>`, XAlignRight},
-		{`<element val="inside"></element>`, XAlignInside},
-		{`<element val="outside"></element>`, XAlignOutside},
+		{`<element val="left"></element>`, stypes.XAlignLeft},
+		{`<element val="center"></element>`, stypes.XAlignCenter},
+		{`<element val="right"></element>`, stypes.XAlignRight},
+		{`<element val="inside"></element>`, stypes.XAlignInside},
+		{`<element val="outside"></element>`, stypes.XAlignOutside},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     XAlign   `xml:"val,attr"`
+				XMLName xml.Name      `xml:"element"`
+				Val     stypes.XAlign `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -83,8 +85,8 @@ func TestXAlign_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     XAlign   `xml:"val,attr"`
+		XMLName xml.Name      `xml:"element"`
+		Val     stypes.XAlign `xml:"val,attr"`
 	}
 
 	var elem Element
@@ -104,19 +106,19 @@ func TestXAlign_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 func TestYAlignFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected YAlign
+		expected stypes.YAlign
 	}{
-		{"inline", YAlignInline},
-		{"top", YAlignTop},
-		{"center", YAlignCenter},
-		{"bottom", YAlignBottom},
-		{"inside", YAlignInside},
-		{"outside", YAlignOutside},
+		{"inline", stypes.YAlignInline},
+		{"top", stypes.YAlignTop},
+		{"center", stypes.YAlignCenter},
+		{"bottom", stypes.YAlignBottom},
+		{"inside", stypes.YAlignInside},
+		{"outside", stypes.YAlignOutside},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := YAlignFromStr(tt.input)
+			result, err := stypes.YAlignFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -131,7 +133,7 @@ func TestYAlignFromStr_ValidValues(t *testing.T) {
 func TestYAlignFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := YAlignFromStr(input)
+	result, err := stypes.YAlignFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -146,21 +148,21 @@ func TestYAlignFromStr_InvalidValue(t *testing.T) {
 func TestYAlign_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected YAlign
+		expected stypes.YAlign
 	}{
-		{`<element val="inline"></element>`, YAlignInline},
-		{`<element val="top"></element>`, YAlignTop},
-		{`<element val="center"></element>`, YAlignCenter},
-		{`<element val="bottom"></element>`, YAlignBottom},
-		{`<element val="inside"></element>`, YAlignInside},
-		{`<element val="outside"></element>`, YAlignOutside},
+		{`<element val="inline"></element>`, stypes.YAlignInline},
+		{`<element val="top"></element>`, stypes.YAlignTop},
+		{`<element val="center"></element>`, stypes.YAlignCenter},
+		{`<element val="bottom"></element>`, stypes.YAlignBottom},
+		{`<element val="inside"></element>`, stypes.YAlignInside},
+		{`<element val="outside"></element>`, stypes.YAlignOutside},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     YAlign   `xml:"val,attr"`
+				XMLName xml.Name      `xml:"element"`
+				Val     stypes.YAlign `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -181,8 +183,8 @@ func TestYAlign_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     YAlign   `xml:"val,attr"`
+		XMLName xml.Name      `xml:"element"`
+		Val     stypes.YAlign `xml:"val,attr"`
 	}
 
 	var elem Element

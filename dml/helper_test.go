@@ -1,4 +1,4 @@
-package dml
+package dml_test
 
 import (
 	"fmt"

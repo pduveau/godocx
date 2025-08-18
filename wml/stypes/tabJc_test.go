@@ -1,29 +1,31 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCustTabStopFromStr(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected CustTabStop
+		expected stypes.CustTabStop
 	}{
-		{"clear", CustTabStopClear},
-		{"left", CustTabStopLeft},
-		{"center", CustTabStopCenter},
-		{"right", CustTabStopRight},
-		{"decimal", CustTabStopDecimal},
-		{"bar", CustTabStopBar},
-		{"num", CustTabStopNum},
-		{"invalid", CustTabStopInvalid},
+		{"clear", stypes.CustTabStopClear},
+		{"left", stypes.CustTabStopLeft},
+		{"center", stypes.CustTabStopCenter},
+		{"right", stypes.CustTabStopRight},
+		{"decimal", stypes.CustTabStopDecimal},
+		{"bar", stypes.CustTabStopBar},
+		{"num", stypes.CustTabStopNum},
+		{"invalid", stypes.CustTabStopInvalid},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := CustTabStopFromStr(tt.input)
-			if tt.expected == CustTabStopInvalid && err == nil {
+			result, err := stypes.CustTabStopFromStr(tt.input)
+			if tt.expected == stypes.CustTabStopInvalid && err == nil {
 				t.Fatalf("Expected error for input %s but got none", tt.input)
 			}
 
@@ -38,41 +40,41 @@ func TestCustTabStop_UnmarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected CustTabStop
+		expected stypes.CustTabStop
 	}{
 		{
 			name:     "Valid attribute clear",
 			inputXML: `<element tab="clear"></element>`,
-			expected: CustTabStopClear,
+			expected: stypes.CustTabStopClear,
 		},
 		{
 			name:     "Valid attribute left",
 			inputXML: `<element tab="left"></element>`,
-			expected: CustTabStopLeft,
+			expected: stypes.CustTabStopLeft,
 		},
 		{
 			name:     "Valid attribute center",
 			inputXML: `<element tab="center"></element>`,
-			expected: CustTabStopCenter,
+			expected: stypes.CustTabStopCenter,
 		},
 		{
 			name:     "invalid attribute",
 			inputXML: `<element tab="invalid"></element>`,
-			expected: CustTabStopInvalid,
+			expected: stypes.CustTabStopInvalid,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name    `xml:"element"`
-				Tab     CustTabStop `xml:"tab,attr"`
+				XMLName xml.Name           `xml:"element"`
+				Tab     stypes.CustTabStop `xml:"tab,attr"`
 			}
 
 			var elem Element
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &elem)
-			if tt.expected == CustTabStopInvalid && err == nil {
+			if tt.expected == stypes.CustTabStopInvalid && err == nil {
 				t.Fatalf("Expected error for input XML %s but got none", tt.inputXML)
 			}
 

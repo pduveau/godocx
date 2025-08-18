@@ -1,33 +1,35 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTblStyleOverrideTypeFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TblStyleOverrideType
+		expected stypes.TblStyleOverrideType
 	}{
-		{"wholeTable", TblStyleOverrideWholeTable},
-		{"firstRow", TblStyleOverrideFirstRow},
-		{"lastRow", TblStyleOverrideLastRow},
-		{"firstCol", TblStyleOverrideFirstCol},
-		{"lastCol", TblStyleOverrideLastCol},
-		{"band1Vert", TblStyleOverrideBand1Vert},
-		{"band2Vert", TblStyleOverrideBand2Vert},
-		{"band1Horz", TblStyleOverrideBand1Horz},
-		{"band2Horz", TblStyleOverrideBand2Horz},
-		{"neCell", TblStyleOverrideNeCell},
-		{"nwCell", TblStyleOverrideNwCell},
-		{"seCell", TblStyleOverrideSeCell},
-		{"swCell", TblStyleOverrideSwCell},
+		{"wholeTable", stypes.TblStyleOverrideWholeTable},
+		{"firstRow", stypes.TblStyleOverrideFirstRow},
+		{"lastRow", stypes.TblStyleOverrideLastRow},
+		{"firstCol", stypes.TblStyleOverrideFirstCol},
+		{"lastCol", stypes.TblStyleOverrideLastCol},
+		{"band1Vert", stypes.TblStyleOverrideBand1Vert},
+		{"band2Vert", stypes.TblStyleOverrideBand2Vert},
+		{"band1Horz", stypes.TblStyleOverrideBand1Horz},
+		{"band2Horz", stypes.TblStyleOverrideBand2Horz},
+		{"neCell", stypes.TblStyleOverrideNeCell},
+		{"nwCell", stypes.TblStyleOverrideNwCell},
+		{"seCell", stypes.TblStyleOverrideSeCell},
+		{"swCell", stypes.TblStyleOverrideSwCell},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TblStyleOverrideTypeFromStr(tt.input)
+			result, err := stypes.TblStyleOverrideTypeFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -42,7 +44,7 @@ func TestTblStyleOverrideTypeFromStr_ValidValues(t *testing.T) {
 func TestTblStyleOverrideTypeFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TblStyleOverrideTypeFromStr(input)
+	result, err := stypes.TblStyleOverrideTypeFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -57,28 +59,28 @@ func TestTblStyleOverrideTypeFromStr_InvalidValue(t *testing.T) {
 func TestTblStyleOverrideType_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TblStyleOverrideType
+		expected stypes.TblStyleOverrideType
 	}{
-		{`<element type="wholeTable"></element>`, TblStyleOverrideWholeTable},
-		{`<element type="firstRow"></element>`, TblStyleOverrideFirstRow},
-		{`<element type="lastRow"></element>`, TblStyleOverrideLastRow},
-		{`<element type="firstCol"></element>`, TblStyleOverrideFirstCol},
-		{`<element type="lastCol"></element>`, TblStyleOverrideLastCol},
-		{`<element type="band1Vert"></element>`, TblStyleOverrideBand1Vert},
-		{`<element type="band2Vert"></element>`, TblStyleOverrideBand2Vert},
-		{`<element type="band1Horz"></element>`, TblStyleOverrideBand1Horz},
-		{`<element type="band2Horz"></element>`, TblStyleOverrideBand2Horz},
-		{`<element type="neCell"></element>`, TblStyleOverrideNeCell},
-		{`<element type="nwCell"></element>`, TblStyleOverrideNwCell},
-		{`<element type="seCell"></element>`, TblStyleOverrideSeCell},
-		{`<element type="swCell"></element>`, TblStyleOverrideSwCell},
+		{`<element type="wholeTable"></element>`, stypes.TblStyleOverrideWholeTable},
+		{`<element type="firstRow"></element>`, stypes.TblStyleOverrideFirstRow},
+		{`<element type="lastRow"></element>`, stypes.TblStyleOverrideLastRow},
+		{`<element type="firstCol"></element>`, stypes.TblStyleOverrideFirstCol},
+		{`<element type="lastCol"></element>`, stypes.TblStyleOverrideLastCol},
+		{`<element type="band1Vert"></element>`, stypes.TblStyleOverrideBand1Vert},
+		{`<element type="band2Vert"></element>`, stypes.TblStyleOverrideBand2Vert},
+		{`<element type="band1Horz"></element>`, stypes.TblStyleOverrideBand1Horz},
+		{`<element type="band2Horz"></element>`, stypes.TblStyleOverrideBand2Horz},
+		{`<element type="neCell"></element>`, stypes.TblStyleOverrideNeCell},
+		{`<element type="nwCell"></element>`, stypes.TblStyleOverrideNwCell},
+		{`<element type="seCell"></element>`, stypes.TblStyleOverrideSeCell},
+		{`<element type="swCell"></element>`, stypes.TblStyleOverrideSwCell},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name             `xml:"element"`
-				Type    TblStyleOverrideType `xml:"type,attr"`
+				XMLName xml.Name                    `xml:"element"`
+				Type    stypes.TblStyleOverrideType `xml:"type,attr"`
 			}
 
 			var elem Element
@@ -99,8 +101,8 @@ func TestTblStyleOverrideType_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element type="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name             `xml:"element"`
-		Type    TblStyleOverrideType `xml:"type,attr"`
+		XMLName xml.Name                    `xml:"element"`
+		Type    stypes.TblStyleOverrideType `xml:"type,attr"`
 	}
 
 	var elem Element

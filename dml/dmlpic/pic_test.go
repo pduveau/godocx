@@ -1,4 +1,4 @@
-package dmlpic
+package dmlpic_test
 
 import (
 	"encoding/xml"
@@ -6,39 +6,40 @@ import (
 	"testing"
 
 	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlpic"
 	"github.com/pduveau/godocx/dml/dmlprops"
 	"github.com/pduveau/godocx/dml/dmlst"
 	"github.com/pduveau/godocx/dml/shapes"
 )
 
 func TestPicMarshalXML(t *testing.T) {
-	p := &Pic{
-		NonVisualPicProp: NonVisualPicProp{
+	p := &dmlpic.Pic{
+		NonVisualPicProp: dmlpic.NonVisualPicProp{
 			CNvPr: dmlct.CNvPr{
 				ID:          1,
 				Name:        "Pic 1",
 				Description: "Description",
 			},
-			CNvPicPr: CNvPicPr{
+			CNvPicPr: dmlpic.CNvPicPr{
 				PicLocks: &dmlprops.PicLocks{
 					NoChangeAspect:     dmlst.NewOptBool(true),
 					NoChangeArrowheads: dmlst.NewOptBool(true),
 				},
 			},
 		},
-		BlipFill: BlipFill{
-			Blip: &Blip{
+		BlipFill: dmlpic.BlipFill{
+			Blip: &dmlpic.Blip{
 				EmbedID: "rId1",
 			},
-			FillModeProps: FillModeProps{
+			FillModeProps: dmlpic.FillModeProps{
 				Stretch: &shapes.Stretch{
 					FillRect: &dmlct.RelativeRect{},
 				},
 			},
 		},
-		PicShapeProp: PicShapeProp{
-			TransformGroup: &TransformGroup{
-				Offset: &Offset{
+		PicShapeProp: dmlpic.PicShapeProp{
+			TransformGroup: &dmlpic.TransformGroup{
+				Offset: &dmlpic.Offset{
 					X: 0,
 					Y: 0,
 				},
@@ -47,7 +48,7 @@ func TestPicMarshalXML(t *testing.T) {
 					Height: 100000,
 				},
 			},
-			PresetGeometry: &PresetGeometry{
+			PresetGeometry: &dmlpic.PresetGeometry{
 				Preset: "rect",
 			},
 		},
@@ -89,7 +90,7 @@ func TestPicUnmarshalXML(t *testing.T) {
         	</pic:spPr>
         </pic:pic>`
 
-	var pic Pic
+	var pic dmlpic.Pic
 
 	err := xml.NewDecoder(strings.NewReader(xmlData)).Decode(&pic)
 	if err != nil {

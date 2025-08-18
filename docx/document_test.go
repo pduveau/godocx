@@ -1,29 +1,30 @@
-package docx
+package docx_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/pduveau/godocx/docx"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestDocument_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Document
+		input    docx.Document
 		expected []string
 	}{
 		{
 			name: "With Background and Body",
-			input: Document{
-				Background: &Background{
-					Color:      StringPtr("FF0000"),
-					ThemeColor: ThemeColorPtr(stypes.ThemeColorAccent1),
-					ThemeTint:  StringPtr("500"),
-					ThemeShade: StringPtr("200"),
+			input: docx.Document{
+				Background: &docx.Background{
+					Color:      stypes.NewString("FF0000"),
+					ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
+					ThemeTint:  stypes.NewString("500"),
+					ThemeShade: stypes.NewString("200"),
 				},
-				Body: &Body{},
+				Body: &docx.Body{},
 			},
 			expected: []string{
 				`<w:background w:color="FF0000" w:themeColor="accent1" w:themeTint="500" w:themeShade="200"></w:background>`,

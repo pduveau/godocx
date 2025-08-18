@@ -1,34 +1,36 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestVerticalJc_MarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    VerticalJc
+		input    stypes.VerticalJc
 		expected xml.Attr
 	}{
 		{
 			name:     "Marshal 'top'",
-			input:    VerticalJcTop,
+			input:    stypes.VerticalJcTop,
 			expected: xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "top"},
 		},
 		{
 			name:     "Marshal 'center'",
-			input:    VerticalJcCenter,
+			input:    stypes.VerticalJcCenter,
 			expected: xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "center"},
 		},
 		{
 			name:     "Marshal 'both'",
-			input:    VerticalJcBoth,
+			input:    stypes.VerticalJcBoth,
 			expected: xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "both"},
 		},
 		{
 			name:     "Marshal 'bottom'",
-			input:    VerticalJcBottom,
+			input:    stypes.VerticalJcBottom,
 			expected: xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "bottom"},
 		},
 	}
@@ -55,33 +57,33 @@ func TestVerticalJc_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    xml.Attr
-		expected VerticalJc
+		expected stypes.VerticalJc
 	}{
 		{
 			name:     "Unmarshal attribute 'top'",
 			input:    xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "top"},
-			expected: VerticalJcTop,
+			expected: stypes.VerticalJcTop,
 		},
 		{
 			name:     "Unmarshal attribute 'center'",
 			input:    xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "center"},
-			expected: VerticalJcCenter,
+			expected: stypes.VerticalJcCenter,
 		},
 		{
 			name:     "Unmarshal attribute 'both'",
 			input:    xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "both"},
-			expected: VerticalJcBoth,
+			expected: stypes.VerticalJcBoth,
 		},
 		{
 			name:     "Unmarshal attribute 'bottom'",
 			input:    xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "bottom"},
-			expected: VerticalJcBottom,
+			expected: stypes.VerticalJcBottom,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var v VerticalJc
+			var v stypes.VerticalJc
 			err := v.UnmarshalXMLAttr(tt.input)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML attribute: %v", err)
@@ -97,7 +99,7 @@ func TestVerticalJc_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 func TestVerticalJc_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	input := xml.Attr{Name: xml.Name{Local: "alignment"}, Value: "invalid"}
 
-	var v VerticalJc
+	var v stypes.VerticalJc
 	err := v.UnmarshalXMLAttr(input)
 	if err == nil {
 		t.Fatalf("Expected error for invalid value, but got none")

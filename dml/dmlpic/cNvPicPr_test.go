@@ -1,28 +1,30 @@
-package dmlpic
+package dmlpic_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/dml/dmlct"
+	"github.com/pduveau/godocx/dml/dmlpic"
 	"github.com/pduveau/godocx/dml/dmlprops"
 	"github.com/pduveau/godocx/dml/dmlst"
 )
 
 func TestMarshalNonVisualPicProp(t *testing.T) {
 	tests := []struct {
-		prop        *NonVisualPicProp
+		prop        *dmlpic.NonVisualPicProp
 		expectedXML string
 	}{
 		{
-			prop: &NonVisualPicProp{
+			prop: &dmlpic.NonVisualPicProp{
 				CNvPr: dmlct.CNvPr{
 					ID:          1,
 					Name:        "Pic1",
 					Description: "Description of Pic1",
 				},
-				CNvPicPr: CNvPicPr{
+				CNvPicPr: dmlpic.CNvPicPr{
 					PicLocks: &dmlprops.PicLocks{
 						NoChangeAspect: dmlst.NewOptBool(true),
 					},
@@ -49,17 +51,17 @@ func TestMarshalNonVisualPicProp(t *testing.T) {
 func TestUnmarshalNonVisualPicProp(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected NonVisualPicProp
+		expected dmlpic.NonVisualPicProp
 	}{
 		{
 			inputXML: `<pic:nvPicPr><pic:cNvPr id="1" name="Pic1" descr="Description of Pic1"></pic:cNvPr><pic:cNvPicPr><a:picLocks noChangeAspect="1"></a:picLocks></pic:cNvPicPr></pic:nvPicPr>`,
-			expected: NonVisualPicProp{
+			expected: dmlpic.NonVisualPicProp{
 				CNvPr: dmlct.CNvPr{
 					ID:          1,
 					Name:        "Pic1",
 					Description: "Description of Pic1",
 				},
-				CNvPicPr: CNvPicPr{
+				CNvPicPr: dmlpic.CNvPicPr{
 					PicLocks: &dmlprops.PicLocks{
 						NoChangeAspect: dmlst.NewOptBool(true),
 					},
@@ -70,29 +72,17 @@ func TestUnmarshalNonVisualPicProp(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
-			var prop NonVisualPicProp
+			var result dmlpic.NonVisualPicProp
 
-			err := xml.Unmarshal([]byte(tt.inputXML), &prop)
+			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if prop.CNvPr.ID != tt.expected.CNvPr.ID {
-				t.Errorf("Expected CNvPr.ID %d, but got %d", tt.expected.CNvPr.ID, prop.CNvPr.ID)
-			}
-			if prop.CNvPr.Name != tt.expected.CNvPr.Name {
-				t.Errorf("Expected CNvPr.Name %s, but got %s", tt.expected.CNvPr.Name, prop.CNvPr.Name)
-			}
-			if prop.CNvPr.Description != tt.expected.CNvPr.Description {
-				t.Errorf("Expected CNvPr.Description %s, but got %s", tt.expected.CNvPr.Description, prop.CNvPr.Description)
-			}
-
-			if (prop.CNvPicPr.PicLocks == nil && tt.expected.CNvPicPr.PicLocks != nil) || (prop.CNvPicPr.PicLocks != nil && tt.expected.CNvPicPr.PicLocks == nil) {
-				t.Errorf("Expected PicLocks to be %v, but got %v", tt.expected.CNvPicPr.PicLocks, prop.CNvPicPr.PicLocks)
-			} else if prop.CNvPicPr.PicLocks != nil && tt.expected.CNvPicPr.PicLocks != nil {
-				if prop.CNvPicPr.PicLocks.NoChangeAspect != tt.expected.CNvPicPr.PicLocks.NoChangeAspect {
-					t.Errorf("Expected PicLocks.NoChangeAspect %v, but got %v", tt.expected.CNvPicPr.PicLocks.NoChangeAspect, prop.CNvPicPr.PicLocks.NoChangeAspect)
-				}
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

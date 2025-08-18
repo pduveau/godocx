@@ -1,13 +1,15 @@
-package stypes
+package stypes_test
 
 import (
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestLongHexNumFromStr(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected LongHexNum
+		expected stypes.LongHexNum
 		err      bool
 	}{
 		{"", "", false},         // Empty string
@@ -20,7 +22,7 @@ func TestLongHexNumFromStr(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		result, err := LongHexNumFromStr(tt.input)
+		result, err := stypes.LongHexNumFromStr(tt.input)
 		if (err != nil) != tt.err {
 			t.Errorf("LongHexNumFromStr(%q) error = %v, expected error = %v", tt.input, err, tt.err)
 		}

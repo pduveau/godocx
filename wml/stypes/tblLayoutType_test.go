@@ -1,22 +1,24 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTableLayoutFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TableLayout
+		expected stypes.TableLayout
 	}{
-		{"fixed", TableLayoutFixed},
-		{"autofit", TableLayoutAutoFit},
+		{"fixed", stypes.TableLayoutFixed},
+		{"autofit", stypes.TableLayoutAutoFit},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TableLayoutFromStr(tt.input)
+			result, err := stypes.TableLayoutFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -31,7 +33,7 @@ func TestTableLayoutFromStr_ValidValues(t *testing.T) {
 func TestTableLayoutFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TableLayoutFromStr(input)
+	result, err := stypes.TableLayoutFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -46,17 +48,17 @@ func TestTableLayoutFromStr_InvalidValue(t *testing.T) {
 func TestTableLayout_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TableLayout
+		expected stypes.TableLayout
 	}{
-		{`<element layout="fixed"></element>`, TableLayoutFixed},
-		{`<element layout="autofit"></element>`, TableLayoutAutoFit},
+		{`<element layout="fixed"></element>`, stypes.TableLayoutFixed},
+		{`<element layout="autofit"></element>`, stypes.TableLayoutAutoFit},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name    `xml:"element"`
-				Layout  TableLayout `xml:"layout,attr"`
+				XMLName xml.Name           `xml:"element"`
+				Layout  stypes.TableLayout `xml:"layout,attr"`
 			}
 
 			var elem Element
@@ -77,8 +79,8 @@ func TestTableLayout_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element layout="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name    `xml:"element"`
-		Layout  TableLayout `xml:"layout,attr"`
+		XMLName xml.Name           `xml:"element"`
+		Layout  stypes.TableLayout `xml:"layout,attr"`
 	}
 
 	var elem Element

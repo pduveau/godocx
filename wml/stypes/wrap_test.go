@@ -1,26 +1,28 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestWrapFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected Wrap
+		expected stypes.Wrap
 	}{
-		{"auto", WrapAuto},
-		{"notBeside", WrapNotBeside},
-		{"around", WrapAround},
-		{"tight", WrapTight},
-		{"through", WrapThrough},
-		{"none", WrapNone},
+		{"auto", stypes.WrapAuto},
+		{"notBeside", stypes.WrapNotBeside},
+		{"around", stypes.WrapAround},
+		{"tight", stypes.WrapTight},
+		{"through", stypes.WrapThrough},
+		{"none", stypes.WrapNone},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := WrapFromStr(tt.input)
+			result, err := stypes.WrapFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -35,7 +37,7 @@ func TestWrapFromStr_ValidValues(t *testing.T) {
 func TestWrapFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := WrapFromStr(input)
+	result, err := stypes.WrapFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -50,21 +52,21 @@ func TestWrapFromStr_InvalidValue(t *testing.T) {
 func TestWrap_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected Wrap
+		expected stypes.Wrap
 	}{
-		{`<element val="auto"></element>`, WrapAuto},
-		{`<element val="notBeside"></element>`, WrapNotBeside},
-		{`<element val="around"></element>`, WrapAround},
-		{`<element val="tight"></element>`, WrapTight},
-		{`<element val="through"></element>`, WrapThrough},
-		{`<element val="none"></element>`, WrapNone},
+		{`<element val="auto"></element>`, stypes.WrapAuto},
+		{`<element val="notBeside"></element>`, stypes.WrapNotBeside},
+		{`<element val="around"></element>`, stypes.WrapAround},
+		{`<element val="tight"></element>`, stypes.WrapTight},
+		{`<element val="through"></element>`, stypes.WrapThrough},
+		{`<element val="none"></element>`, stypes.WrapNone},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name `xml:"element"`
-				Val     Wrap     `xml:"val,attr"`
+				XMLName xml.Name    `xml:"element"`
+				Val     stypes.Wrap `xml:"val,attr"`
 			}
 
 			var elem Element
@@ -85,8 +87,8 @@ func TestWrap_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element val="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name `xml:"element"`
-		Val     Wrap     `xml:"val,attr"`
+		XMLName xml.Name    `xml:"element"`
+		Val     stypes.Wrap `xml:"val,attr"`
 	}
 
 	var elem Element

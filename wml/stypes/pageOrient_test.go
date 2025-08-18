@@ -1,22 +1,24 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestPageOrientFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected PageOrient
+		expected stypes.PageOrient
 	}{
-		{"portrait", PageOrientPortrait},
-		{"landscape", PageOrientLandscape},
+		{"portrait", stypes.PageOrientPortrait},
+		{"landscape", stypes.PageOrientLandscape},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := PageOrientFromStr(tt.input)
+			result, err := stypes.PageOrientFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -31,7 +33,7 @@ func TestPageOrientFromStr_ValidValues(t *testing.T) {
 func TestPageOrientFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := PageOrientFromStr(input)
+	result, err := stypes.PageOrientFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -46,17 +48,17 @@ func TestPageOrientFromStr_InvalidValue(t *testing.T) {
 func TestPageOrient_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected PageOrient
+		expected stypes.PageOrient
 	}{
-		{`<element orient="portrait"></element>`, PageOrientPortrait},
-		{`<element orient="landscape"></element>`, PageOrientLandscape},
+		{`<element orient="portrait"></element>`, stypes.PageOrientPortrait},
+		{`<element orient="landscape"></element>`, stypes.PageOrientLandscape},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName xml.Name   `xml:"element"`
-				Orient  PageOrient `xml:"orient,attr"`
+				XMLName xml.Name          `xml:"element"`
+				Orient  stypes.PageOrient `xml:"orient,attr"`
 			}
 
 			var elem Element
@@ -77,8 +79,8 @@ func TestPageOrient_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element orient="invalidValue"></element>`
 
 	type Element struct {
-		XMLName xml.Name   `xml:"element"`
-		Orient  PageOrient `xml:"orient,attr"`
+		XMLName xml.Name          `xml:"element"`
+		Orient  stypes.PageOrient `xml:"orient,attr"`
 	}
 
 	var elem Element

@@ -1,26 +1,28 @@
-package stypes
+package stypes_test
 
 import (
 	"encoding/xml"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTextDirectionFromStr_ValidValues(t *testing.T) {
 	tests := []struct {
 		input    string
-		expected TextDirection
+		expected stypes.TextDirection
 	}{
-		{"lrTb", TextDirectionLrTb},
-		{"tbRl", TextDirectionTbRl},
-		{"btLr", TextDirectionBtLr},
-		{"lrTbV", TextDirectionLrTbV},
-		{"tbRlV", TextDirectionTbRlV},
-		{"tbLrV", TextDirectionTbLrV},
+		{"lrTb", stypes.TextDirectionLrTb},
+		{"tbRl", stypes.TextDirectionTbRl},
+		{"btLr", stypes.TextDirectionBtLr},
+		{"lrTbV", stypes.TextDirectionLrTbV},
+		{"tbRlV", stypes.TextDirectionTbRlV},
+		{"tbLrV", stypes.TextDirectionTbLrV},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.input, func(t *testing.T) {
-			result, err := TextDirectionFromStr(tt.input)
+			result, err := stypes.TextDirectionFromStr(tt.input)
 			if err != nil {
 				t.Fatalf("Unexpected error: %v", err)
 			}
@@ -35,7 +37,7 @@ func TestTextDirectionFromStr_ValidValues(t *testing.T) {
 func TestTextDirectionFromStr_InvalidValue(t *testing.T) {
 	input := "invalidValue"
 
-	result, err := TextDirectionFromStr(input)
+	result, err := stypes.TextDirectionFromStr(input)
 
 	if err == nil {
 		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
@@ -50,21 +52,21 @@ func TestTextDirectionFromStr_InvalidValue(t *testing.T) {
 func TestTextDirection_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 	tests := []struct {
 		inputXML string
-		expected TextDirection
+		expected stypes.TextDirection
 	}{
-		{`<element direction="lrTb"></element>`, TextDirectionLrTb},
-		{`<element direction="tbRl"></element>`, TextDirectionTbRl},
-		{`<element direction="btLr"></element>`, TextDirectionBtLr},
-		{`<element direction="lrTbV"></element>`, TextDirectionLrTbV},
-		{`<element direction="tbRlV"></element>`, TextDirectionTbRlV},
-		{`<element direction="tbLrV"></element>`, TextDirectionTbLrV},
+		{`<element direction="lrTb"></element>`, stypes.TextDirectionLrTb},
+		{`<element direction="tbRl"></element>`, stypes.TextDirectionTbRl},
+		{`<element direction="btLr"></element>`, stypes.TextDirectionBtLr},
+		{`<element direction="lrTbV"></element>`, stypes.TextDirectionLrTbV},
+		{`<element direction="tbRlV"></element>`, stypes.TextDirectionTbRlV},
+		{`<element direction="tbLrV"></element>`, stypes.TextDirectionTbLrV},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.inputXML, func(t *testing.T) {
 			type Element struct {
-				XMLName   xml.Name      `xml:"element"`
-				Direction TextDirection `xml:"direction,attr"`
+				XMLName   xml.Name             `xml:"element"`
+				Direction stypes.TextDirection `xml:"direction,attr"`
 			}
 
 			var elem Element
@@ -85,8 +87,8 @@ func TestTextDirection_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
 	inputXML := `<element direction="invalidValue"></element>`
 
 	type Element struct {
-		XMLName   xml.Name      `xml:"element"`
-		Direction TextDirection `xml:"direction,attr"`
+		XMLName   xml.Name             `xml:"element"`
+		Direction stypes.TextDirection `xml:"direction,attr"`
 	}
 
 	var elem Element

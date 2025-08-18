@@ -1,20 +1,22 @@
-package geom
+package geom_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/pduveau/godocx/dml/geom"
 )
 
 func TestShapeGuide_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    ShapeGuide
+		input    geom.ShapeGuide
 		expected string
 	}{
 		{
 			name: "With name and formula",
-			input: ShapeGuide{
+			input: geom.ShapeGuide{
 				Name:    "height",
 				Formula: "val 100",
 			},
@@ -22,7 +24,7 @@ func TestShapeGuide_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Empty name and formula",
-			input: ShapeGuide{
+			input: geom.ShapeGuide{
 				Name:    "",
 				Formula: "",
 			},
@@ -54,12 +56,12 @@ func TestShapeGuide_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected ShapeGuide
+		expected geom.ShapeGuide
 	}{
 		{
 			name:     "With name and formula",
 			inputXML: `<a:gd name="height" fmla="val 100"></a:gd>`,
-			expected: ShapeGuide{
+			expected: geom.ShapeGuide{
 				Name:    "height",
 				Formula: "val 100",
 			},
@@ -67,7 +69,7 @@ func TestShapeGuide_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Empty name and formula",
 			inputXML: `<a:gd name="" fmla=""></a:gd>`,
-			expected: ShapeGuide{
+			expected: geom.ShapeGuide{
 				Name:    "",
 				Formula: "",
 			},
@@ -76,7 +78,7 @@ func TestShapeGuide_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result ShapeGuide
+			var result geom.ShapeGuide
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
