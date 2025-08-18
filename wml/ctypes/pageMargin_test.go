@@ -1,43 +1,47 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestPageMargin_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    PageMargin
+		input    ctypes.PageMargin
 		expected string
 	}{
 		{
 			name: "All attributes",
-			input: PageMargin{
-				Left:   intPtr(1440),
-				Right:  intPtr(1440),
-				Gutter: intPtr(0),
-				Header: intPtr(720),
-				Top:    intPtr(1440),
-				Footer: intPtr(720),
-				Bottom: intPtr(1440),
+			input: ctypes.PageMargin{
+				Left:   stypes.NewInt(1440),
+				Right:  stypes.NewInt(1440),
+				Gutter: stypes.NewInt(0),
+				Header: stypes.NewInt(720),
+				Top:    stypes.NewInt(1440),
+				Footer: stypes.NewInt(720),
+				Bottom: stypes.NewInt(1440),
 			},
 			expected: `<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"></w:pgMar>`,
 		},
 		{
 			name: "Some attributes",
-			input: PageMargin{
-				Left:   intPtr(1440),
-				Right:  intPtr(1440),
-				Top:    intPtr(1440),
-				Bottom: intPtr(1440),
+			input: ctypes.PageMargin{
+				Left:   stypes.NewInt(1440),
+				Right:  stypes.NewInt(1440),
+				Top:    stypes.NewInt(1440),
+				Bottom: stypes.NewInt(1440),
 			},
 			expected: `<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"></w:pgMar>`,
 		},
 		{
 			name:     "No attributes",
-			input:    PageMargin{},
+			input:    ctypes.PageMargin{},
 			expected: `<w:pgMar></w:pgMar>`,
 		},
 	}
@@ -64,86 +68,51 @@ func TestPageMargin_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected PageMargin
+		expected ctypes.PageMargin
 	}{
 		{
 			name:     "All attributes",
 			inputXML: `<w:pgMar w:left="1440" w:right="1440" w:gutter="0" w:header="720" w:top="1440" w:footer="720" w:bottom="1440"></w:pgMar>`,
-			expected: PageMargin{
-				Left:   intPtr(1440),
-				Right:  intPtr(1440),
-				Gutter: intPtr(0),
-				Header: intPtr(720),
-				Top:    intPtr(1440),
-				Footer: intPtr(720),
-				Bottom: intPtr(1440),
+			expected: ctypes.PageMargin{
+				Left:   stypes.NewInt(1440),
+				Right:  stypes.NewInt(1440),
+				Gutter: stypes.NewInt(0),
+				Header: stypes.NewInt(720),
+				Top:    stypes.NewInt(1440),
+				Footer: stypes.NewInt(720),
+				Bottom: stypes.NewInt(1440),
 			},
 		},
 		{
 			name:     "Some attributes",
 			inputXML: `<w:pgMar w:left="1440" w:right="1440" w:top="1440" w:bottom="1440"></w:pgMar>`,
-			expected: PageMargin{
-				Left:   intPtr(1440),
-				Right:  intPtr(1440),
-				Top:    intPtr(1440),
-				Bottom: intPtr(1440),
+			expected: ctypes.PageMargin{
+				Left:   stypes.NewInt(1440),
+				Right:  stypes.NewInt(1440),
+				Top:    stypes.NewInt(1440),
+				Bottom: stypes.NewInt(1440),
 			},
 		},
 		{
 			name:     "No attributes",
 			inputXML: `<w:pgMar></w:pgMar>`,
-			expected: PageMargin{},
+			expected: ctypes.PageMargin{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result PageMargin
+			var result ctypes.PageMargin
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error during unmarshaling: %v", err)
 			}
 
-			comparePageMargins(t, result, tt.expected)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
+			}
 		})
 	}
-}
-
-func intPtr(i int) *int {
-	return &i
-}
-
-func comparePageMargins(t *testing.T, got, want PageMargin) {
-	if !compareIntPtr(got.Left, want.Left) {
-		t.Errorf("Left = %v, want %v", got.Left, want.Left)
-	}
-	if !compareIntPtr(got.Right, want.Right) {
-		t.Errorf("Right = %v, want %v", got.Right, want.Right)
-	}
-	if !compareIntPtr(got.Gutter, want.Gutter) {
-		t.Errorf("Gutter = %v, want %v", got.Gutter, want.Gutter)
-	}
-	if !compareIntPtr(got.Header, want.Header) {
-		t.Errorf("Header = %v, want %v", got.Header, want.Header)
-	}
-	if !compareIntPtr(got.Top, want.Top) {
-		t.Errorf("Top = %v, want %v", got.Top, want.Top)
-	}
-	if !compareIntPtr(got.Footer, want.Footer) {
-		t.Errorf("Footer = %v, want %v", got.Footer, want.Footer)
-	}
-	if !compareIntPtr(got.Bottom, want.Bottom) {
-		t.Errorf("Bottom = %v, want %v", got.Bottom, want.Bottom)
-	}
-}
-
-func compareIntPtr(got, want *int) bool {
-	if got == nil && want == nil {
-		return true
-	}
-	if got == nil || want == nil {
-		return false
-	}
-	return *got == *want
 }

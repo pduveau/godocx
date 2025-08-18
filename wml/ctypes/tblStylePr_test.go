@@ -2,9 +2,9 @@ package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
@@ -118,8 +118,10 @@ func TestTableStyleProp_UnmarshalXML(t *testing.T) {
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if !reflect.DeepEqual(&prop, tt.expected) {
-				t.Errorf("expected\n%+v\nBut got\n%+v", tt.expected, &prop)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, &prop, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

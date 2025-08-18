@@ -1,22 +1,23 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestTocMarshalXML(t *testing.T) {
 	testCases := []struct {
-		input    *Sdt
+		input    *ctypes.Sdt
 		expected string
 	}{
 		{
-			NewTableOfContents("Table of Contents", "", "Calibri", "Update TOC", 22, 4),
+			ctypes.NewTableOfContents("Table of Contents", "", "Calibri", "Update TOC", 22, 4),
 			`<w:sdt><w:sdtPr><w:docPartObj><w:docPartGallery w:val="Table of Contents"></w:docPartGallery><w:docPartUnique></w:docPartUnique></w:docPartObj></w:sdtPr>` +
 				`<w:sdtEndPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"></w:rFonts><w:sz w:val="22"></w:sz></w:rPr></w:sdtEndPr>` +
 				`<w:sdtContent><w:p><w:r><w:t>Table of Contents</w:t></w:r></w:p>` +
@@ -54,7 +55,7 @@ func TestToctUnmarshalXML(t *testing.T) {
 	// Marshal the paragraph to XML
 	var buf bytes.Buffer
 
-	in := NewTableOfContents("Table of Contents", "", "Calibri", "Update TOC", 22, 4)
+	in := ctypes.NewTableOfContents("Table of Contents", "", "Calibri", "Update TOC", 22, 4)
 
 	encoder := xml.NewEncoder(&buf)
 	err := encoder.Encode(in)
@@ -68,7 +69,7 @@ func TestToctUnmarshalXML(t *testing.T) {
 	}
 
 	// Unmarshal the XML back to a paragraph
-	var out Sdt
+	var out ctypes.Sdt
 	ns := map[string]string{
 		"w": constants.WMLNamespace,
 	}
@@ -82,7 +83,9 @@ func TestToctUnmarshalXML(t *testing.T) {
 		return
 	}
 
-	if !reflect.DeepEqual(in, &out) {
-		t.Errorf("Original and unmarshaled sdts are not equal.")
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(in, &out, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

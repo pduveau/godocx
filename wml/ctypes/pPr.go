@@ -107,7 +107,7 @@ type ParagraphProp struct {
 	DivID *DecimalNum `xml:"divId,omitempty"`
 
 	// 34. Paragraph Conditional Formatting
-	ConfStyle *ConfStyle `xml:"confStyle,omitempty"`
+	ConfStyle *ConfStyle `xml:"cnfStyle,omitempty"`
 
 	// 34. Run Properties for the Paragraph Mark
 	RunProperty *RunProperty `xml:"rPr,omitempty"`
@@ -327,7 +327,7 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	//33. confStyle
 	if pp.ConfStyle != nil {
 		if err = pp.ConfStyle.MarshalXML(e, xml.StartElement{
-			Name: xml.Name{Local: "w:confStyle"},
+			Name: xml.Name{Local: "w:cnfStyle"},
 		}); err != nil {
 			return fmt.Errorf("pPrChange: %w", err)
 		}
@@ -376,18 +376,9 @@ func (pp *ParagraphProp) NoMarshalling() bool {
 	return true
 }
 
-// NewParagraphStyle creates a new ParagraphStyle.
-func NewParagraphStyle(val string) *CTString {
-	return &CTString{Val: val}
-}
-
 // DefaultParagraphStyle creates the default ParagraphStyle with the value "Normal".
 func DefaultParagraphStyle() *CTString {
 	return &CTString{Val: "Normal"}
-}
-
-func DefaultParaProperty() *ParagraphProp {
-	return &ParagraphProp{}
 }
 
 // <== ParaProp ends here ==>
@@ -427,6 +418,189 @@ func (p PPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
 
+}
+
+/*
+@param before: Spacing Above Paragraph in twips
+@param after: Spacing Below Paragraph in twips
+*/
+func (pp *ParagraphProp) SetSpacing(before uint64, after uint64) *ParagraphProp {
+	pp.Spacing = NewParagraphSpacing(before, after)
+	return pp
+}
+
+// Style sets the paragraph style.
+//
+// Parameters:
+//   - value: A string representing the style value. It can be any valid style defined in the WordprocessingML specification.
+func (pp *ParagraphProp) SetStyle(value string) *ParagraphProp {
+	pp.Style = NewCTString(value)
+	return pp
+}
+
+// Justification sets the paragraph justification type.
+//
+// Parameters:
+//   - value: A value of type stypes.Justification representing the justification type.
+//     It can be one of the Justification type values defined in the stypes package.
+func (pp *ParagraphProp) SetJustification(value stypes.Justification) *ParagraphProp {
+
+	pp.Justification = NewGenSingleStrVal(value)
+	return pp
+}
+
+// Numbering sets the paragraph numbering properties.
+//
+// This function assigns a numbering definition ID and a level to the paragraph,
+// which affects how numbering is displayed in the document.
+//
+// Parameters:
+//   - id: An integer representing the numbering definition ID.
+//   - level: An integer representing the level within the numbering definition.
+func (pp *ParagraphProp) SetNumbering(id int, level int) *ParagraphProp {
+	if pp.NumProp == nil {
+		pp.NumProp = &NumProp{}
+	}
+	pp.NumProp.NumID = NewDecimalNum(id)
+	pp.NumProp.ILvl = NewDecimalNum(level)
+	return pp
+}
+
+// Indent sets the paragraph indentation properties.
+//
+// This function assigns an indent definition to the paragraph,
+// which affects how exactly the paragraph is going to be indented.
+//
+// Parameters:
+//   - indentProp: A Indent instance pointer representing exact indentation
+//     measurements to use.
+func (pp *ParagraphProp) SetIndent(indentProp *Indent) *ParagraphProp {
+
+	pp.Indent = indentProp
+	return pp
+}
+
+// LangCheck set the language parameter
+//
+// Parameter:
+//   - if a parameter is a string it will be used as the language
+//   - if a parameter is a boolean it will be used to set the check (true) or nocheck (false)
+//
+// The two type parameters can be provide together only the last value of each type is keept
+func (pp *ParagraphProp) SetLangCheck(check ...any) *ParagraphProp {
+	if pp.RunProperty == nil {
+		pp.RunProperty = &RunProperty{}
+	}
+
+	var lang *Lang
+	var lang_set bool
+	var nogrammar *OnOff = &OnOff{}
+
+	for _, c := range check {
+		switch v := c.(type) {
+		case bool:
+			if v {
+				nogrammar = nil
+			}
+		case string:
+			lang_set = true
+			if v != "" {
+				nogrammar = nil
+				lang = &Lang{Val: stypes.NewString(v)}
+			}
+		}
+	}
+
+	if lang_set {
+		pp.RunProperty.Lang = lang
+	}
+	pp.RunProperty.NoGrammar = nogrammar
+
+	return pp
+}
+
+// KeepLines set/unset the KeepLines parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (pp *ParagraphProp) SetKeepLines(val ...bool) *ParagraphProp {
+	if len(val) == 0 || val[0] {
+		pp.KeepLines = &OnOff{}
+	} else {
+		if pp != nil {
+			pp.KeepLines = nil
+		}
+	}
+	return pp
+}
+
+// KeepNext set/unset the KeepNext parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (pp *ParagraphProp) SetKeepNext(val ...bool) *ParagraphProp {
+	if len(val) == 0 || val[0] {
+		pp.KeepNext = &OnOff{}
+	} else {
+		if pp != nil {
+			pp.KeepNext = nil
+		}
+	}
+	return pp
+}
+
+// PageBreakBefore set/unset the PageBreakBefore parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (pp *ParagraphProp) SetPageBreakBefore(val ...bool) *ParagraphProp {
+	if len(val) == 0 || val[0] {
+		pp.PageBreakBefore = &OnOff{}
+	} else {
+		if pp != nil {
+			pp.PageBreakBefore = nil
+		}
+	}
+	return pp
+}
+
+// SuppressAutoHyphens set/unset the SuppressAutoHyphens parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+
+func (pp *ParagraphProp) SetSuppressAutoHyphens(val ...bool) *ParagraphProp {
+	if len(val) == 0 || val[0] {
+		pp.SuppressAutoHyphens = &OnOff{}
+	} else {
+		if pp != nil {
+			pp.SuppressAutoHyphens = nil
+		}
+	}
+	return pp
+}
+
+// AddTab add the tabulations to the paragraph proprety
+//
+// Parameters:
+// - tab is a tab definition
+//
+// Returns:
+// - pointer to the paragraph
+func (pp *ParagraphProp) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *ParagraphProp {
+	pp.Tabs.Tab = append(pp.Tabs.Tab, Tab{
+		Val:        val,
+		Position:   position,
+		LeaderChar: &leaderChar,
+	})
+	return pp
 }
 
 // <== PPrChange ends here ==>

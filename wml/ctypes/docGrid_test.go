@@ -1,10 +1,11 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -12,7 +13,7 @@ func TestDocGrid_MarshalXML_AllAttributes(t *testing.T) {
 	linePitch := 240
 	charSpace := 120
 
-	docGrid := DocGrid{
+	docGrid := ctypes.DocGrid{
 		Type:      stypes.DocGridLinesAndChars,
 		LinePitch: &linePitch,
 		CharSpace: &charSpace,
@@ -24,7 +25,7 @@ func TestDocGrid_MarshalXML_AllAttributes(t *testing.T) {
 }
 
 func TestDocGrid_MarshalXML_OmitEmptyAttributes(t *testing.T) {
-	docGrid := DocGrid{
+	docGrid := ctypes.DocGrid{
 		Type: stypes.DocGridLines,
 	}
 
@@ -34,14 +35,14 @@ func TestDocGrid_MarshalXML_OmitEmptyAttributes(t *testing.T) {
 }
 
 func TestDocGrid_MarshalXML_NoAttributes(t *testing.T) {
-	docGrid := DocGrid{}
+	docGrid := ctypes.DocGrid{}
 
 	expectedXML := `<w:docGrid></w:docGrid>`
 
 	checkMarshalXML(t, docGrid, expectedXML)
 }
 
-func checkMarshalXML(t *testing.T, docGrid DocGrid, expectedXML string) {
+func checkMarshalXML(t *testing.T, docGrid ctypes.DocGrid, expectedXML string) {
 	t.Helper()
 
 	output, err := xml.Marshal(&docGrid)
@@ -62,7 +63,7 @@ func TestDocGrid_UnmarshalXML_AllAttributes(t *testing.T) {
 
 	linePitch := 240
 	charSpace := 120
-	expectedDocGrid := DocGrid{
+	expectedDocGrid := ctypes.DocGrid{
 		Type:      stypes.DocGridLinesAndChars,
 		LinePitch: &linePitch,
 		CharSpace: &charSpace,
@@ -74,7 +75,7 @@ func TestDocGrid_UnmarshalXML_AllAttributes(t *testing.T) {
 func TestDocGrid_UnmarshalXML_MinimalAttributes(t *testing.T) {
 	xmlInput := `<w:docGrid xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:type="lines"></w:docGrid>`
 
-	expectedDocGrid := DocGrid{
+	expectedDocGrid := ctypes.DocGrid{
 		Type: stypes.DocGridLines,
 	}
 
@@ -84,15 +85,15 @@ func TestDocGrid_UnmarshalXML_MinimalAttributes(t *testing.T) {
 func TestDocGrid_UnmarshalXML_NoAttributes(t *testing.T) {
 	xmlInput := `<w:docGrid xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"></w:docGrid>`
 
-	expectedDocGrid := DocGrid{}
+	expectedDocGrid := ctypes.DocGrid{}
 
 	checkUnmarshalXML(t, xmlInput, expectedDocGrid)
 }
 
-func checkUnmarshalXML(t *testing.T, xmlInput string, expectedDocGrid DocGrid) {
+func checkUnmarshalXML(t *testing.T, xmlInput string, expectedDocGrid ctypes.DocGrid) {
 	t.Helper()
 
-	var docGrid DocGrid
+	var docGrid ctypes.DocGrid
 
 	err := xml.Unmarshal([]byte(xmlInput), &docGrid)
 	if err != nil {

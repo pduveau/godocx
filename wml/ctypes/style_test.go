@@ -1,60 +1,53 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
-
-func tmpOnOffFromStr(value string) *OnOff {
-	v, _ := OnOffFromStr(value)
-	return v
-}
 
 func TestStyle_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		style    *Style
+		style    *ctypes.Style
 		expected string
 	}{
 		{
 			name: "all properties set",
-			style: &Style{
-				Name:         &CTString{"StyleName"},
-				Alias:        &CTString{"Alias"},
-				BasedOn:      &CTString{"BaseStyle"},
-				Next:         &CTString{"NextStyle"},
-				Link:         &CTString{"LinkedStyle"},
-				AutoRedefine: tmpOnOffFromStr("on"),
-				Hidden:       tmpOnOffFromStr("off"),
-				UIPriority: &DecimalNum{
-					Val: 1,
-				},
-				SemiHidden:      tmpOnOffFromStr("on"),
-				UnhideWhenUsed:  tmpOnOffFromStr("on"),
-				QFormat:         tmpOnOffFromStr("off"),
-				Locked:          tmpOnOffFromStr("on"),
-				Personal:        tmpOnOffFromStr("off"),
-				PersonalCompose: tmpOnOffFromStr("off"),
-				PersonalReply:   tmpOnOffFromStr("off"),
-				RevID:           NewGenSingleStrVal(stypes.LongHexNum("FF00")),
-				ParaProp:        &ParagraphProp{},
-				RunProp:         &RunProperty{},
-				TableProp:       &TableProp{},
-				TableRowProp:    &RowProperty{},
-				TableCellProp:   &CellProperty{},
-				TableStylePr: []TableStyleProp{
+			style: &ctypes.Style{
+				Name:            ctypes.NewCTString("StyleName"),
+				Alias:           ctypes.NewCTString("Alias"),
+				BasedOn:         ctypes.NewCTString("BaseStyle"),
+				Next:            ctypes.NewCTString("NextStyle"),
+				Link:            ctypes.NewCTString("LinkedStyle"),
+				AutoRedefine:    ctypes.NewOnOffStruct(stypes.OnOffOn),
+				Hidden:          ctypes.NewOnOffStruct(stypes.OnOffOff),
+				UIPriority:      ctypes.NewDecimalNum(1),
+				SemiHidden:      ctypes.NewOnOffStruct(stypes.OnOffOn),
+				UnhideWhenUsed:  ctypes.NewOnOffStruct(stypes.OnOffOn),
+				QFormat:         ctypes.NewOnOffStruct(stypes.OnOffOff),
+				Locked:          ctypes.NewOnOffStruct(stypes.OnOffOn),
+				Personal:        ctypes.NewOnOffStruct(stypes.OnOffOff),
+				PersonalCompose: ctypes.NewOnOffStruct(stypes.OnOffOff),
+				PersonalReply:   ctypes.NewOnOffStruct(stypes.OnOffOff),
+				RevID:           ctypes.NewGenSingleStrVal(stypes.LongHexNum("FF00")),
+				ParaProp:        &ctypes.ParagraphProp{},
+				RunProp:         &ctypes.RunProperty{},
+				TableProp:       &ctypes.TableProp{},
+				TableRowProp:    &ctypes.RowProperty{},
+				TableCellProp:   &ctypes.CellProperty{},
+				TableStylePr: []ctypes.TableStyleProp{
 					{
 						Type: stypes.TblStyleOverrideWholeTable,
 					},
 				},
-				Type:        internal.ToPtr(stypes.StyleTypeCharacter),
-				ID:          stringPtr("styleID"),
-				Default:     internal.ToPtr(stypes.OnOffOn),
-				CustomStyle: internal.ToPtr(stypes.OnOffOff),
+				Type:        stypes.NewStyleType(stypes.StyleTypeCharacter),
+				ID:          stypes.NewString("styleID"),
+				Default:     stypes.NewOnOff(stypes.OnOffOn),
+				CustomStyle: stypes.NewOnOff(stypes.OnOffOff),
 			},
 			expected: `<w:style w:type="character" w:default="on" w:customStyle="off" w:styleId="styleID">` +
 				`<w:name w:val="StyleName"></w:name>` +
@@ -95,7 +88,7 @@ func TestStyle_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xmlInput string
-		expected *Style
+		expected *ctypes.Style
 	}{
 		{
 			name: "all properties set",
@@ -123,50 +116,52 @@ func TestStyle_UnmarshalXML(t *testing.T) {
 							<w:tcPr></w:tcPr>
 							<w:tblStylePr w:type="wholeTable"></w:tblStylePr>
 						</w:style>`,
-			expected: &Style{
-				Name:            &CTString{Val: "StyleName"},
-				Alias:           &CTString{Val: "Alias"},
-				BasedOn:         &CTString{Val: "BaseStyle"},
-				Next:            &CTString{Val: "NextStyle"},
-				Link:            &CTString{Val: "LinkedStyle"},
-				AutoRedefine:    tmpOnOffFromStr("on"),
-				Hidden:          tmpOnOffFromStr("off"),
-				UIPriority:      &DecimalNum{Val: 1},
-				SemiHidden:      tmpOnOffFromStr("on"),
-				UnhideWhenUsed:  tmpOnOffFromStr("on"),
-				QFormat:         tmpOnOffFromStr("off"),
-				Locked:          tmpOnOffFromStr("on"),
-				Personal:        tmpOnOffFromStr("off"),
-				PersonalCompose: tmpOnOffFromStr("off"),
-				PersonalReply:   tmpOnOffFromStr("off"),
-				RevID:           NewGenSingleStrVal(stypes.LongHexNum("FF00")),
-				ParaProp:        &ParagraphProp{},
-				RunProp:         &RunProperty{},
-				TableProp:       &TableProp{},
-				TableRowProp:    &RowProperty{},
-				TableCellProp:   &CellProperty{},
-				TableStylePr: []TableStyleProp{
+			expected: &ctypes.Style{
+				Name:            ctypes.NewCTString("StyleName"),
+				Alias:           ctypes.NewCTString("Alias"),
+				BasedOn:         ctypes.NewCTString("BaseStyle"),
+				Next:            ctypes.NewCTString("NextStyle"),
+				Link:            ctypes.NewCTString("LinkedStyle"),
+				AutoRedefine:    ctypes.NewOnOffStruct(stypes.OnOffOn),
+				Hidden:          ctypes.NewOnOffStruct(stypes.OnOffOff),
+				UIPriority:      ctypes.NewDecimalNum(1),
+				SemiHidden:      ctypes.NewOnOffStruct(stypes.OnOffOn),
+				UnhideWhenUsed:  ctypes.NewOnOffStruct(stypes.OnOffOn),
+				QFormat:         ctypes.NewOnOffStruct(stypes.OnOffOff),
+				Locked:          ctypes.NewOnOffStruct(stypes.OnOffOn),
+				Personal:        ctypes.NewOnOffStruct(stypes.OnOffOff),
+				PersonalCompose: ctypes.NewOnOffStruct(stypes.OnOffOff),
+				PersonalReply:   ctypes.NewOnOffStruct(stypes.OnOffOff),
+				RevID:           ctypes.NewGenSingleStrVal(stypes.LongHexNum("FF00")),
+				ParaProp:        &ctypes.ParagraphProp{},
+				RunProp:         &ctypes.RunProperty{},
+				TableProp:       &ctypes.TableProp{},
+				TableRowProp:    &ctypes.RowProperty{},
+				TableCellProp:   &ctypes.CellProperty{},
+				TableStylePr: []ctypes.TableStyleProp{
 					{
 						Type: stypes.TblStyleOverrideWholeTable,
 					},
 				},
-				Type:        internal.ToPtr(stypes.StyleTypeCharacter),
-				ID:          stringPtr("styleID"),
-				Default:     internal.ToPtr(stypes.OnOffOn),
-				CustomStyle: internal.ToPtr(stypes.OnOffOff),
+				Type:        stypes.NewStyleType(stypes.StyleTypeCharacter),
+				ID:          stypes.NewString("styleID"),
+				Default:     stypes.NewOnOff(stypes.OnOffOn),
+				CustomStyle: stypes.NewOnOff(stypes.OnOffOff),
 			},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var style Style
+			var style ctypes.Style
 			err := xml.Unmarshal([]byte(tt.xmlInput), &style)
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if !reflect.DeepEqual(&style, tt.expected) {
-				t.Errorf("\nExpected\n%+v,\nBut got\n%+v", tt.expected, &style)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, &style, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

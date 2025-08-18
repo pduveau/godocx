@@ -1,30 +1,31 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCellMarginsMarshalXML(t *testing.T) {
 	testCases := []struct {
-		input    CellMargins
+		input    ctypes.CellMargins
 		expected string
 	}{
 		{
-			input: CellMargins{
-				Top:    NewTableWidth(0, stypes.TableWidthDxa),
-				Left:   NewTableWidth(55, stypes.TableWidthDxa),
-				Bottom: NewTableWidth(0, stypes.TableWidthDxa),
-				Right:  NewTableWidth(55, stypes.TableWidthDxa),
+			input: ctypes.CellMargins{
+				Top:    ctypes.NewTableWidth(0, stypes.TableWidthDxa),
+				Left:   ctypes.NewTableWidth(55, stypes.TableWidthDxa),
+				Bottom: ctypes.NewTableWidth(0, stypes.TableWidthDxa),
+				Right:  ctypes.NewTableWidth(55, stypes.TableWidthDxa),
 			},
 			expected: `<w:tblCellMar><w:top w:w="0" w:type="dxa"></w:top><w:left w:w="55" w:type="dxa"></w:left><w:bottom w:w="0" w:type="dxa"></w:bottom><w:right w:w="55" w:type="dxa"></w:right></w:tblCellMar>`,
 		},
 		{
-			input:    DefaultCellMargins(),
+			input:    ctypes.DefaultCellMargins(),
 			expected: `<w:tblCellMar></w:tblCellMar>`,
 		},
 	}
@@ -54,21 +55,21 @@ func TestCellMarginsMarshalXML(t *testing.T) {
 func TestCellMarginsUnmarshalXML(t *testing.T) {
 	testCases := []struct {
 		input    string
-		expected CellMargins
+		expected ctypes.CellMargins
 	}{
 		{
 			input: `<w:tblCellMar xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:top w:w="0" w:type="dxa"></w:top><w:left w:w="55" w:type="dxa"></w:left><w:bottom w:w="0" w:type="dxa"></w:bottom><w:right w:w="55" w:type="dxa"></w:right></w:tblCellMar>`,
-			expected: CellMargins{
-				Top:    NewTableWidth(0, stypes.TableWidthDxa),
-				Left:   NewTableWidth(55, stypes.TableWidthDxa),
-				Bottom: NewTableWidth(0, stypes.TableWidthDxa),
-				Right:  NewTableWidth(55, stypes.TableWidthDxa),
+			expected: ctypes.CellMargins{
+				Top:    ctypes.NewTableWidth(0, stypes.TableWidthDxa),
+				Left:   ctypes.NewTableWidth(55, stypes.TableWidthDxa),
+				Bottom: ctypes.NewTableWidth(0, stypes.TableWidthDxa),
+				Right:  ctypes.NewTableWidth(55, stypes.TableWidthDxa),
 			},
 		},
 	}
 
 	for _, tc := range testCases {
-		var result CellMargins
+		var result ctypes.CellMargins
 
 		err := xml.Unmarshal([]byte(tc.input), &result)
 		if err != nil {
@@ -91,8 +92,10 @@ func TestCellMarginsUnmarshalXML(t *testing.T) {
 			t.Errorf("Got nil value for Right")
 		}
 
-		if !reflect.DeepEqual(result, tc.expected) {
-			t.Errorf("Expected %+v, but got %+v", tc.expected, result)
+		// Compare the decoded result with the expectedStruct
+		reporter := DiffReporter{}
+		if !cmp.Equal(tc.expected, result, cmp.Reporter(&reporter)) {
+			t.Errorf("Comparison error:\n%s", reporter.String())
 		}
 	}
 }

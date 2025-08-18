@@ -94,7 +94,7 @@ func NewFreeTable() *FreeTable {
 func (rd *RootDoc) AppendFreeTable(tbl *FreeTable) *Table {
 	tbl._table.root = rd
 
-	rd.Document.Body.Children = append(rd.Document.Body.Children, DocumentChild{
+	rd.document.Body.Children = append(rd.document.Body.Children, DocumentChild{
 		Table: tbl._table,
 	})
 

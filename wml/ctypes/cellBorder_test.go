@@ -1,12 +1,12 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -19,15 +19,15 @@ func TestCellBorders_MarshalXML(t *testing.T) {
 	shadow := stypes.OnOff("true")
 	frame := stypes.OnOff("false")
 
-	borders := &CellBorders{
-		Top:     &Border{Val: stypes.BorderStyleSingle, Color: &colorRed, ThemeColor: &themeColorAccent1, ThemeTint: &themeTint, ThemeShade: &themeShade, Space: &space, Shadow: &shadow, Frame: &frame},
-		Left:    &Border{Val: stypes.BorderStyleDouble},
-		Bottom:  &Border{Val: stypes.BorderStyleDashed},
-		Right:   &Border{Val: stypes.BorderStyleDotted},
-		InsideH: &Border{Val: stypes.BorderStyleSingle},
-		InsideV: &Border{Val: stypes.BorderStyleDouble},
-		TL2BR:   &Border{Val: stypes.BorderStyleThick},
-		TR2BL:   &Border{Val: stypes.BorderStyleThick},
+	borders := &ctypes.CellBorders{
+		Top:     &ctypes.Border{Val: stypes.BorderStyleSingle, Color: &colorRed, ThemeColor: &themeColorAccent1, ThemeTint: &themeTint, ThemeShade: &themeShade, Space: &space, Shadow: &shadow, Frame: &frame},
+		Left:    &ctypes.Border{Val: stypes.BorderStyleDouble},
+		Bottom:  &ctypes.Border{Val: stypes.BorderStyleDashed},
+		Right:   &ctypes.Border{Val: stypes.BorderStyleDotted},
+		InsideH: &ctypes.Border{Val: stypes.BorderStyleSingle},
+		InsideV: &ctypes.Border{Val: stypes.BorderStyleDouble},
+		TL2BR:   &ctypes.Border{Val: stypes.BorderStyleThick},
+		TR2BL:   &ctypes.Border{Val: stypes.BorderStyleThick},
 	}
 
 	xmlData, err := xml.Marshal(borders)
@@ -52,7 +52,7 @@ func TestCellBorders_MarshalXML(t *testing.T) {
 }
 
 func TestDefaultCellBorders_MarshalXML(t *testing.T) {
-	borders := DefaultCellBorders()
+	borders := ctypes.DefaultCellBorders()
 
 	xmlData, err := xml.Marshal(borders)
 	if err != nil {
@@ -78,47 +78,36 @@ func TestCellBorders_UnmarshalXML(t *testing.T) {
 		<w:tr2bl w:val="thick"></w:tr2bl>
 	</w:tcBorders>`
 
-	expectedBorders := &CellBorders{
-		Top:     &Border{Val: stypes.BorderStyleSingle, Color: internal.ToPtr("red"), ThemeColor: internal.ToPtr(stypes.ThemeColor("accent1")), ThemeTint: internal.ToPtr("80"), ThemeShade: internal.ToPtr("20"), Space: internal.ToPtr("4"), Shadow: internal.ToPtr(stypes.OnOff("true")), Frame: internal.ToPtr(stypes.OnOff("false"))},
-		Left:    &Border{Val: stypes.BorderStyleDouble},
-		Bottom:  &Border{Val: stypes.BorderStyleDashed},
-		Right:   &Border{Val: stypes.BorderStyleDotted},
-		InsideH: &Border{Val: stypes.BorderStyleSingle},
-		InsideV: &Border{Val: stypes.BorderStyleDouble},
-		TL2BR:   &Border{Val: stypes.BorderStyleThick},
-		TR2BL:   &Border{Val: stypes.BorderStyleThick},
+	expectedBorders := &ctypes.CellBorders{
+		Top: &ctypes.Border{
+			Val:        stypes.BorderStyleSingle,
+			Color:      stypes.NewString("red"),
+			ThemeColor: stypes.NewThemeColor(stypes.ThemeColor("accent1")),
+			ThemeTint:  stypes.NewString("80"),
+			ThemeShade: stypes.NewString("20"),
+			Space:      stypes.NewString("4"),
+			Shadow:     stypes.NewOnOff(stypes.OnOffTrue),
+			Frame:      stypes.NewOnOff(stypes.OnOffFalse),
+		},
+		Left:    &ctypes.Border{Val: stypes.BorderStyleDouble},
+		Bottom:  &ctypes.Border{Val: stypes.BorderStyleDashed},
+		Right:   &ctypes.Border{Val: stypes.BorderStyleDotted},
+		InsideH: &ctypes.Border{Val: stypes.BorderStyleSingle},
+		InsideV: &ctypes.Border{Val: stypes.BorderStyleDouble},
+		TL2BR:   &ctypes.Border{Val: stypes.BorderStyleThick},
+		TR2BL:   &ctypes.Border{Val: stypes.BorderStyleThick},
 	}
 
-	var unmarshaledBorders CellBorders
+	var unmarshaledBorders ctypes.CellBorders
 
 	err := xml.Unmarshal([]byte(xmlData), &unmarshaledBorders)
 	if err != nil {
 		t.Fatalf("Error unmarshaling XML to CellBorders: %v", err)
 	}
 
-	// Test each field individually due to pointer comparisons
-	if !reflect.DeepEqual(unmarshaledBorders.Top, expectedBorders.Top) {
-		t.Errorf("Top border mismatch. Expected %#v, got %#v", expectedBorders.Top, unmarshaledBorders.Top)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.Left, expectedBorders.Left) {
-		t.Errorf("Left border mismatch. Expected %#v, got %#v", expectedBorders.Left, unmarshaledBorders.Left)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.Bottom, expectedBorders.Bottom) {
-		t.Errorf("Bottom border mismatch. Expected %#v, got %#v", expectedBorders.Bottom, unmarshaledBorders.Bottom)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.Right, expectedBorders.Right) {
-		t.Errorf("Right border mismatch. Expected %#v, got %#v", expectedBorders.Right, unmarshaledBorders.Right)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.InsideH, expectedBorders.InsideH) {
-		t.Errorf("InsideH border mismatch. Expected %#v, got %#v", expectedBorders.InsideH, unmarshaledBorders.InsideH)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.InsideV, expectedBorders.InsideV) {
-		t.Errorf("InsideV border mismatch. Expected %#v, got %#v", expectedBorders.InsideV, unmarshaledBorders.InsideV)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.TL2BR, expectedBorders.TL2BR) {
-		t.Errorf("TL2BR border mismatch. Expected %#v, got %#v", expectedBorders.TL2BR, unmarshaledBorders.TL2BR)
-	}
-	if !reflect.DeepEqual(unmarshaledBorders.TR2BL, expectedBorders.TR2BL) {
-		t.Errorf("TR2BL border mismatch. Expected %#v, got %#v", expectedBorders.TR2BL, unmarshaledBorders.TR2BL)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(&unmarshaledBorders, expectedBorders, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

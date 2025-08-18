@@ -2,16 +2,17 @@ package ctypes
 
 import (
 	"encoding/xml"
-	"errors"
 	"strconv"
+
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 type CellMerge struct {
-	ID         int               `xml:"id,attr"`
-	Author     string            `xml:"author,attr"`
-	Date       *string           `xml:"date,attr,omitempty"`
-	VMerge     *AnnotationVMerge `xml:"vMerge,attr,omitempty"`     //Revised Vertical Merge Setting
-	VMergeOrig *AnnotationVMerge `xml:"vMergeOrig,attr,omitempty"` //Vertical Merge Setting Removed by Revision
+	ID         int            `xml:"id,attr"`
+	Author     string         `xml:"author,attr"`
+	Date       *string        `xml:"date,attr,omitempty"`
+	VMerge     *stypes.VMerge `xml:"vMerge,attr,omitempty"`     //Revised Vertical Merge Setting
+	VMergeOrig *stypes.VMerge `xml:"vMergeOrig,attr,omitempty"` //Vertical Merge Setting Removed by Revision
 
 }
 
@@ -34,35 +35,4 @@ func (t CellMerge) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	return e.EncodeElement("", start)
-}
-
-type AnnotationVMerge string
-
-const (
-	// AnnotationVMergeCont represents a vertically merged cell.
-	AnnotationVMergeCont AnnotationVMerge = "cont"
-	// AnnotationVMergeRest represents a vertically split cell.
-	AnnotationVMergeRest AnnotationVMerge = "rest"
-)
-
-// AnnotationVMergeFromStr converts a string to AnnotationVMerge type.
-func AnnotationVMergeFromStr(value string) (AnnotationVMerge, error) {
-	switch value {
-	case "cont":
-		return AnnotationVMergeCont, nil
-	case "rest":
-		return AnnotationVMergeRest, nil
-	default:
-		return "", errors.New("invalid AnnotationVMerge value")
-	}
-}
-
-// UnmarshalXMLAttr unmarshals XML attribute into AnnotationVMerge.
-func (a *AnnotationVMerge) UnmarshalXMLAttr(attr xml.Attr) error {
-	val, err := AnnotationVMergeFromStr(attr.Value)
-	if err != nil {
-		return err
-	}
-	*a = val
-	return nil
 }

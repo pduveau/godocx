@@ -1,42 +1,43 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestSectionProp_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    SectionProp
+		input    ctypes.SectionProp
 		expected string
 	}{
 		{
 			name: "All attributes",
-			input: SectionProp{
-				HeaderReference: []HeaderReference{{Type: "default", ID: "rId1"}},
-				FooterReference: []FooterReference{{Type: "default", ID: "rId2"}},
-				PageSize: &PageSize{
-					Width:  uint64Ptr(12240),
-					Height: uint64Ptr(15840),
+			input: ctypes.SectionProp{
+				HeaderReference: []ctypes.HeaderReference{{Type: "default", ID: "rId1"}},
+				FooterReference: []ctypes.FooterReference{{Type: "default", ID: "rId2"}},
+				PageSize: &ctypes.PageSize{
+					Width:  stypes.NewUint64(12240),
+					Height: stypes.NewUint64(15840),
 				},
-				Type:       NewGenSingleStrVal(stypes.SectionMarkNextPage),
-				PageMargin: &PageMargin{Top: intPtr(1440), Bottom: intPtr(1440), Left: intPtr(1440), Right: intPtr(1440)},
-				PageNum:    &PageNumbering{Format: stypes.NumFmtDecimal},
-				FormProt:   NewGenSingleStrVal(stypes.OnOffTrue),
-				TitlePg:    NewGenSingleStrVal(stypes.OnOffTrue),
-				TextDir:    NewGenSingleStrVal(stypes.TextDirectionLrTb),
-				DocGrid:    &DocGrid{Type: "default", LinePitch: intPtr(360)},
+				Type:       ctypes.NewGenSingleStrVal(stypes.SectionMarkNextPage),
+				PageMargin: &ctypes.PageMargin{Top: stypes.NewInt(1440), Bottom: stypes.NewInt(1440), Left: stypes.NewInt(1440), Right: stypes.NewInt(1440)},
+				PageNum:    &ctypes.PageNumbering{Format: stypes.NumFmtDecimal},
+				FormProt:   ctypes.NewGenSingleStrVal(stypes.OnOffTrue),
+				TitlePg:    ctypes.NewGenSingleStrVal(stypes.OnOffTrue),
+				TextDir:    ctypes.NewGenSingleStrVal(stypes.TextDirectionLrTb),
+				DocGrid:    &ctypes.DocGrid{Type: "default", LinePitch: stypes.NewInt(360)},
 			},
 			expected: `<w:sectPr><w:headerReference w:type="default" r:id="rId1"></w:headerReference><w:footerReference w:type="default" r:id="rId2"></w:footerReference><w:type w:val="nextPage"></w:type><w:pgSz w:w="12240" w:h="15840"></w:pgSz><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"></w:pgMar><w:pgNumType w:fmt="decimal"></w:pgNumType><w:formProt w:val="true"></w:formProt><w:titlePg w:val="true"></w:titlePg><w:textDirection w:val="lrTb"></w:textDirection><w:docGrid w:type="default" w:linePitch="360"></w:docGrid></w:sectPr>`,
 		},
 		{
 			name:     "No attributes",
-			input:    SectionProp{},
+			input:    ctypes.SectionProp{},
 			expected: `<w:sectPr></w:sectPr>`,
 		},
 	}
@@ -66,7 +67,7 @@ func TestSectionProp_MarshalXML(t *testing.T) {
 
 func TestSectionProp_MarshalXML_EmptyFields(t *testing.T) {
 	// Test case to ensure empty fields are not serialized
-	input := SectionProp{}
+	input := ctypes.SectionProp{}
 
 	var result strings.Builder
 	encoder := xml.NewEncoder(&result)
@@ -92,7 +93,7 @@ func TestSectionProp_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected SectionProp
+		expected ctypes.SectionProp
 	}{
 		{
 			name: "All attributes",
@@ -108,68 +109,41 @@ func TestSectionProp_UnmarshalXML(t *testing.T) {
 				<w:textDirection w:val="lrTb"></w:textDirection>
 				<w:docGrid w:type="default" w:linePitch="360"></w:docGrid>
 			</w:sectPr>`,
-			expected: SectionProp{
-				HeaderReference: []HeaderReference{{Type: "default", ID: "rId1"}},
-				FooterReference: []FooterReference{{Type: "default", ID: "rId2"}},
-				PageSize: &PageSize{
-					Width:  uint64Ptr(12240),
-					Height: uint64Ptr(15840),
+			expected: ctypes.SectionProp{
+				HeaderReference: []ctypes.HeaderReference{{Type: "default", ID: "rId1"}},
+				FooterReference: []ctypes.FooterReference{{Type: "default", ID: "rId2"}},
+				PageSize: &ctypes.PageSize{
+					Width:  stypes.NewUint64(12240),
+					Height: stypes.NewUint64(15840),
 				},
-				Type:       NewGenSingleStrVal(stypes.SectionMarkNextPage),
-				PageMargin: &PageMargin{Top: intPtr(1440), Bottom: intPtr(1440), Left: intPtr(1440), Right: intPtr(1440)},
-				PageNum:    &PageNumbering{Format: stypes.NumFmtDecimal},
-				FormProt:   NewGenSingleStrVal(stypes.OnOffTrue),
-				TitlePg:    NewGenSingleStrVal(stypes.OnOffTrue),
-				TextDir:    NewGenSingleStrVal(stypes.TextDirectionLrTb),
-				DocGrid:    &DocGrid{Type: "default", LinePitch: intPtr(360)},
+				Type:       ctypes.NewGenSingleStrVal(stypes.SectionMarkNextPage),
+				PageMargin: &ctypes.PageMargin{Top: stypes.NewInt(1440), Bottom: stypes.NewInt(1440), Left: stypes.NewInt(1440), Right: stypes.NewInt(1440)},
+				PageNum:    &ctypes.PageNumbering{Format: stypes.NumFmtDecimal},
+				FormProt:   ctypes.NewGenSingleStrVal(stypes.OnOffTrue),
+				TitlePg:    ctypes.NewGenSingleStrVal(stypes.OnOffTrue),
+				TextDir:    ctypes.NewGenSingleStrVal(stypes.TextDirectionLrTb),
+				DocGrid:    &ctypes.DocGrid{Type: "default", LinePitch: stypes.NewInt(360)},
 			},
 		},
 		{
 			name:     "No attributes",
 			inputXML: `<w:sectPr></w:sectPr>`,
-			expected: SectionProp{},
+			expected: ctypes.SectionProp{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result SectionProp
+			var result ctypes.SectionProp
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error during unmarshaling: %v", err)
 			}
-
-			// Compare individual fields for equality
-			if !reflect.DeepEqual(result.HeaderReference, tt.expected.HeaderReference) {
-				t.Errorf("HeaderReference mismatch\nExpected: %#v\nActual:   %#v", tt.expected.HeaderReference, result.HeaderReference)
-			}
-			if !reflect.DeepEqual(result.FooterReference, tt.expected.FooterReference) {
-				t.Errorf("FooterReference mismatch\nExpected: %#v\nActual:   %#v", tt.expected.FooterReference, result.FooterReference)
-			}
-			if !reflect.DeepEqual(result.PageSize, tt.expected.PageSize) {
-				t.Errorf("PageSize mismatch\nExpected: %#v\nActual:   %#v", tt.expected.PageSize, result.PageSize)
-			}
-			if !reflect.DeepEqual(result.Type, tt.expected.Type) {
-				t.Errorf("Type mismatch\nExpected: %#v\nActual:   %#v", tt.expected.Type, result.Type)
-			}
-			if !reflect.DeepEqual(result.PageMargin, tt.expected.PageMargin) {
-				t.Errorf("PageMargin mismatch\nExpected: %#v\nActual:   %#v", tt.expected.PageMargin, result.PageMargin)
-			}
-			if !reflect.DeepEqual(result.PageNum, tt.expected.PageNum) {
-				t.Errorf("PageNum mismatch\nExpected: %#v\nActual:   %#v", tt.expected.PageNum, result.PageNum)
-			}
-			if !reflect.DeepEqual(result.FormProt, tt.expected.FormProt) {
-				t.Errorf("FormProt mismatch\nExpected: %#v\nActual:   %#v", tt.expected.FormProt, result.FormProt)
-			}
-			if !reflect.DeepEqual(result.TitlePg, tt.expected.TitlePg) {
-				t.Errorf("TitlePg mismatch\nExpected: %#v\nActual:   %#v", tt.expected.TitlePg, result.TitlePg)
-			}
-			if !reflect.DeepEqual(result.TextDir, tt.expected.TextDir) {
-				t.Errorf("TextDir mismatch\nExpected: %#v\nActual:   %#v", tt.expected.TextDir, result.TextDir)
-			}
-			if !reflect.DeepEqual(result.DocGrid, tt.expected.DocGrid) {
-				t.Errorf("DocGrid mismatch\nExpected: %#v\nActual:   %#v", tt.expected.DocGrid, result.DocGrid)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

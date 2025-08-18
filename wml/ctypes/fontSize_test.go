@@ -1,25 +1,27 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestFontSize_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    FontSize
+		input    ctypes.FontSize
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    *NewFontSize(24),
+			input:    *ctypes.NewFontSize(24),
 			expected: `<w:sz w:val="24"></w:sz>`,
 		},
 		{
 			name:     "Without value",
-			input:    FontSize{},
+			input:    ctypes.FontSize{},
 			expected: `<w:sz w:val="0"></w:sz>`,
 		},
 	}
@@ -49,23 +51,23 @@ func TestFontSize_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected FontSize
+		expected ctypes.FontSize
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:sz w:val="24"></w:sz>`,
-			expected: FontSize{Value: 24},
+			expected: ctypes.FontSize{Value: 24},
 		},
 		{
 			name:     "Without value",
 			inputXML: `<w:sz></w:sz>`,
-			expected: FontSize{Value: 0},
+			expected: ctypes.FontSize{Value: 0},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result FontSize
+			var result ctypes.FontSize
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -82,17 +84,17 @@ func TestFontSize_UnmarshalXML(t *testing.T) {
 func TestFontSizeCS_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    FontSizeCS
+		input    ctypes.FontSizeCS
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    *NewFontSizeCS(24),
+			input:    *ctypes.NewFontSizeCS(24),
 			expected: `<w:szCs w:val="24"></w:szCs>`,
 		},
 		{
 			name:     "Without value",
-			input:    FontSizeCS{},
+			input:    ctypes.FontSizeCS{},
 			expected: `<w:szCs w:val="0"></w:szCs>`,
 		},
 	}
@@ -122,23 +124,23 @@ func TestFontSizeCS_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected FontSizeCS
+		expected ctypes.FontSizeCS
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:szCs w:val="24"></w:szCs>`,
-			expected: FontSizeCS{Value: 24},
+			expected: ctypes.FontSizeCS{Value: 24},
 		},
 		{
 			name:     "Without value",
 			inputXML: `<w:szCs></w:szCs>`,
-			expected: FontSizeCS{Value: 0},
+			expected: ctypes.FontSizeCS{Value: 0},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result FontSizeCS
+			var result ctypes.FontSizeCS
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {

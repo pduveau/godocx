@@ -97,7 +97,7 @@ func (rd *RootDoc) AddTable() *Table {
 		ct:   *ctypes.DefaultTable(),
 	}
 
-	rd.Document.Body.Children = append(rd.Document.Body.Children, DocumentChild{
+	rd.document.Body.Children = append(rd.document.Body.Children, DocumentChild{
 		Table: &tbl,
 	})
 
@@ -257,7 +257,8 @@ type Cell struct {
 
 // Adds paragraph with text and returns Paragraph
 func (c *Cell) AddParagraph(text string) *Paragraph {
-	p := newParagraph(c.root, paraWithText(text))
+	p := newParagraph(c.root)
+	p.AddText(text)
 	tblContent := ctypes.TCBlockContent{
 		Paragraph: &p.ct,
 	}
@@ -290,7 +291,7 @@ func (c *Cell) ColSpan(cols int) *Cell {
 // RowSpan sets the cell to span vertically in a table, indicating it is part of a vertically merged group of cells.
 func (c *Cell) RowSpan() *Cell {
 	if c.ct.Property != nil {
-		vMerge := ctypes.AnnotationVMergeRest
+		vMerge := stypes.VMergeRest
 		c.ct.Property.CellMerge = &ctypes.CellMerge{
 			VMerge: &vMerge,
 		}

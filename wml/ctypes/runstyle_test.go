@@ -1,30 +1,32 @@
-package ctypes
+package ctypes_test
 
 import (
 	"testing"
+
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestNewRunStyle(t *testing.T) {
 	tests := []struct {
 		name     string
 		value    string
-		expected *CTString
+		expected *ctypes.CTString
 	}{
 		{
 			name:     "Custom RunStyle",
 			value:    "CustomStyle",
-			expected: NewCTString("CustomStyle"),
+			expected: ctypes.NewCTString("CustomStyle"),
 		},
 		{
 			name:     "Empty RunStyle",
 			value:    "",
-			expected: NewCTString(""),
+			expected: ctypes.NewCTString(""),
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result := NewRunStyle(tt.value)
+			result := ctypes.NewRunStyle(tt.value)
 
 			if result.Val != tt.expected.Val {
 				t.Errorf("Expected Val %s but got %s", tt.expected.Val, result.Val)
@@ -34,8 +36,8 @@ func TestNewRunStyle(t *testing.T) {
 }
 
 func TestDefaultRunStyle(t *testing.T) {
-	expected := NewCTString("Normal")
-	result := DefaultRunStyle()
+	expected := ctypes.NewCTString("Normal")
+	result := ctypes.DefaultRunStyle()
 
 	if result.Val != expected.Val {
 		t.Errorf("Expected Val %s but got %s", expected.Val, result.Val)

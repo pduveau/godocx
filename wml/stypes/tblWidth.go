@@ -38,3 +38,7 @@ func (to *TableWidth) UnmarshalXMLAttr(attr xml.Attr) error {
 	*to = val
 	return nil
 }
+
+func NewTableWidth(v TableWidth) *TableWidth {
+	return &v
+}

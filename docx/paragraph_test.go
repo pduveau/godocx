@@ -27,13 +27,13 @@ func assertParaText(t *testing.T, para *Paragraph, expected string) {
 
 func TestAddParagraph(t *testing.T) {
 	rd := setupRootDoc(t)
-	para := rd.AddParagraph("Test paragraph")
+	para := rd.AddParagraphText("Test paragraph")
 	assertParaText(t, para, "Test paragraph")
 }
 
 func TestEmptyParagraph(t *testing.T) {
 	rd := setupRootDoc(t)
-	para := rd.AddEmptyParagraph()
+	para := rd.AddParagraph()
 	para.AddText("Test paragraph")
 	assertParaText(t, para, "Test paragraph")
 }

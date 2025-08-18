@@ -1,39 +1,39 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTableRowHeight_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    TableRowHeight
+		input    ctypes.TableRowHeight
 		expected string
 	}{
 		{
 			name:     "Test with Val only",
-			input:    TableRowHeight{Val: internal.ToPtr(500)},
+			input:    ctypes.TableRowHeight{Val: stypes.NewInt(500)},
 			expected: `<w:val w:val="500"></w:val>`,
 		},
 		{
 			name:     "Test with HRule only",
-			input:    TableRowHeight{HRule: internal.ToPtr(stypes.HeightRuleAtLeast)},
+			input:    ctypes.TableRowHeight{HRule: stypes.NewHeightRule(stypes.HeightRuleAtLeast)},
 			expected: `<w:val w:hRule="atLeast"></w:val>`,
 		},
 		{
 			name:     "Test with Val and HRule",
-			input:    TableRowHeight{Val: internal.ToPtr(1000), HRule: internal.ToPtr(stypes.HeightRuleExact)},
+			input:    ctypes.TableRowHeight{Val: stypes.NewInt(1000), HRule: stypes.NewHeightRule(stypes.HeightRuleExact)},
 			expected: `<w:val w:val="1000" w:hRule="exact"></w:val>`,
 		},
 		{
 			name:     "Test with nil values",
-			input:    TableRowHeight{},
+			input:    ctypes.TableRowHeight{},
 			expected: `<w:val></w:val>`,
 		},
 	}
@@ -64,37 +64,39 @@ func TestTableRowHeight_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name       string
 		inputXML   string
-		expected   TableRowHeight
+		expected   ctypes.TableRowHeight
 		expectFail bool // Whether unmarshalling is expected to fail
 	}{
 		{
 			name:     "Test with Val attribute",
 			inputXML: `<w:val w:val="750"></w:val>`,
-			expected: TableRowHeight{Val: internal.ToPtr(750)},
+			expected: ctypes.TableRowHeight{Val: stypes.NewInt(750)},
 		},
 		{
 			name:     "Test with HRule attribute",
 			inputXML: `<w:val w:hRule="auto"></w:val>`,
-			expected: TableRowHeight{HRule: internal.ToPtr(stypes.HeightRuleAuto)},
+			expected: ctypes.TableRowHeight{HRule: stypes.NewHeightRule(stypes.HeightRuleAuto)},
 		},
 		{
 			name:     "Test with Val and HRule attributes",
 			inputXML: `<w:val w:val="500" w:hRule="atLeast"></w:val>`,
-			expected: TableRowHeight{Val: internal.ToPtr(500), HRule: internal.ToPtr(stypes.HeightRuleAtLeast)},
+			expected: ctypes.TableRowHeight{Val: stypes.NewInt(500), HRule: stypes.NewHeightRule(stypes.HeightRuleAtLeast)},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result TableRowHeight
+			var result ctypes.TableRowHeight
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Expected TableRowHeight %+v but got %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

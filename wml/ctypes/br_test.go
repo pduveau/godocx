@@ -1,16 +1,18 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestBreakMarshaling(t *testing.T) {
 	breakType := stypes.BreakTypePage
-	br := NewBreak(breakType)
+	br := ctypes.NewBreak(breakType)
 
 	expectedXML := `<w:br w:type="page"></w:br>`
 
@@ -23,13 +25,15 @@ func TestBreakMarshaling(t *testing.T) {
 		t.Errorf("Unexpected XML output. Expected:\n%s\nGot:\n%s", expectedXML, string(xmlData))
 	}
 
-	var unmarshalledBreak Break
-	err = xml.Unmarshal(xmlData, &unmarshalledBreak)
+	var result ctypes.Break
+	err = xml.Unmarshal(xmlData, &result)
 	if err != nil {
 		t.Fatalf("Error unmarshaling XML to Break: %v", err)
 	}
 
-	if *unmarshalledBreak.BreakType != *br.BreakType {
-		t.Errorf("Expected BreakType %s, got %s", *br.BreakType, *unmarshalledBreak.BreakType)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(br, &result, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

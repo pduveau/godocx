@@ -43,3 +43,7 @@ func (t *TileFlipMode) UnmarshalXMLAttr(attr xml.Attr) error {
 	*t = val
 	return nil
 }
+
+func NewTileFlipMode(v TileFlipMode) *TileFlipMode {
+	return &v
+}

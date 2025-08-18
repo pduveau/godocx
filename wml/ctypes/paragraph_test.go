@@ -1,17 +1,18 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/common/constants"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestParagraphXML(t *testing.T) {
 	// Create a sample paragraph
-	p := AddParagraph("This is a sample paragraph.")
+	p := ctypes.AddParagraph("This is a sample paragraph.")
 
 	// Marshal the paragraph to XML
 	var buf bytes.Buffer
@@ -28,7 +29,7 @@ func TestParagraphXML(t *testing.T) {
 	}
 
 	// Unmarshal the XML back to a paragraph
-	var paraUnmarshaled Paragraph
+	var paraUnmarshaled ctypes.Paragraph
 	ns := map[string]string{
 		"w": constants.WMLNamespace,
 	}
@@ -41,7 +42,9 @@ func TestParagraphXML(t *testing.T) {
 		return
 	}
 
-	if !reflect.DeepEqual(p, &paraUnmarshaled) {
-		t.Errorf("Original and unmarshaled paragraphs are not equal.")
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(p, &paraUnmarshaled, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 	"regexp"
 
-	"github.com/pduveau/godocx/internal"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -96,15 +95,20 @@ func (p *Paragraph) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err er
 	for _, attr := range start.Attr {
 		switch attr.Name.Local {
 		case "rsidRPr":
-			p.RsidRPr = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			p.RsidRPr = &a
 		case "rsidR":
-			p.RsidR = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			p.RsidR = &a
 		case "rsidDel":
-			p.RsidDel = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			p.RsidDel = &a
 		case "rsidP":
-			p.RsidP = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			p.RsidP = &a
 		case "rsidRDefault":
-			p.RsidRDefault = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			p.RsidRDefault = &a
 		}
 	}
 
@@ -181,4 +185,19 @@ func (p *Paragraph) Match(re *regexp.Regexp) (bool, []string) {
 		return true, re.FindStringSubmatch(s)
 	}
 	return false, []string{s}
+}
+
+func (p *Paragraph) SetLangCheck(check ...any) *Paragraph {
+	p.Property.SetLangCheck(check)
+
+	for _, child := range p.Children {
+		if child.Run != nil {
+			if child.Run.Property == nil {
+				child.Run.Property = &RunProperty{}
+			}
+			child.Run.Property.NoGrammar = p.Property.RunProperty.NoGrammar
+			child.Run.Property.Lang = p.Property.RunProperty.Lang
+		}
+	}
+	return p
 }

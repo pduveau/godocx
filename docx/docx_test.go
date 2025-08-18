@@ -11,14 +11,14 @@ func setupRootDoc(t *testing.T) *RootDoc {
 	log.Println("setting root doc")
 
 	return &RootDoc{
-		Path:        "/tmp/test",
-		RootRels:    Relationships{},
-		ContentType: ContentTypes{},
-		Document: &Document{
+		path:        "/tmp/test",
+		rootRels:    Relationships{},
+		contentType: contentTypes{},
+		document: &Document{
 			Body: &Body{},
 		},
-		DocStyles:  &ctypes.Styles{},
+		styles:     styles{ct: &ctypes.Styles{}},
 		rID:        1,
-		ImageCount: 1,
+		imageCount: 1,
 	}
 }

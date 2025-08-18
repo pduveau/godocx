@@ -2,8 +2,9 @@ package dml
 
 import (
 	"encoding/xml"
-	"reflect"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 )
 
 func TestNewEffectExtent(t *testing.T) {
@@ -87,8 +88,11 @@ func TestEffectExtentXMLUnmarshal(t *testing.T) {
 				t.Errorf("error unmarshalling XML: %v", err)
 				return
 			}
-			if !reflect.DeepEqual(e, tt.effect) {
-				t.Errorf("expected EffectExtent:\n%+v\ngot EffectExtent:\n%+v", tt.effect, e)
+
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.effect, e, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

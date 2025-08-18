@@ -1,36 +1,37 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestBorder_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Border
+		input    ctypes.Border
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: Border{
+			input: ctypes.Border{
 				Val:        stypes.BorderStyleSingle,
-				Color:      StringPtr("FF0000"),
-				ThemeColor: themeColorPointer(stypes.ThemeColorAccent1),
-				ThemeTint:  StringPtr("500"),
-				ThemeShade: StringPtr("200"),
-				Space:      StringPtr("0"),
-				Shadow:     OnOffPtr(stypes.OnOffTrue),
-				Frame:      OnOffPtr(stypes.OnOffTrue),
+				Color:      stypes.NewString("FF0000"),
+				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
+				ThemeTint:  stypes.NewString("500"),
+				ThemeShade: stypes.NewString("200"),
+				Space:      stypes.NewString("0"),
+				Shadow:     stypes.NewOnOff(stypes.OnOffTrue),
+				Frame:      stypes.NewOnOff(stypes.OnOffTrue),
 			},
 			expected: `<w:bdr w:val="single" w:space="0" w:color="FF0000" w:themeColor="accent1" w:themeTint="500" w:themeShade="200" w:shadow="true" w:frame="true"></w:bdr>`,
 		},
 		{
 			name: "Without optional attributes",
-			input: Border{
+			input: ctypes.Border{
 				Val: stypes.BorderStyleDouble,
 			},
 			expected: `<w:bdr w:val="double"></w:bdr>`,
@@ -61,27 +62,27 @@ func TestBorder_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Border
+		expected ctypes.Border
 	}{
 		{
 			name: "With all attributes",
 			inputXML: `<w:bdr w:val="single" w:color="FF0000" w:themeColor="accent1" w:themeTint="500" ` +
 				`w:themeShade="200" w:space="0" w:shadow="true" w:frame="true"></w:bdr>`,
-			expected: Border{
+			expected: ctypes.Border{
 				Val:        stypes.BorderStyleSingle,
-				Color:      StringPtr("FF0000"),
-				ThemeColor: themeColorPointer(stypes.ThemeColorAccent1),
-				ThemeTint:  StringPtr("500"),
-				ThemeShade: StringPtr("200"),
-				Space:      StringPtr("0"),
-				Shadow:     OnOffPtr(stypes.OnOffTrue),
-				Frame:      OnOffPtr(stypes.OnOffTrue),
+				Color:      stypes.NewString("FF0000"),
+				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
+				ThemeTint:  stypes.NewString("500"),
+				ThemeShade: stypes.NewString("200"),
+				Space:      stypes.NewString("0"),
+				Shadow:     stypes.NewOnOff(stypes.OnOffTrue),
+				Frame:      stypes.NewOnOff(stypes.OnOffTrue),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:bdr w:val="double"></w:bdr>`,
-			expected: Border{
+			expected: ctypes.Border{
 				Val: stypes.BorderStyleDouble,
 			},
 		},
@@ -89,7 +90,7 @@ func TestBorder_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Border
+			var result ctypes.Border
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -165,16 +166,4 @@ func TestBorder_UnmarshalXML(t *testing.T) {
 			}
 		})
 	}
-}
-
-func StringPtr(s string) *string {
-	return &s
-}
-
-func OnOffPtr(o stypes.OnOff) *stypes.OnOff {
-	return &o
-}
-
-func themeColorPointer(t stypes.ThemeColor) *stypes.ThemeColor {
-	return &t
 }

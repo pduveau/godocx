@@ -1,11 +1,12 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -13,17 +14,17 @@ func TestOnOff_MarshalXML(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		input    OnOff
+		input    *ctypes.OnOff
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    OnOff{Val: internal.ToPtr(stypes.OnOffFalse)},
+			input:    ctypes.NewOnOffStruct(stypes.OnOffFalse),
 			expected: `<w:rStyle w:val="false"></w:rStyle>`,
 		},
 		{
 			name:     "Empty value",
-			input:    OnOff{Val: nil},
+			input:    &ctypes.OnOff{Val: nil},
 			expected: `<w:rStyle></w:rStyle>`,
 		},
 	}
@@ -53,31 +54,32 @@ func TestOnOff_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected OnOff
+		expected *ctypes.OnOff
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:rStyle w:val="true"></w:rStyle>`,
-			expected: OnOff{Val: internal.ToPtr(stypes.OnOffTrue)},
+			expected: ctypes.NewOnOffStruct(stypes.OnOffTrue),
 		},
 		{
 			name:     "Empty value",
 			inputXML: `<w:rStyle></w:rStyle>`,
-			expected: OnOff{Val: nil},
+			expected: &ctypes.OnOff{Val: nil},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result OnOff
+			var result ctypes.OnOff
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if err = internal.ComparePtr("Val", tt.expected.Val, result.Val); err != nil {
-				t.Error(err)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, &result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

@@ -1,31 +1,33 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTrackChange_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    TrackChange
+		input    ctypes.TrackChange
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: TrackChange{
+			input: ctypes.TrackChange{
 				ID:     123,
 				Author: "John Doe",
-				Date:   internal.ToPtr("2023-06-18T12:34:56Z"),
+				Date:   stypes.NewString("2023-06-18T12:34:56Z"),
 			},
 			expected: `<w:TrackChange w:id="123" w:author="John Doe" w:date="2023-06-18T12:34:56Z"></w:TrackChange>`,
 		},
 		{
 			name: "Without date attribute",
-			input: TrackChange{
+			input: ctypes.TrackChange{
 				ID:     124,
 				Author: "Jane Doe",
 			},
@@ -57,21 +59,21 @@ func TestTrackChange_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected TrackChange
+		expected ctypes.TrackChange
 	}{
 		{
 			name:     "With all attributes",
 			inputXML: `<w:TrackChange w:id="123" w:author="John Doe" w:date="2023-06-18T12:34:56Z"></w:TrackChange>`,
-			expected: TrackChange{
+			expected: ctypes.TrackChange{
 				ID:     123,
 				Author: "John Doe",
-				Date:   internal.ToPtr("2023-06-18T12:34:56Z"),
+				Date:   stypes.NewString("2023-06-18T12:34:56Z"),
 			},
 		},
 		{
 			name:     "Without date attribute",
 			inputXML: `<w:TrackChange w:id="124" w:author="Jane Doe"></w:TrackChange>`,
-			expected: TrackChange{
+			expected: ctypes.TrackChange{
 				ID:     124,
 				Author: "Jane Doe",
 			},
@@ -80,30 +82,16 @@ func TestTrackChange_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result TrackChange
+			var result ctypes.TrackChange
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Compare ID
-			if result.ID != tt.expected.ID {
-				t.Errorf("Expected ID %d but got %d", tt.expected.ID, result.ID)
-			}
-
-			// Compare Author
-			if result.Author != tt.expected.Author {
-				t.Errorf("Expected Author %s but got %s", tt.expected.Author, result.Author)
-			}
-
-			// Compare Date
-			if tt.expected.Date != nil {
-				if result.Date == nil || *result.Date != *tt.expected.Date {
-					t.Errorf("Expected Date %s but got %v", *tt.expected.Date, result.Date)
-				}
-			} else if result.Date != nil {
-				t.Errorf("Expected Date nil but got %v", result.Date)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

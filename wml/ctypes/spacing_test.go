@@ -1,46 +1,46 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestSpacing_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Spacing
+		input    ctypes.Spacing
 		expected string
 	}{
 		{
 			name: "All fields set",
-			input: Spacing{
-				Before:            internal.ToPtr(uint64(120)),
-				After:             internal.ToPtr(uint64(240)),
-				BeforeLines:       internal.ToPtr(10),
-				BeforeAutospacing: internal.ToPtr(stypes.OnOffOn),
-				AfterAutospacing:  internal.ToPtr(stypes.OnOffOff),
-				Line:              internal.ToPtr(360),
-				LineRule:          internal.ToPtr(stypes.LineSpacingRuleExact),
+			input: ctypes.Spacing{
+				Before:            stypes.NewUint64(120),
+				After:             stypes.NewUint64(240),
+				BeforeLines:       stypes.NewInt(10),
+				BeforeAutospacing: stypes.NewOnOff(stypes.OnOffOn),
+				AfterAutospacing:  stypes.NewOnOff(stypes.OnOffOff),
+				Line:              stypes.NewInt(360),
+				LineRule:          stypes.NewLineSpacingRule(stypes.LineSpacingRuleExact),
 			},
 			expected: `<w:spacing w:before="120" w:after="240" w:beforeLines="10" w:beforeAutospacing="on" w:afterAutospacing="off" w:line="360" w:lineRule="exact"></w:spacing>`,
 		},
 		{
 			name: "Some fields set",
-			input: Spacing{
-				Before:   internal.ToPtr(uint64(120)),
-				After:    internal.ToPtr(uint64(240)),
-				Line:     internal.ToPtr(360),
-				LineRule: internal.ToPtr(stypes.LineSpacingRuleAuto),
+			input: ctypes.Spacing{
+				Before:   stypes.NewUint64(120),
+				After:    stypes.NewUint64(240),
+				Line:     stypes.NewInt(360),
+				LineRule: stypes.NewLineSpacingRule(stypes.LineSpacingRuleAuto),
 			},
 			expected: `<w:spacing w:before="120" w:after="240" w:line="360" w:lineRule="auto"></w:spacing>`,
 		},
 		{
 			name:     "No fields set",
-			input:    Spacing{},
+			input:    ctypes.Spacing{},
 			expected: `<w:spacing></w:spacing>`,
 		},
 	}

@@ -1,33 +1,33 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTab_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Tab
+		input    ctypes.Tab
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: Tab{
+			input: ctypes.Tab{
 				Val:        stypes.CustTabStopCenter,
 				Position:   720,
-				LeaderChar: internal.ToPtr(stypes.CustLeadCharDot),
+				LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharDot),
 			},
 			expected: `<w:tab w:val="center" w:pos="720" w:leader="dot"></w:tab>`,
 		},
 		{
 			name: "Without optional attributes",
-			input: Tab{
+			input: ctypes.Tab{
 				Val:      stypes.CustTabStopRight,
 				Position: 1440,
 			},
@@ -35,7 +35,7 @@ func TestTab_MarshalXML(t *testing.T) {
 		},
 		{
 			name:     "Empty struct",
-			input:    Tab{},
+			input:    ctypes.Tab{},
 			expected: `<w:tab w:val="" w:pos="0"></w:tab>`,
 		},
 	}
@@ -63,21 +63,21 @@ func TestTab_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Tab
+		expected ctypes.Tab
 	}{
 		{
 			name:     "With all attributes",
 			inputXML: `<w:tab w:val="center" w:pos="720" w:leader="dot"></w:tab>`,
-			expected: Tab{
+			expected: ctypes.Tab{
 				Val:        stypes.CustTabStopCenter,
 				Position:   720,
-				LeaderChar: internal.ToPtr(stypes.CustLeadCharDot),
+				LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharDot),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:tab w:val="right" w:pos="1440"></w:tab>`,
-			expected: Tab{
+			expected: ctypes.Tab{
 				Val:      stypes.CustTabStopRight,
 				Position: 1440,
 			},
@@ -85,36 +85,22 @@ func TestTab_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Empty struct",
 			inputXML: `<w:tab></w:tab>`,
-			expected: Tab{},
+			expected: ctypes.Tab{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Tab
+			var result ctypes.Tab
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Compare Val
-			if result.Val != tt.expected.Val {
-				t.Errorf("Expected Val %s but got %v", tt.expected.Val, result.Val)
-			}
-
-			// Compare Position
-			if result.Position != tt.expected.Position {
-				t.Errorf("Expected Position %d but got %v", tt.expected.Position, result.Position)
-			}
-
-			// Compare LeaderChar
-			if tt.expected.LeaderChar != nil {
-				if result.LeaderChar == nil || *result.LeaderChar != *tt.expected.LeaderChar {
-					t.Errorf("Expected LeaderChar %s but got %v", *tt.expected.LeaderChar, *result.LeaderChar)
-				}
-			} else if result.LeaderChar != nil {
-				t.Errorf("Expected LeaderChar nil but got %v", *result.LeaderChar)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
@@ -122,20 +108,20 @@ func TestTab_UnmarshalXML(t *testing.T) {
 func TestTabs_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		tabs     Tabs
+		tabs     ctypes.Tabs
 		expected string
 	}{
 		{
-			name:     "Empty Tabs",
-			tabs:     Tabs{},
+			name:     "Empty ctypes.Tabs",
+			tabs:     ctypes.Tabs{},
 			expected: ``,
 		},
 		{
-			name: "Tabs with Multiple Tab elements",
-			tabs: Tabs{
-				Tab: []Tab{
-					{Val: stypes.CustTabStopCenter, Position: 100, LeaderChar: internal.ToPtr(stypes.CustLeadCharDot)},
-					{Val: stypes.CustTabStopLeft, Position: 200, LeaderChar: internal.ToPtr(stypes.CustLeadCharHyphen)},
+			name: "Tabs with Multiplectypes.Tab elements",
+			tabs: ctypes.Tabs{
+				Tab: []ctypes.Tab{
+					{Val: stypes.CustTabStopCenter, Position: 100, LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharDot)},
+					{Val: stypes.CustTabStopLeft, Position: 200, LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharHyphen)},
 				},
 			},
 			expected: `<w:tabs><w:tab w:val="center" w:pos="100" w:leader="dot"></w:tab><w:tab w:val="left" w:pos="200" w:leader="hyphen"></w:tab></w:tabs>`,
@@ -160,23 +146,23 @@ func TestTabs_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xmlInput string
-		expected Tabs
+		expected ctypes.Tabs
 	}{
 		{
-			name:     "Empty Tabs",
+			name:     "Empty ctypes.Tabs",
 			xmlInput: `<w:tabs></w:tabs>`,
-			expected: Tabs{},
+			expected: ctypes.Tabs{},
 		},
 		{
-			name: "Tabs with Multiple Tab elements",
+			name: "Tabs with Multiplectypes.Tab elements",
 			xmlInput: `<tabs>
                 <w:tab val="center" pos="100" leader="dot"/>
                 <w:tab val="left" pos="200" leader="hyphen"/>
             </tabs>`,
-			expected: Tabs{
-				Tab: []Tab{
-					{Val: stypes.CustTabStopCenter, Position: 100, LeaderChar: internal.ToPtr(stypes.CustLeadCharDot)},
-					{Val: stypes.CustTabStopLeft, Position: 200, LeaderChar: internal.ToPtr(stypes.CustLeadCharHyphen)},
+			expected: ctypes.Tabs{
+				Tab: []ctypes.Tab{
+					{Val: stypes.CustTabStopCenter, Position: 100, LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharDot)},
+					{Val: stypes.CustTabStopLeft, Position: 200, LeaderChar: stypes.NewCustLeadChar(stypes.CustLeadCharHyphen)},
 				},
 			},
 		},
@@ -184,15 +170,16 @@ func TestTabs_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var tabs Tabs
-			err := xml.Unmarshal([]byte(tt.xmlInput), &tabs)
+			var result ctypes.Tabs
+			err := xml.Unmarshal([]byte(tt.xmlInput), &result)
 			if err != nil {
 				t.Fatalf("Unexpected error during Unmarshal: %v", err)
 			}
 
-			// Compare individual fields of Tabs struct
-			if !reflect.DeepEqual(tabs, tt.expected) {
-				t.Errorf("Unmarshaled Tabs struct does not match expected:\nExpected: %+v\nActual:   %+v", tt.expected, tabs)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

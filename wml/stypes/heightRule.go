@@ -38,3 +38,7 @@ func (h *HeightRule) UnmarshalXMLAttr(attr xml.Attr) error {
 	*h = val
 	return nil
 }
+
+func NewHeightRule(v HeightRule) *HeightRule {
+	return &v
+}

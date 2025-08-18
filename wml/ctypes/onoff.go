@@ -32,6 +32,10 @@ func OnOffFromStr(value string) (*OnOff, error) {
 	}, nil
 }
 
+func NewOnOffStruct(v stypes.OnOff) *OnOff {
+	return &OnOff{Val: stypes.NewOnOff(v)}
+}
+
 // Disable sets the value to false and valexists true
 func (n *OnOff) Disable() {
 	o := stypes.OnOffFalse

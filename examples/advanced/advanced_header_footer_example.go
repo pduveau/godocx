@@ -16,20 +16,20 @@ func main() {
 	}
 
 	// Add document content
-	doc.AddParagraph("This document demonstrates different header and footer types.")
-	doc.AddParagraph("Notice how the first page, even pages, and default pages can have different headers and footers.")
+	doc.AddParagraphText("This document demonstrates different header and footer types.")
+	doc.AddParagraphText("Notice how the first page, even pages, and default pages can have different headers and footers.")
 
 	// Add more content to create multiple pages
 	for i := 1; i <= 5; i++ {
-		doc.AddParagraph(fmt.Sprintf("This is paragraph %d to create multiple pages for testing.", i))
+		doc.AddParagraphText(fmt.Sprintf("This is paragraph %d to create multiple pages for testing.", i))
 	}
 
 	// Add page break
 	doc.AddPageBreak()
 
 	// Add more content on second page
-	doc.AddParagraph("This is content on the second page.")
-	doc.AddParagraph("The header and footer should appear here too.")
+	doc.AddParagraphText("This is content on the second page.")
+	doc.AddParagraphText("The header and footer should appear here too.")
 
 	// Add a first page header (no manual save needed!)
 	firstHeader := doc.AddHeader(stypes.HdrFtrFirst)

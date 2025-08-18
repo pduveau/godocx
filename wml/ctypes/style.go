@@ -26,9 +26,7 @@ var defaultStyleNSAttrs = []string{
 
 // Style Definitions
 type Styles struct {
-	RelativePath string `xml:"-"`
-	Attr         []xml.Attr
-
+	Attr []xml.Attr
 	// Sequence
 
 	//1. Document Default Paragraph and Run Properties

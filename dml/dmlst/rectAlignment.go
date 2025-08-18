@@ -54,3 +54,7 @@ func (r *RectAlignment) UnmarshalXMLAttr(attr xml.Attr) error {
 	*r = val
 	return nil
 }
+
+func NewRectAlignment(v RectAlignment) *RectAlignment {
+	return &v
+}

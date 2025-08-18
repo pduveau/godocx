@@ -27,7 +27,7 @@ func (doc *Document) addLinkRelation(link string) string {
 		Target:     link,
 	}
 
-	doc.DocRels.Relationships = append(doc.DocRels.Relationships, rel)
+	doc.docRels.Relationships = append(doc.docRels.Relationships, rel)
 
 	return "rId" + strconv.Itoa(rID)
 }
@@ -51,7 +51,7 @@ func (doc *Document) addRelation(relType string, fileName string) string {
 		Target: fileName,
 	}
 
-	doc.DocRels.Relationships = append(doc.DocRels.Relationships, rel)
+	doc.docRels.Relationships = append(doc.docRels.Relationships, rel)
 
 	return "rId" + strconv.Itoa(rID)
 }

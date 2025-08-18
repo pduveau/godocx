@@ -1,46 +1,47 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestFrameProp_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    FrameProp
+		input    ctypes.FrameProp
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: FrameProp{
-				Width:      internal.ToPtr(int64(500)),
-				Height:     internal.ToPtr(int64((300))),
-				DropCap:    internal.ToPtr(stypes.DropCapMargin),
-				Lines:      internal.ToPtr(3),
-				VSpace:     internal.ToPtr(int64((50))),
-				HSpace:     internal.ToPtr(int64((20))),
-				Wrap:       internal.ToPtr(stypes.WrapAround),
-				HAnchor:    internal.ToPtr(stypes.AnchorMargin),
-				VAnchor:    internal.ToPtr(stypes.AnchorPage),
-				AbsHPos:    internal.ToPtr(100),
-				AbsVPos:    internal.ToPtr(200),
-				XAlign:     internal.ToPtr(stypes.XAlignLeft),
-				YAlign:     internal.ToPtr(stypes.YAlignCenter),
-				HRule:      internal.ToPtr(stypes.HeightRuleExact),
-				AnchorLock: internal.ToPtr(stypes.OnOffTrue),
+			input: ctypes.FrameProp{
+				Width:      stypes.NewInt64(500),
+				Height:     stypes.NewInt64(300),
+				DropCap:    stypes.NewDropCap(stypes.DropCapMargin),
+				Lines:      stypes.NewInt(3),
+				VSpace:     stypes.NewInt64(50),
+				HSpace:     stypes.NewInt64(20),
+				Wrap:       stypes.NewWrap(stypes.WrapAround),
+				HAnchor:    stypes.NewAnchor(stypes.AnchorMargin),
+				VAnchor:    stypes.NewAnchor(stypes.AnchorPage),
+				AbsHPos:    stypes.NewInt(100),
+				AbsVPos:    stypes.NewInt(200),
+				XAlign:     stypes.NewXAlign(stypes.XAlignLeft),
+				YAlign:     stypes.NewYAlign(stypes.YAlignCenter),
+				HRule:      stypes.NewHeightRule(stypes.HeightRuleExact),
+				AnchorLock: stypes.NewOnOff(stypes.OnOffTrue),
 			},
 			expected: `<w:framePr w:w="500" w:h="300" w:dropCap="margin" w:lines="3" w:hSpace="20" w:vSpace="50" w:wrap="around" w:hAnchor="margin" w:vAnchor="page" w:x="100" w:y="200" w:xAlign="left" w:yAlign="center" w:hRule="exact" w:anchorLock="true"></w:framePr>`,
 		},
 		{
 			name: "Without optional attributes",
-			input: FrameProp{
-				Width:  internal.ToPtr(int64(500)),
-				Height: internal.ToPtr(int64(300)),
+			input: ctypes.FrameProp{
+				Width:  stypes.NewInt64(500),
+				Height: stypes.NewInt64(300),
 			},
 			expected: `<w:framePr w:w="500" w:h="300"></w:framePr>`,
 		},
@@ -70,104 +71,54 @@ func TestFrameProp_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected FrameProp
+		expected ctypes.FrameProp
 	}{
 		{
 			name: "With all attributes",
 			inputXML: `<w:framePr w:w="500" w:h="300" w:dropCap="margin" w:lines="3" w:vSpace="50" w:hSpace="20" ` +
 				`w:wrap="around" w:hAnchor="margin" w:vAnchor="page" w:x="100" w:y="200" w:xAlign="left" w:yAlign="center" ` +
 				`w:hRule="exact" w:anchorLock="true"></w:framePr>`,
-			expected: FrameProp{
-				Width:      internal.ToPtr(int64(500)),
-				Height:     internal.ToPtr(int64(300)),
-				DropCap:    internal.ToPtr(stypes.DropCapMargin),
-				Lines:      internal.ToPtr(3),
-				VSpace:     internal.ToPtr(int64(50)),
-				HSpace:     internal.ToPtr(int64(20)),
-				Wrap:       internal.ToPtr(stypes.WrapAround),
-				HAnchor:    internal.ToPtr(stypes.AnchorMargin),
-				VAnchor:    internal.ToPtr(stypes.AnchorPage),
-				AbsHPos:    internal.ToPtr(100),
-				AbsVPos:    internal.ToPtr(200),
-				XAlign:     internal.ToPtr(stypes.XAlignLeft),
-				YAlign:     internal.ToPtr(stypes.YAlignCenter),
-				HRule:      internal.ToPtr(stypes.HeightRuleExact),
-				AnchorLock: internal.ToPtr(stypes.OnOffTrue),
+			expected: ctypes.FrameProp{
+				Width:      stypes.NewInt64(500),
+				Height:     stypes.NewInt64(300),
+				DropCap:    stypes.NewDropCap(stypes.DropCapMargin),
+				Lines:      stypes.NewInt(3),
+				VSpace:     stypes.NewInt64(50),
+				HSpace:     stypes.NewInt64(20),
+				Wrap:       stypes.NewWrap(stypes.WrapAround),
+				HAnchor:    stypes.NewAnchor(stypes.AnchorMargin),
+				VAnchor:    stypes.NewAnchor(stypes.AnchorPage),
+				AbsHPos:    stypes.NewInt(100),
+				AbsVPos:    stypes.NewInt(200),
+				XAlign:     stypes.NewXAlign(stypes.XAlignLeft),
+				YAlign:     stypes.NewYAlign(stypes.YAlignCenter),
+				HRule:      stypes.NewHeightRule(stypes.HeightRuleExact),
+				AnchorLock: stypes.NewOnOff(stypes.OnOffTrue),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:framePr w:w="500" w:h="300"></w:framePr>`,
-			expected: FrameProp{
-				Width:  internal.ToPtr(int64(500)),
-				Height: internal.ToPtr(int64(300)),
+			expected: ctypes.FrameProp{
+				Width:  stypes.NewInt64(500),
+				Height: stypes.NewInt64(300),
 			},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result FrameProp
+			var result ctypes.FrameProp
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Compare each field individually due to pointer comparisons
-			if err := compareFrameProps(result, tt.expected); err != nil {
-				t.Error(err)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-// Helper function to compare FrameProp structs
-func compareFrameProps(a, b FrameProp) error {
-	if err := internal.ComparePtr("Width", a.Width, b.Width); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("Height", a.Height, b.Height); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("DropCap", a.DropCap, b.DropCap); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("Lines", a.Lines, b.Lines); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("VSpace", a.VSpace, b.VSpace); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("HSpace", a.HSpace, b.HSpace); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("Wrap", a.Wrap, b.Wrap); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("HAnchor", a.HAnchor, b.HAnchor); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("VAnchor", a.VAnchor, b.VAnchor); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("AbsHPos", a.AbsHPos, b.AbsHPos); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("AbsVPos", a.AbsVPos, b.AbsVPos); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("XAlign", a.XAlign, b.XAlign); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("YAlign", a.YAlign, b.YAlign); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("HRule", a.HRule, b.HRule); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("AnchorLock", a.AnchorLock, b.AnchorLock); err != nil {
-		return err
-	}
-	return nil
 }

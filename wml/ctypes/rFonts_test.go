@@ -1,15 +1,17 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestRunFontsMarshalXML(t *testing.T) {
-	rf := RunFonts{
+	rf := ctypes.RunFonts{
 		Hint:          stypes.FontTypeHintDefault,
 		Ascii:         "Arial",
 		HAnsi:         "Calibri",
@@ -38,13 +40,13 @@ func TestRunFontsMarshalXML(t *testing.T) {
 func TestRunFontsUnmarshalXML(t *testing.T) {
 	input := `<w:rFonts w:eastAsia="SimSun" w:hint="default" w:ascii="Arial" w:hAnsi="Calibri" w:cs="Arial" w:asciiTheme="majorAscii" w:eastAsiaTheme="majorEastAsia" w:hAnsiTheme="majorHAnsi" w:cstheme="majorBidi"></w:rFonts>`
 
-	var rf RunFonts
+	var rf ctypes.RunFonts
 	err := xml.Unmarshal([]byte(input), &rf)
 	if err != nil {
 		t.Fatalf("Error unmarshaling XML: %v", err)
 	}
 
-	expected := RunFonts{
+	expected := ctypes.RunFonts{
 		Hint:          stypes.FontTypeHintDefault,
 		Ascii:         "Arial",
 		HAnsi:         "Calibri",
@@ -56,7 +58,8 @@ func TestRunFontsUnmarshalXML(t *testing.T) {
 		CSTheme:       stypes.ThemeFontMajorBidi,
 	}
 
-	if rf != expected {
-		t.Errorf("Expected %+v but got %+v", expected, rf)
+	reporter := DiffReporter{}
+	if !cmp.Equal(expected, rf, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

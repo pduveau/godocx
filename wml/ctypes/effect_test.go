@@ -1,27 +1,29 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestEffect_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Effect
+		input    ctypes.Effect
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    Effect{Val: TextEffectPtr(stypes.TextEffectBlinkBackground)},
+			input:    ctypes.Effect{Val: TextEffectPtr(stypes.TextEffectBlinkBackground)},
 			expected: `<w:effect w:val="blinkBackground"></w:effect>`,
 		},
 		{
 			name:     "Without value",
-			input:    Effect{},
+			input:    ctypes.Effect{},
 			expected: `<w:effect></w:effect>`,
 		},
 	}
@@ -50,41 +52,33 @@ func TestEffect_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Effect
+		expected ctypes.Effect
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:effect w:val="blinkBackground"></w:effect>`,
-			expected: Effect{Val: TextEffectPtr(stypes.TextEffectBlinkBackground)},
+			expected: ctypes.Effect{Val: TextEffectPtr(stypes.TextEffectBlinkBackground)},
 		},
 		{
 			name:     "Without value",
 			inputXML: `<w:effect></w:effect>`,
-			expected: Effect{},
+			expected: ctypes.Effect{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Effect
+			var result ctypes.Effect
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if tt.expected.Val != nil {
-				if result.Val == nil {
-					t.Errorf("Expected Value %s but got nil", *tt.expected.Val)
-				} else if *tt.expected.Val != *result.Val {
-					t.Errorf("Expected Value %s but got %s", *tt.expected.Val, *result.Val)
-				}
-			} else {
-				if result.Val != nil {
-					t.Errorf("Expected nil but got %s", *result.Val)
-				}
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
-
 		})
 	}
 }

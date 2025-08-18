@@ -1,38 +1,38 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"fmt"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestLatentStyle_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		latent   LatentStyle
+		latent   ctypes.LatentStyle
 		expected string
 	}{
 		{
 			name: "All attributes set",
-			latent: LatentStyle{
-				DefLockedState:    internal.ToPtr(stypes.OnOffOn),
-				DefUIPriority:     internal.ToPtr(99),
-				DefSemiHidden:     internal.ToPtr(stypes.OnOffOn),
-				DefUnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-				DefQFormat:        internal.ToPtr(stypes.OnOffOn),
-				Count:             internal.ToPtr(3),
-				LsdExceptions: []LsdException{
+			latent: ctypes.LatentStyle{
+				DefLockedState:    stypes.NewOnOff(stypes.OnOffOn),
+				DefUIPriority:     stypes.NewInt(99),
+				DefSemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+				DefUnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+				DefQFormat:        stypes.NewOnOff(stypes.OnOffOn),
+				Count:             stypes.NewInt(3),
+				LsdExceptions: []ctypes.LsdException{
 					{
 						Name:           "Heading1",
-						Locked:         internal.ToPtr(stypes.OnOffOn),
-						UIPriority:     internal.ToPtr(99),
-						SemiHidden:     internal.ToPtr(stypes.OnOffOn),
-						UnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-						QFormat:        internal.ToPtr(stypes.OnOffOn),
+						Locked:         stypes.NewOnOff(stypes.OnOffOn),
+						UIPriority:     stypes.NewInt(99),
+						SemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+						UnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+						QFormat:        stypes.NewOnOff(stypes.OnOffOn),
 					},
 					{
 						Name: "Heading2",
@@ -43,8 +43,8 @@ func TestLatentStyle_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Only required attributes set",
-			latent: LatentStyle{
-				LsdExceptions: []LsdException{
+			latent: ctypes.LatentStyle{
+				LsdExceptions: []ctypes.LsdException{
 					{
 						Name: "Heading1",
 					},
@@ -74,7 +74,7 @@ func TestLatentStyle_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected LatentStyle
+		expected ctypes.LatentStyle
 	}{
 		{
 			name: "All attributes set",
@@ -82,21 +82,21 @@ func TestLatentStyle_UnmarshalXML(t *testing.T) {
 				<w:lsdException w:name="Heading1" w:locked="on" w:uiPriority="99" w:semiHidden="on" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException>
 				<w:lsdException w:name="Heading2"></w:lsdException>
 			</w:latentStyles>`,
-			expected: LatentStyle{
-				DefLockedState:    internal.ToPtr(stypes.OnOffOn),
-				DefUIPriority:     internal.ToPtr(99),
-				DefSemiHidden:     internal.ToPtr(stypes.OnOffOn),
-				DefUnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-				DefQFormat:        internal.ToPtr(stypes.OnOffOn),
-				Count:             internal.ToPtr(3),
-				LsdExceptions: []LsdException{
+			expected: ctypes.LatentStyle{
+				DefLockedState:    stypes.NewOnOff(stypes.OnOffOn),
+				DefUIPriority:     stypes.NewInt(99),
+				DefSemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+				DefUnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+				DefQFormat:        stypes.NewOnOff(stypes.OnOffOn),
+				Count:             stypes.NewInt(3),
+				LsdExceptions: []ctypes.LsdException{
 					{
 						Name:           "Heading1",
-						Locked:         internal.ToPtr(stypes.OnOffOn),
-						UIPriority:     internal.ToPtr(99),
-						SemiHidden:     internal.ToPtr(stypes.OnOffOn),
-						UnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-						QFormat:        internal.ToPtr(stypes.OnOffOn),
+						Locked:         stypes.NewOnOff(stypes.OnOffOn),
+						UIPriority:     stypes.NewInt(99),
+						SemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+						UnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+						QFormat:        stypes.NewOnOff(stypes.OnOffOn),
 					},
 					{
 						Name: "Heading2",
@@ -109,8 +109,8 @@ func TestLatentStyle_UnmarshalXML(t *testing.T) {
 			inputXML: `<w:latentStyles>
 				<w:lsdException w:name="Heading1"></w:lsdException>
 			</w:latentStyles>`,
-			expected: LatentStyle{
-				LsdExceptions: []LsdException{
+			expected: ctypes.LatentStyle{
+				LsdExceptions: []ctypes.LsdException{
 					{
 						Name: "Heading1",
 					},
@@ -121,48 +121,16 @@ func TestLatentStyle_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var latent LatentStyle
+			var latent ctypes.LatentStyle
 			err := xml.Unmarshal([]byte(tt.inputXML), &latent)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if err := compareLatentStyles(latent, tt.expected); err != nil {
-				t.Error(err)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, latent, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-func compareLatentStyles(a, b LatentStyle) error {
-	if err := internal.ComparePtr("DefLockedState", a.DefLockedState, b.DefLockedState); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("DefUIPriority", a.DefUIPriority, b.DefUIPriority); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("DefSemiHidden", a.DefSemiHidden, b.DefSemiHidden); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("DefUnhideWhenUsed", a.DefUnhideWhenUsed, b.DefUnhideWhenUsed); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("DefQFormat", a.DefQFormat, b.DefQFormat); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("Count", a.Count, b.Count); err != nil {
-		return err
-	}
-
-	if len(a.LsdExceptions) != len(b.LsdExceptions) {
-		return fmt.Errorf("LsdExceptions length mismatch, expected %d but got %d", len(b.LsdExceptions), len(a.LsdExceptions))
-	}
-
-	for i := range a.LsdExceptions {
-		if err := compareLsdExFields(a.LsdExceptions[i], b.LsdExceptions[i]); err != nil {
-			return fmt.Errorf("LsdExceptions[%d]: %w", i, err)
-		}
-	}
-
-	return nil
 }

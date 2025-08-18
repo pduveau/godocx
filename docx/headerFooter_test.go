@@ -19,7 +19,7 @@ func TestHeaderFooter_MarshalXML(t *testing.T) {
 			name: "Empty Header",
 			input: HeaderFooter{
 				xmlname:  "w:hdr",
-				Children: []DocumentChild{},
+				children: []DocumentChild{},
 			},
 			expected: []string{
 				`<w:hdr`,
@@ -32,7 +32,7 @@ func TestHeaderFooter_MarshalXML(t *testing.T) {
 			name: "F with Paragraph",
 			input: HeaderFooter{
 				xmlname: "w:ftr",
-				Children: []DocumentChild{
+				children: []DocumentChild{
 					{Para: newTestParagraph("Test Header")},
 				},
 			},
@@ -69,12 +69,12 @@ func TestHeaderFooter_MarshalXML(t *testing.T) {
 }
 
 func TestRootDoc_AddHeader(t *testing.T) {
-	rd := NewRootDoc()
-	rd.Document = &Document{
-		Root: rd,
+	rd := newRootDoc()
+	rd.document = &Document{
+		root: rd,
 		Body: NewBody(rd),
 	}
-	rd.Document.Body.SectPr = nil // Start with no section properties
+	rd.document.Body.SectPr = nil // Start with no section properties
 
 	// Test adding a default header
 	header := rd.AddHeader(stypes.HdrFtrDefault)
@@ -83,7 +83,7 @@ func TestRootDoc_AddHeader(t *testing.T) {
 		t.Fatal("AddHeader returned nil")
 	}
 
-	if header.Root != rd {
+	if header.root != rd {
 		t.Error("Header root reference is incorrect")
 	}
 
@@ -92,22 +92,22 @@ func TestRootDoc_AddHeader(t *testing.T) {
 	}
 
 	// Check that section properties were created
-	if rd.Document.Body.SectPr == nil {
+	if rd.document.Body.SectPr == nil {
 		t.Error("Section properties were not created")
 	}
 
 	// Check that header reference was added
-	if len(rd.Document.Body.SectPr.HeaderReference) == 0 {
+	if len(rd.document.Body.SectPr.HeaderReference) == 0 {
 		t.Error("Header reference was not added to section properties")
 	}
 
-	if rd.Document.Body.SectPr.HeaderReference[0].Type != stypes.HdrFtrDefault {
+	if rd.document.Body.SectPr.HeaderReference[0].Type != stypes.HdrFtrDefault {
 		t.Error("Header reference type is incorrect")
 	}
 }
 
 func TestHeader_AddParagraph(t *testing.T) {
-	rd := NewRootDoc()
+	rd := newRootDoc()
 	header := rd.newHeader("word/header1.xml")
 
 	para := header.AddParagraph("Test Header Text")
@@ -116,17 +116,17 @@ func TestHeader_AddParagraph(t *testing.T) {
 		t.Fatal("AddParagraph returned nil")
 	}
 
-	if len(header.Children) != 1 {
-		t.Errorf("Expected 1 child, got %d", len(header.Children))
+	if len(header.children) != 1 {
+		t.Errorf("Expected 1 child, got %d", len(header.children))
 	}
 
-	if header.Children[0].Para != para {
+	if header.children[0].Para != para {
 		t.Error("Paragraph not properly added to header children")
 	}
 }
 
 func TestHeader_AddEmptyParagraph(t *testing.T) {
-	rd := NewRootDoc()
+	rd := newRootDoc()
 	header := rd.newHeader("word/header1.xml")
 
 	para := header.AddEmptyParagraph()
@@ -135,17 +135,17 @@ func TestHeader_AddEmptyParagraph(t *testing.T) {
 		t.Fatal("AddEmptyParagraph returned nil")
 	}
 
-	if len(header.Children) != 1 {
-		t.Errorf("Expected 1 child, got %d", len(header.Children))
+	if len(header.children) != 1 {
+		t.Errorf("Expected 1 child, got %d", len(header.children))
 	}
 
-	if header.Children[0].Para != para {
+	if header.children[0].Para != para {
 		t.Error("Empty paragraph not properly added to header children")
 	}
 }
 
 func TestRootDoc_SaveHeader(t *testing.T) {
-	rd := NewRootDoc()
+	rd := newRootDoc()
 	header := rd.newHeader("word/header1.xml")
 	header.AddParagraph("Test Header")
 
@@ -155,7 +155,7 @@ func TestRootDoc_SaveHeader(t *testing.T) {
 	}
 
 	// Check that header was saved to FileMap
-	value, ok := rd.FileMap.Load("word/header1.xml")
+	value, ok := rd.fileMap.Load("word/header1.xml")
 	if !ok {
 		t.Error("Header was not saved to FileMap")
 	}

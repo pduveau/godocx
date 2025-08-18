@@ -37,3 +37,7 @@ func (d *DropCap) UnmarshalXMLAttr(attr xml.Attr) error {
 	*d = val
 	return nil
 }
+
+func NewDropCap(v DropCap) *DropCap {
+	return &v
+}

@@ -5,6 +5,11 @@ import (
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
+type styles struct {
+	ct       *ctypes.Styles
+	filename string
+}
+
 // GetStyleByID retrieves a style from the document styles collection based on the given style ID and type.
 //
 // Parameters:
@@ -17,11 +22,11 @@ import (
 // This method searches through the document's style list to find a style with the specified ID and type.
 // If no matching style is found or if the document styles collection is nil, it returns nil.
 func (rd *RootDoc) GetStyleByID(styleID string, styleType stypes.StyleType) *ctypes.Style {
-	if rd.DocStyles == nil {
+	if rd.styles.ct == nil {
 		return nil
 	}
 
-	for _, style := range rd.DocStyles.StyleList {
+	for _, style := range rd.styles.ct.StyleList {
 		if style.ID == nil || style.Type == nil {
 			continue
 		}
@@ -51,15 +56,38 @@ func (d *RootDoc) AddOrReplaceStyle(style ctypes.Style) error {
 	if *style.ID == "" {
 		return &ErrorInvalidStyleDefinition{}
 	}
-	for i, t := range d.DocStyles.StyleList {
+	for i, t := range d.styles.ct.StyleList {
 		if t.ID == style.ID {
 			if t.Type == style.Type {
-				d.DocStyles.StyleList[i] = style
+				d.styles.ct.StyleList[i] = style
 				return nil
 			}
 			return &ErrorDifferentTypeStyleAlreadyExists{}
 		}
 	}
-	d.DocStyles.StyleList = append(d.DocStyles.StyleList, style)
+	d.styles.ct.StyleList = append(d.styles.ct.StyleList, style)
 	return nil
+}
+
+func NewStyleParagraph(id, name string) *ctypes.Style {
+	return &ctypes.Style{
+		Type:        stypes.NewStyleType(stypes.StyleTypeParagraph),
+		CustomStyle: stypes.NewOnOff(stypes.OnOffOne),
+		ID:          stypes.NewString(id),
+		Name:        ctypes.NewCTString(name),
+		QFormat:     &ctypes.OnOff{},
+		ParaProp:    &ctypes.ParagraphProp{},
+	}
+}
+
+func NewStyleTable(id, name string) *ctypes.Style {
+	return &ctypes.Style{
+		Type:        stypes.NewStyleType(stypes.StyleTypeTable),
+		CustomStyle: stypes.NewOnOff(stypes.OnOffOne),
+		ID:          stypes.NewString(id),
+		Name:        ctypes.NewCTString(name),
+		BasedOn:     ctypes.NewCTString("TableauNormal"),
+		UIPriority:  ctypes.NewDecimalNum(99),
+		ParaProp:    &ctypes.ParagraphProp{},
+	}
 }

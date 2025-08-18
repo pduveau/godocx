@@ -8,9 +8,14 @@ import (
 	"github.com/pduveau/godocx/common/constants"
 )
 
+type decodeDcTerms struct {
+	Text string `xml:",chardata"`
+	Type string `xml:"xsi:type,attr"`
+}
+
 // CoreProperties represents the core properties of a document, such as title, creator, and version.
 // It is used to store metadata information about the document.
-type CoreProperties struct {
+type coreProperties struct {
 	Category       string
 	ContentStatus  string
 	Created        string
@@ -25,6 +30,7 @@ type CoreProperties struct {
 	Title          string
 	Language       string
 	Version        string
+	filename       string
 }
 
 // sourceCoreProps is an intermediate structure used for decoding XML data related to core properties.
@@ -149,14 +155,14 @@ func xmlNewDecoder(rdr io.Reader) (ret *xml.Decoder) {
 // Returns:
 //   - cp: The CoreProperties instance containing the decoded core properties.
 //   - err: An error, if any occurred during the decoding process.
-func LoadDocProps(fileBytes []byte) (cp *CoreProperties, err error) {
+func (rd *RootDoc) LoadDocProps(filename string, fileBytes []byte) (cp *coreProperties, err error) {
 	core := new(sourceCoreProps)
 
 	if err = xmlNewDecoder(bytes.NewReader(constants.TranslateNamespace(fileBytes))).
 		Decode(core); err != nil && err != io.EOF {
 		return
 	}
-	cp, err = &CoreProperties{
+	cp, err = &coreProperties{
 		Category:       core.Category,
 		ContentStatus:  core.ContentStatus,
 		Creator:        core.Creator,
@@ -169,6 +175,7 @@ func LoadDocProps(fileBytes []byte) (cp *CoreProperties, err error) {
 		Title:          core.Title,
 		Language:       core.Language,
 		Version:        core.Version,
+		filename:       filename,
 	}, nil
 	if core.Created != nil {
 		cp.Created = core.Created.Text

@@ -16,8 +16,8 @@ func main() {
 	}
 
 	// Add document content
-	doc.AddParagraph("This is the main document content.")
-	doc.AddParagraph("Headers and footers will appear on every page.")
+	doc.AddParagraphText("This is the main document content.")
+	doc.AddParagraphText("Headers and footers will appear on every page.")
 
 	// Add a default header (no manual save needed!)
 	header := doc.AddHeader(stypes.HdrFtrDefault)

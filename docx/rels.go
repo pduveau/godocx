@@ -17,7 +17,7 @@ type Relationship struct {
 // Relationships represents a collection of relationships in an OOXML document.
 // It includes the relative path, XML namespace, and a slice of Relationship instances.
 type Relationships struct {
-	RelativePath  string          `xml:"-"`
+	filename      string
 	XMLName       xml.Name        `xml:"Relationships"`
 	Xmlns         string          `xml:"xmlns,attr"`
 	Relationships []*Relationship `xml:"Relationship"`

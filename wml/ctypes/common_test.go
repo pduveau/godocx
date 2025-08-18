@@ -1,4 +1,4 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
@@ -6,23 +6,25 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCTString_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    CTString
+		input    ctypes.CTString
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    CTString{Val: "example"},
+			input:    ctypes.CTString{Val: "example"},
 			expected: `<w:rStyle w:val="example"></w:rStyle>`,
 		},
 		{
 			name:     "Empty value",
-			input:    CTString{Val: ""},
+			input:    ctypes.CTString{Val: ""},
 			expected: `<w:rStyle w:val=""></w:rStyle>`,
 		},
 	}
@@ -52,23 +54,23 @@ func TestCTString_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected CTString
+		expected ctypes.CTString
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:rStyle w:val="example"></w:rStyle>`,
-			expected: CTString{Val: "example"},
+			expected: ctypes.CTString{Val: "example"},
 		},
 		{
 			name:     "Empty value",
 			inputXML: `<w:rStyle w:val=""></w:rStyle>`,
-			expected: CTString{Val: ""},
+			expected: ctypes.CTString{Val: ""},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result CTString
+			var result ctypes.CTString
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -82,22 +84,22 @@ func TestCTString_UnmarshalXML(t *testing.T) {
 	}
 }
 
-// !--- Tests of CTString ends here ---!
+// !--- Tests of ctypes.CTString ends here ---!
 
 func TestDecimalNum_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    DecimalNum
+		input    ctypes.DecimalNum
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    DecimalNum{Val: 10},
+			input:    ctypes.DecimalNum{Val: 10},
 			expected: `<w:outlineLvl w:val="10"></w:outlineLvl>`,
 		},
 		{
 			name:     "Empty value",
-			input:    DecimalNum{Val: -1},
+			input:    ctypes.DecimalNum{Val: -1},
 			expected: `<w:outlineLvl w:val="-1"></w:outlineLvl>`,
 		},
 	}
@@ -127,23 +129,23 @@ func TestDecimalNum_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected DecimalNum
+		expected ctypes.DecimalNum
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:outlineLvl w:val="00122"></w:outlineLvl>`,
-			expected: DecimalNum{Val: 122},
+			expected: ctypes.DecimalNum{Val: 122},
 		},
 		{
 			name:     "Empty value",
 			inputXML: `<w:outlineLvl w:val="+3"></w:outlineLvl>`,
-			expected: DecimalNum{Val: 3},
+			expected: ctypes.DecimalNum{Val: 3},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result DecimalNum
+			var result ctypes.DecimalNum
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -157,24 +159,24 @@ func TestDecimalNum_UnmarshalXML(t *testing.T) {
 	}
 }
 
-// !--- Tests of DecimalNum ends here ---!
+// !--- Tests of ctypes.DecimalNum ends here ---!
 
 // !--- Tests of Uint64 starts here ---!
 
 func TestUint64Elem_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Uint64Elem
+		input    ctypes.Uint64Elem
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    Uint64Elem{Val: 10},
+			input:    ctypes.Uint64Elem{Val: 10},
 			expected: `<w:kern w:val="10"></w:kern>`,
 		},
 		{
 			name:     "Empty value",
-			input:    Uint64Elem{Val: 18446744073709551615},
+			input:    ctypes.Uint64Elem{Val: 18446744073709551615},
 			expected: `<w:kern w:val="18446744073709551615"></w:kern>`,
 		},
 	}
@@ -204,18 +206,18 @@ func TestUint64Elem_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Uint64Elem
+		expected ctypes.Uint64Elem
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:kern w:val="00122"></w:kern>`,
-			expected: Uint64Elem{Val: 122},
+			expected: ctypes.Uint64Elem{Val: 122},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Uint64Elem
+			var result ctypes.Uint64Elem
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -243,7 +245,7 @@ func TestGenSingleStrVal_MarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gen := NewGenSingleStrVal(tt.val)
+			gen := ctypes.NewGenSingleStrVal(tt.val)
 
 			var buf bytes.Buffer
 			enc := xml.NewEncoder(&buf)
@@ -271,7 +273,7 @@ func TestGenSingleStrVal_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var gen GenSingleStrVal[string]
+			var gen ctypes.GenSingleStrVal[string]
 
 			err := xml.Unmarshal([]byte(tt.xml), &gen)
 			if err != nil {
@@ -291,12 +293,12 @@ func TestGenSingleStrVal_UnmarshalXML(t *testing.T) {
 func TestEmpty_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Empty
+		input    ctypes.Empty
 		expected string
 	}{
 		{
 			name:     "Empty element",
-			input:    Empty{},
+			input:    ctypes.Empty{},
 			expected: `<w:tab></w:tab>`,
 		},
 	}
@@ -334,7 +336,7 @@ func TestEmpty_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Empty
+			var result ctypes.Empty
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -344,22 +346,22 @@ func TestEmpty_UnmarshalXML(t *testing.T) {
 	}
 }
 
-// !--- Tests of Empty ends here ---!
+// !--- Tests of ctypes.Empty ends here ---!
 
 func TestMarkup_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Markup
+		input    ctypes.Markup
 		expected string
 	}{
 		{
 			name:     "With ID",
-			input:    Markup{ID: 42},
+			input:    ctypes.Markup{ID: 42},
 			expected: `<Markup w:id="42"></Markup>`,
 		},
 		{
 			name:     "Zero ID",
-			input:    Markup{ID: 0},
+			input:    ctypes.Markup{ID: 0},
 			expected: `<Markup w:id="0"></Markup>`,
 		},
 	}
@@ -388,23 +390,23 @@ func TestMarkup_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Markup
+		expected ctypes.Markup
 	}{
 		{
 			name:     "With ID",
 			inputXML: `<Markup w:id="42"></Markup>`,
-			expected: Markup{ID: 42},
+			expected: ctypes.Markup{ID: 42},
 		},
 		{
 			name:     "Zero ID",
 			inputXML: `<Markup w:id="0"></Markup>`,
-			expected: Markup{ID: 0},
+			expected: ctypes.Markup{ID: 0},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Markup
+			var result ctypes.Markup
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
@@ -424,22 +426,22 @@ func TestMarkup_UnmarshalXML(t *testing.T) {
 func TestMarshalXML(t *testing.T) {
 	tests := []struct {
 		name        string
-		instance    GenOptStrVal[string]
+		instance    ctypes.GenOptStrVal[string]
 		expectedXML string
 	}{
 		{
 			name:        "WithValue",
-			instance:    GenOptStrVal[string]{Val: internal.ToPtr("test")},
+			instance:    ctypes.GenOptStrVal[string]{Val: stypes.NewString("test")},
 			expectedXML: `<element w:val="test"></element>`,
 		},
 		{
 			name:        "WithNilValue",
-			instance:    GenOptStrVal[string]{Val: nil},
+			instance:    ctypes.GenOptStrVal[string]{Val: nil},
 			expectedXML: `<element></element>`,
 		},
 		{
 			name:        "EmptyValue",
-			instance:    GenOptStrVal[string]{Val: internal.ToPtr("")},
+			instance:    ctypes.GenOptStrVal[string]{Val: stypes.NewString("")},
 			expectedXML: `<element w:val=""></element>`,
 		},
 	}
@@ -457,13 +459,13 @@ func TestMarshalXML(t *testing.T) {
 			}
 
 			// Convert expected and actual values to pointers for comparison
-			expectedPtr := internal.ToPtr(tt.expectedXML)
-			actualPtr := internal.ToPtr(buf.String())
+			expectedPtr := stypes.NewString(tt.expectedXML)
+			actualPtr := stypes.NewString(buf.String())
 
-			// Compare using ComparePtr function
-			err = internal.ComparePtr("XML Output", expectedPtr, actualPtr)
-			if err != nil {
-				t.Errorf("Comparison error: %v", err)
+			// Compare
+			reporter := DiffReporter{}
+			if !cmp.Equal(expectedPtr, actualPtr, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
@@ -473,27 +475,27 @@ func TestUnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name           string
 		xmlString      string
-		expectedStruct GenOptStrVal[string]
+		expectedStruct ctypes.GenOptStrVal[string]
 	}{
 		{
 			name:      "WithValAttribute",
 			xmlString: `<element w:val="test"></element>`,
-			expectedStruct: GenOptStrVal[string]{
-				Val: internal.ToPtr("test"),
+			expectedStruct: ctypes.GenOptStrVal[string]{
+				Val: stypes.NewString("test"),
 			},
 		},
 		{
 			name:      "WithoutValAttribute",
 			xmlString: `<element></element>`,
-			expectedStruct: GenOptStrVal[string]{
+			expectedStruct: ctypes.GenOptStrVal[string]{
 				Val: nil,
 			},
 		},
 		{
 			name:      "EmptyValAttribute",
 			xmlString: `<element w:val=""></element>`,
-			expectedStruct: GenOptStrVal[string]{
-				Val: internal.ToPtr(""),
+			expectedStruct: ctypes.GenOptStrVal[string]{
+				Val: stypes.NewString(""),
 			},
 		},
 	}
@@ -503,8 +505,8 @@ func TestUnmarshalXML(t *testing.T) {
 			// Create a new XML decoder for the test XML string
 			decoder := xml.NewDecoder(strings.NewReader(tt.xmlString))
 
-			// Create an empty instance of GenOptStrVal to store the decoded result
-			var result GenOptStrVal[string]
+			// Create an empty instance of ctypes.GenOptStrVal to store the decoded result
+			var result ctypes.GenOptStrVal[string]
 
 			// Decode XML into result
 			err := decoder.Decode(&result)
@@ -513,10 +515,10 @@ func TestUnmarshalXML(t *testing.T) {
 				return
 			}
 
-			// Compare the decoded result with the expectedStruct using ComparePtr
-			err = internal.ComparePtr("Val", tt.expectedStruct.Val, result.Val)
-			if err != nil {
-				t.Errorf("Comparison error: %v", err)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expectedStruct.Val, result.Val, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

@@ -5,7 +5,6 @@ import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -24,7 +23,7 @@ func TestCell_MarshalXML(t *testing.T) {
 			name: "Cell with Property and Paragraph Content",
 			input: Cell{
 				Property: &CellProperty{
-					NoWrap: &OnOff{Val: internal.ToPtr(stypes.OnOffTrue)},
+					NoWrap: &OnOff{Val: stypes.NewOnOff(stypes.OnOffTrue)},
 				},
 				Contents: []TCBlockContent{
 					{

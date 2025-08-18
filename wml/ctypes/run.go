@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 
 	"github.com/pduveau/godocx/dml"
-	"github.com/pduveau/godocx/internal"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -158,11 +157,14 @@ func (r *Run) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) {
 	for _, attr := range start.Attr {
 		switch attr.Name.Local {
 		case "rsidRPr":
-			r.RsidRPr = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			r.RsidRPr = &a
 		case "rsidR":
-			r.RsidR = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			r.RsidR = &a
 		case "rsidDel":
-			r.RsidDel = internal.ToPtr(stypes.LongHexNum(attr.Value))
+			a, _ := stypes.LongHexNumFromStr(attr.Value)
+			r.RsidDel = &a
 		}
 	}
 

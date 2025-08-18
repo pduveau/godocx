@@ -18,8 +18,8 @@ var headerFooterAttrs = map[string]string{
 // Header represents a document header with its content and properties
 type HeaderFooter struct {
 	xmlname  string
-	Root     *RootDoc
-	Children []DocumentChild
+	root     *RootDoc
+	children []DocumentChild
 	//rID      int
 	filename string
 }
@@ -28,7 +28,7 @@ type HeaderFooter struct {
 func (root *RootDoc) newHeader(filename string) *HeaderFooter {
 	return &HeaderFooter{
 		xmlname:  "w:hdr",
-		Root:     root,
+		root:     root,
 		filename: filename,
 	}
 }
@@ -37,36 +37,36 @@ func (root *RootDoc) newHeader(filename string) *HeaderFooter {
 func (root *RootDoc) newFooter(filename string) *HeaderFooter {
 	return &HeaderFooter{
 		xmlname:  "w:ftr",
-		Root:     root,
+		root:     root,
 		filename: filename,
 	}
 }
 
 // AddParagraph adds a paragraph to the header/footer
 func (h *HeaderFooter) AddParagraph(text string) *Paragraph {
-	p := newParagraph(h.Root)
+	p := newParagraph(h.root)
 	p.AddText(text)
-	h.Children = append(h.Children, DocumentChild{Para: p})
+	h.children = append(h.children, DocumentChild{Para: p})
 	return p
 }
 
 // AddEmptyParagraph adds an empty paragraph to the header/footer
 func (h *HeaderFooter) AddEmptyParagraph() *Paragraph {
-	p := newParagraph(h.Root)
-	h.Children = append(h.Children, DocumentChild{Para: p})
+	p := newParagraph(h.root)
+	h.children = append(h.children, DocumentChild{Para: p})
 	return p
 }
 
 // AddEmptyParagraph adds a table to the header/footer
 func (h *HeaderFooter) AddTable() *Table {
-	t := NewTable(h.Root)
-	h.Children = append(h.Children, DocumentChild{Table: t})
+	t := NewTable(h.root)
+	h.children = append(h.children, DocumentChild{Table: t})
 	return t
 }
 
 // Update saves the current header content to the document's FileMap
 func (h *HeaderFooter) Update() error {
-	return h.Root.SaveHeader(h)
+	return h.root.SaveHeader(h)
 }
 
 // MarshalXML implements the xml.Marshaler interface for the Header type
@@ -83,7 +83,7 @@ func (h *HeaderFooter) MarshalXML(e *xml.Encoder, start xml.StartElement) error 
 		return err
 	}
 
-	for _, child := range h.Children {
+	for _, child := range h.children {
 		if child.Para != nil {
 			if err = child.Para.ct.MarshalXML(e, xml.StartElement{}); err != nil {
 				return err
@@ -113,20 +113,20 @@ loop:
 			switch elem.Name.Local {
 			case "p":
 				ar := DocumentChild{
-					Para: &Paragraph{root: dr.Root},
+					Para: &Paragraph{root: dr.root},
 				}
 				if err = d.DecodeElement(ar.Para, &elem); err != nil {
 					return err
 				}
-				dr.Children = append(dr.Children, ar)
+				dr.children = append(dr.children, ar)
 			case "tbl":
 				ar := DocumentChild{
-					Table: &Table{root: dr.Root},
+					Table: &Table{root: dr.root},
 				}
 				if err = d.DecodeElement(ar.Table, &elem); err != nil {
 					return err
 				}
-				dr.Children = append(dr.Children, ar)
+				dr.children = append(dr.children, ar)
 			default:
 				if err = d.Skip(); err != nil {
 					return err
@@ -150,21 +150,21 @@ func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *HeaderFooter {
 	header := rd.newHeader(filename)
 
 	// Add relationship to document
-	rID := rd.Document.addRelation(constants.SourceRelationshipHeader, "header"+strconv.Itoa(headerCount)+".xml")
+	rID := rd.document.addRelation(constants.SourceRelationshipHeader, "header"+strconv.Itoa(headerCount)+".xml")
 
 	// Add content type override
 	contentType := "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"
-	rd.ContentType.AddOverride("/"+filename, contentType)
+	rd.contentType.AddOverride("/"+filename, contentType)
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.Document.Body.SectPr.HeaderReference = append(rd.Document.Body.SectPr.HeaderReference, ctypes.HeaderReference{
+	rd.document.Body.SectPr.HeaderReference = append(rd.document.Body.SectPr.HeaderReference, ctypes.HeaderReference{
 		Type: hdrType,
 		ID:   rID,
 	})
 
 	// Store header for automatic serialization
-	rd.HeadersFooters = append(rd.HeadersFooters, header)
+	rd.headersFooters = append(rd.headersFooters, header)
 
 	return header
 }
@@ -179,21 +179,21 @@ func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *HeaderFooter {
 	footer := rd.newFooter(filename)
 
 	// Add relationship to document
-	rID := rd.Document.addRelation(constants.SourceRelationshipFooter, "footer"+strconv.Itoa(footerCount)+".xml")
+	rID := rd.document.addRelation(constants.SourceRelationshipFooter, "footer"+strconv.Itoa(footerCount)+".xml")
 
 	// Add content type override
 	contentType := "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"
-	rd.ContentType.AddOverride("/"+filename, contentType)
+	rd.contentType.AddOverride("/"+filename, contentType)
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.Document.Body.SectPr.FooterReference = append(rd.Document.Body.SectPr.FooterReference, ctypes.FooterReference{
+	rd.document.Body.SectPr.FooterReference = append(rd.document.Body.SectPr.FooterReference, ctypes.FooterReference{
 		Type: ftrType,
 		ID:   rID,
 	})
 
 	// Store footer for automatic serialization
-	rd.HeadersFooters = append(rd.HeadersFooters, footer)
+	rd.headersFooters = append(rd.headersFooters, footer)
 
 	return footer
 }
@@ -201,7 +201,7 @@ func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *HeaderFooter {
 // getHeaderCount returns the current number of headers in the document
 func (rd *RootDoc) getHeaderCount() int {
 	count := 0
-	rd.FileMap.Range(func(key, value interface{}) bool {
+	rd.fileMap.Range(func(key, value interface{}) bool {
 		keyStr, ok := key.(string)
 		if ok && len(keyStr) > 11 && keyStr[:11] == "word/header" {
 			count++
@@ -214,7 +214,7 @@ func (rd *RootDoc) getHeaderCount() int {
 // getFooterCount returns the current number of footers in the document
 func (rd *RootDoc) getFooterCount() int {
 	count := 0
-	rd.FileMap.Range(func(key, value interface{}) bool {
+	rd.fileMap.Range(func(key, value interface{}) bool {
 		keyStr, ok := key.(string)
 		if ok && len(keyStr) > 11 && keyStr[:11] == "word/footer" {
 			count++
@@ -226,8 +226,8 @@ func (rd *RootDoc) getFooterCount() int {
 
 // ensureSectionProperties ensures the document has section properties
 func (rd *RootDoc) ensureSectionProperties() {
-	if rd.Document.Body.SectPr == nil {
-		rd.Document.Body.SectPr = ctypes.NewSectionProper()
+	if rd.document.Body.SectPr == nil {
+		rd.document.Body.SectPr = ctypes.NewSectionProper()
 	}
 }
 
@@ -240,7 +240,7 @@ func (rd *RootDoc) SaveHeader(headerfooter *HeaderFooter) error {
 
 	// Add XML header
 	fullXML := append(constants.XMLHeader, xmlData...)
-	rd.FileMap.Store(headerfooter.filename, fullXML)
+	rd.fileMap.Store(headerfooter.filename, fullXML)
 
 	return nil
 }

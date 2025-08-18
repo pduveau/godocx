@@ -1,27 +1,29 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestPageNumbering_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    PageNumbering
+		input    ctypes.PageNumbering
 		expected string
 	}{
 		{
 			name:     "With format",
-			input:    PageNumbering{Format: stypes.NumFmtDecimal},
+			input:    ctypes.PageNumbering{Format: stypes.NumFmtDecimal},
 			expected: `<w:pgNumType w:fmt="decimal"></w:pgNumType>`,
 		},
 		{
 			name:     "Without format",
-			input:    PageNumbering{},
+			input:    ctypes.PageNumbering{},
 			expected: `<w:pgNumType></w:pgNumType>`,
 		},
 	}
@@ -50,31 +52,32 @@ func TestPageNumbering_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected PageNumbering
+		expected ctypes.PageNumbering
 	}{
 		{
 			name:     "With format",
 			inputXML: `<w:pgNumType w:fmt="decimal"></w:pgNumType>`,
-			expected: PageNumbering{Format: stypes.NumFmtDecimal},
+			expected: ctypes.PageNumbering{Format: stypes.NumFmtDecimal},
 		},
 		{
 			name:     "Without format",
 			inputXML: `<w:pgNumType></w:pgNumType>`,
-			expected: PageNumbering{},
+			expected: ctypes.PageNumbering{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result PageNumbering
+			var result ctypes.PageNumbering
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error during unmarshaling: %v", err)
 			}
 
-			if result.Format != tt.expected.Format {
-				t.Errorf("Expected Format %s but got %s", tt.expected.Format, result.Format)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

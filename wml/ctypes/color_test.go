@@ -1,20 +1,22 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestColor(t *testing.T) {
-	testColor := NewColor("FF0000")
+	testColor := ctypes.NewColor("FF0000")
 
 	xmlData, err := xml.Marshal(testColor)
 	if err != nil {
 		t.Fatalf("Error marshaling Color to XML: %v", err)
 	}
 
-	var unmarshaledColor Color
+	var unmarshaledColor ctypes.Color
 	err = xml.Unmarshal(xmlData, &unmarshaledColor)
 	if err != nil {
 		t.Fatalf("Error unmarshaling XML to Color: %v", err)

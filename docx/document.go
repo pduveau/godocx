@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 	"regexp"
 
-	"github.com/pduveau/godocx/internal"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -88,16 +87,16 @@ var docAttrsOrder = []string{
 // This element specifies the contents of a main document part in a WordprocessingML document.
 type Document struct {
 	// Reference to the RootDoc
-	Root *RootDoc
+	root *RootDoc
 
 	// Elements
 	Background *Background
 	Body       *Body
 
 	// Non elements - helper fields
-	DocRels      Relationships // DocRels represents relationships specific to the document.
-	RID          int
-	relativePath string
+	docRels  Relationships // DocRels represents relationships specific to the document.
+	RID      int
+	filename string
 }
 
 // IncRelationID increments the relation ID of the document and returns the new ID.
@@ -155,7 +154,7 @@ func (d *Document) UnmarshalXML(decoder *xml.Decoder, start xml.StartElement) (e
 		case xml.StartElement:
 			switch elem.Name.Local {
 			case "body":
-				body := NewBody(d.Root)
+				body := NewBody(d.root)
 				if err := decoder.DecodeElement(body, &elem); err != nil {
 					return err
 				}
@@ -188,8 +187,9 @@ func (d *Document) UnmarshalXML(decoder *xml.Decoder, start xml.StartElement) (e
 //	document := godocx.NewDocument()
 //	para := document.AddPageBreak()
 func (rd *RootDoc) AddPageBreak() *Paragraph {
-	p := rd.AddEmptyParagraph()
-	p.AddRun().AddBreak(internal.ToPtr(stypes.BreakTypePage))
+	p := rd.AddParagraph()
+	b := stypes.BreakTypePage
+	p.AddRun().AddBreak(&b)
 
 	return p
 }
@@ -210,7 +210,7 @@ func (rd *RootDoc) AddPageBreak() *Paragraph {
 //  }
 
 func (rd *RootDoc) FindParagraphIndex(filter *regexp.Regexp) (int, []string) {
-	for i, item := range rd.Document.Body.Children {
+	for i, item := range rd.document.Body.Children {
 		if item.Para != nil {
 			ok, sub := item.Para.ct.Match(filter)
 			if ok {
@@ -258,18 +258,18 @@ func (rd *RootDoc) InsertAt(position int, fragment *DocumentFragment) int {
 			fragment._children[0].Table.root = rd
 		}
 	}
-	if position < 0 || position >= len(rd.Document.Body.Children) {
-		rd.Document.Body.Children = append(rd.Document.Body.Children, fragment._children...)
-		return len(rd.Document.Body.Children)
+	if position < 0 || position >= len(rd.document.Body.Children) {
+		rd.document.Body.Children = append(rd.document.Body.Children, fragment._children...)
+		return len(rd.document.Body.Children)
 	}
-	var start []DocumentChild = make([]DocumentChild, position, len(rd.Document.Body.Children)+len(fragment._children))
+	var start []DocumentChild = make([]DocumentChild, position, len(rd.document.Body.Children)+len(fragment._children))
 
 	if position > 0 {
-		copy(start, rd.Document.Body.Children[:position])
+		copy(start, rd.document.Body.Children[:position])
 	}
 	start = append(start, fragment._children...)
 	l := len(start)
-	rd.Document.Body.Children = append(start, rd.Document.Body.Children[position:]...)
+	rd.document.Body.Children = append(start, rd.document.Body.Children[position:]...)
 	return l
 }
 
@@ -288,23 +288,23 @@ func (rd *RootDoc) ReplaceAt(position, length int, fragment *DocumentFragment) i
 			fragment._children[0].Table.root = rd
 		}
 	}
-	if position < 0 || position >= len(rd.Document.Body.Children) {
-		rd.Document.Body.Children = append(rd.Document.Body.Children, fragment._children...)
-		return len(rd.Document.Body.Children)
+	if position < 0 || position >= len(rd.document.Body.Children) {
+		rd.document.Body.Children = append(rd.document.Body.Children, fragment._children...)
+		return len(rd.document.Body.Children)
 	}
 
-	var start []DocumentChild = make([]DocumentChild, position, len(rd.Document.Body.Children)+len(fragment._children))
+	var start []DocumentChild = make([]DocumentChild, position, len(rd.document.Body.Children)+len(fragment._children))
 
 	if position > 0 {
-		copy(start, rd.Document.Body.Children[:position])
+		copy(start, rd.document.Body.Children[:position])
 	}
 	start = append(start, fragment._children...)
 	l := len(start)
 
-	if position+length < len(rd.Document.Body.Children) {
-		rd.Document.Body.Children = append(start, rd.Document.Body.Children[(position+length):]...)
+	if position+length < len(rd.document.Body.Children) {
+		rd.document.Body.Children = append(start, rd.document.Body.Children[(position+length):]...)
 	} else {
-		rd.Document.Body.Children = start
+		rd.document.Body.Children = start
 	}
 	return l
 }

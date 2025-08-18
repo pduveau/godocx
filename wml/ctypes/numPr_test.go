@@ -1,32 +1,34 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestNumProp_MarshalXML(t *testing.T) {
 	date := "2023-06-18T12:34:56Z"
 	tests := []struct {
 		name     string
-		input    NumProp
+		input    ctypes.NumProp
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: NumProp{
-				ILvl:  &DecimalNum{Val: 1},
-				NumID: &DecimalNum{Val: 42},
-				NumChange: &TrackChangeNum{
+			input: ctypes.NumProp{
+				ILvl:  &ctypes.DecimalNum{Val: 1},
+				NumID: &ctypes.DecimalNum{Val: 42},
+				NumChange: &ctypes.TrackChangeNum{
 					ID:       123,
 					Author:   "John Doe",
 					Date:     &date,
-					Original: internal.ToPtr("original"),
+					Original: stypes.NewString("original"),
 				},
-				Ins: &TrackChange{
+				Ins: &ctypes.TrackChange{
 					ID:     124,
 					Author: "Jane Doe",
 					Date:   &date,
@@ -36,9 +38,9 @@ func TestNumProp_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Without optional attributes",
-			input: NumProp{
-				ILvl:  &DecimalNum{Val: 1},
-				NumID: &DecimalNum{Val: 42},
+			input: ctypes.NumProp{
+				ILvl:  &ctypes.DecimalNum{Val: 1},
+				NumID: &ctypes.DecimalNum{Val: 42},
 			},
 			expected: `<w:numPr><w:ilvl w:val="1"></w:ilvl><w:numId w:val="42"></w:numId></w:numPr>`,
 		},
@@ -69,7 +71,7 @@ func TestNumProp_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected NumProp
+		expected ctypes.NumProp
 	}{
 		{
 			name: "All fields present",
@@ -79,18 +81,18 @@ func TestNumProp_UnmarshalXML(t *testing.T) {
 				<w:numberingChange w:id="1" w:author="author" w:date="2024-06-19T12:00:00Z"/>
 				<w:ins w:id="2" w:author="author" w:date="2024-06-19T12:00:00Z"/>
 			</w:numPr>`,
-			expected: NumProp{
-				ILvl:  &DecimalNum{Val: 2},
-				NumID: &DecimalNum{Val: 5},
-				NumChange: &TrackChangeNum{
+			expected: ctypes.NumProp{
+				ILvl:  &ctypes.DecimalNum{Val: 2},
+				NumID: &ctypes.DecimalNum{Val: 5},
+				NumChange: &ctypes.TrackChangeNum{
 					ID:     1,
 					Author: "author",
-					Date:   internal.ToPtr("2024-06-19T12:00:00Z"),
+					Date:   stypes.NewString("2024-06-19T12:00:00Z"),
 				},
-				Ins: &TrackChange{
+				Ins: &ctypes.TrackChange{
 					ID:     2,
 					Author: "author",
-					Date:   internal.ToPtr("2024-06-19T12:00:00Z"),
+					Date:   stypes.NewString("2024-06-19T12:00:00Z"),
 				},
 			},
 		},
@@ -99,76 +101,29 @@ func TestNumProp_UnmarshalXML(t *testing.T) {
 			inputXML: `<w:numPr>
 				<w:ilvl w:val="1"/>
 			</w:numPr>`,
-			expected: NumProp{
-				ILvl: &DecimalNum{Val: 1},
+			expected: ctypes.NumProp{
+				ILvl: &ctypes.DecimalNum{Val: 1},
 			},
 		},
 		{
 			name:     "Empty struct",
 			inputXML: `<w:numPr></w:numPr>`,
-			expected: NumProp{},
+			expected: ctypes.NumProp{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result NumProp
+			var result ctypes.NumProp
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Validate ILvl field
-			if tt.expected.ILvl != nil {
-				if result.ILvl == nil {
-					t.Errorf("Expected ILvl %d but got nil", tt.expected.ILvl.Val)
-				} else if *result.ILvl != *tt.expected.ILvl {
-					t.Errorf("Expected ILvl %d but got %d", tt.expected.ILvl.Val, result.ILvl.Val)
-				}
-			} else if result.ILvl != nil {
-				t.Errorf("Expected ILvl nil but got %d", result.ILvl.Val)
-			}
-
-			// Validate NumID field
-			if tt.expected.NumID != nil {
-				if result.NumID == nil {
-					t.Errorf("Expected NumID %d but got nil", tt.expected.NumID.Val)
-				} else if *result.NumID != *tt.expected.NumID {
-					t.Errorf("Expected NumID %d but got %d", tt.expected.NumID.Val, result.NumID.Val)
-				}
-			} else if result.NumID != nil {
-				t.Errorf("Expected NumID nil but got %d", result.NumID.Val)
-			}
-
-			// Validate NumChange field
-			if tt.expected.NumChange != nil {
-				if result.NumChange == nil {
-					t.Errorf("Expected NumChange but got nil")
-				} else if !compareTrackChangeNum(*tt.expected.NumChange, *result.NumChange) {
-					t.Errorf("Expected NumChange %+v but got %+v", *tt.expected.NumChange, *result.NumChange)
-				}
-			} else if result.NumChange != nil {
-				t.Errorf("Expected NumChange nil but got %+v", *result.NumChange)
-			}
-
-			// Validate Ins field
-			if tt.expected.Ins != nil {
-				if result.Ins == nil {
-					t.Errorf("Expected Ins but got nil")
-				} else if !compareTrackChange(*tt.expected.Ins, *result.Ins) {
-					t.Errorf("Expected Ins %+v but got %+v", *tt.expected.Ins, *result.Ins)
-				}
-			} else if result.Ins != nil {
-				t.Errorf("Expected Ins nil but got %+v", *result.Ins)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-func compareTrackChangeNum(a, b TrackChangeNum) bool {
-	return a.ID == b.ID && a.Author == b.Author && *a.Date == *b.Date
-}
-
-func compareTrackChange(a, b TrackChange) bool {
-	return a.ID == b.ID && a.Author == b.Author && *a.Date == *b.Date
 }

@@ -35,7 +35,7 @@ func (rd *RootDoc) AddPicture(path string, width units.Inch, height units.Inch) 
 	bodyElem := DocumentChild{
 		Para: p,
 	}
-	rd.Document.Body.Children = append(rd.Document.Body.Children, bodyElem)
+	rd.document.Body.Children = append(rd.document.Body.Children, bodyElem)
 
 	return p.AddPicture(path, width, height)
 }

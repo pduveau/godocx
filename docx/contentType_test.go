@@ -2,12 +2,13 @@ package docx
 
 import (
 	"encoding/xml"
-	"reflect"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 )
 
 func TestMarshal(t *testing.T) {
-	types := ContentTypes{
+	types := contentTypes{
 		Default: []Default{
 			{"xml", "application/xml"},
 			{"rels", "application/vnd.openxmlformats-package.relationships+xml"},
@@ -69,13 +70,13 @@ func TestUnmarshal(t *testing.T) {
 	<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 </Types>`
 
-	var types ContentTypes
+	var types contentTypes
 	err := xml.Unmarshal([]byte(xmlData), &types)
 	if err != nil {
 		t.Fatalf("Error unmarshalling XML: %v", err)
 	}
 
-	expected := ContentTypes{
+	expected := contentTypes{
 		XMLName: xml.Name{Space: "http://schemas.openxmlformats.org/package/2006/content-types", Local: "Types"},
 		Default: []Default{
 			{"xml", "application/xml"},
@@ -97,13 +98,15 @@ func TestUnmarshal(t *testing.T) {
 		},
 	}
 
-	if !reflect.DeepEqual(types, expected) {
-		t.Errorf("Unmarshalled struct does not match expected. Got: %+v, Expected: %+v", types, expected)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(expected, types, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }
 
 func TestAddExtension(t *testing.T) {
-	types := ContentTypes{}
+	types := contentTypes{}
 	mime, err := MIMEFromExt(".png")
 	if err != nil {
 		t.Error(err)
@@ -113,28 +116,32 @@ func TestAddExtension(t *testing.T) {
 		t.Errorf("Expected no error but got %v", err)
 	}
 
-	expected := ContentTypes{
+	expected := contentTypes{
 		Default: []Default{
 			{"png", "image/png"},
 		},
 	}
 
-	if !reflect.DeepEqual(types.Default, expected.Default) {
-		t.Errorf("AddDefault did not add correctly. Got: %+v, Expected: %+v", types.Default, expected.Default)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(expected, types, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }
 
 func TestAddOverride(t *testing.T) {
-	types := ContentTypes{}
+	types := contentTypes{}
 	types.AddOverride("/customXml/item2.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml")
 
-	expected := ContentTypes{
+	expected := contentTypes{
 		Override: []Override{
 			{"/customXml/item2.xml", "application/vnd.openxmlformats-officedocument.customXmlProperties+xml"},
 		},
 	}
 
-	if !reflect.DeepEqual(types.Override, expected.Override) {
-		t.Errorf("AddOverride did not add correctly. Got: %+v, Expected: %+v", types.Override, expected.Override)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(expected, types, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

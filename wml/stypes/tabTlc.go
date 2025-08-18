@@ -47,3 +47,7 @@ func (d *CustLeadChar) UnmarshalXMLAttr(attr xml.Attr) error {
 
 	return nil
 }
+
+func NewCustLeadChar(v CustLeadChar) *CustLeadChar {
+	return &v
+}

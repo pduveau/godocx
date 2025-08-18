@@ -2,6 +2,7 @@ package docx
 
 import (
 	"archive/zip"
+	"encoding/xml"
 	"errors"
 	"io"
 	"os"
@@ -36,91 +37,16 @@ func (rd *RootDoc) WriteTo(w io.Writer) (int64, error) {
 // writeDirectToWriter writes the RootDoc directly to an io.Writer using a zip.Writer.
 func (rd *RootDoc) writeDirectToWriter(w io.Writer) error {
 	zw := zip.NewWriter(w)
-	if err := rd.writeToZip(zw); err != nil {
+	if err := writeToZip(rd, zw); err != nil {
 		_ = zw.Close()
 		return err
 	}
 	return zw.Close()
 }
 
-// writeToZip provides a function to write to zip.Writer
-func (rd *RootDoc) writeToZip(zw *zip.Writer) error {
-
-	var (
-		err   error
-		files []string
-	)
-
-	ct, err := marshal(rd.ContentType)
-	if err != nil {
-		return err
-	}
-	rd.FileMap.Store(constants.ConentTypeFileIdx, []byte(ct))
-
-	docRelContent, err := marshal(rd.Document.DocRels)
-	if err != nil {
-		return err
-	}
-	rd.FileMap.Store(rd.Document.DocRels.RelativePath, docRelContent)
-
-	rootRelContent, err := marshal(rd.RootRels)
-	if err != nil {
-		return err
-	}
-	rd.FileMap.Store(rd.RootRels.RelativePath, rootRelContent)
-
-	docContent, err := marshal(rd.Document)
-	if err != nil {
-		return err
-	}
-	rd.FileMap.Store(rd.Document.relativePath, docContent)
-
-	docStyleBytes, err := marshal(rd.DocStyles)
-	if err != nil {
-		return err
-	}
-	rd.FileMap.Store(rd.DocStyles.RelativePath, docStyleBytes)
-
-	// Serialize headers and footers
-	if err := rd.serializeHeadersAndFooters(); err != nil {
-		return err
-	}
-
-	rd.FileMap.Range(func(path, content any) bool {
-		files = append(files, path.(string))
-		return true
-	})
-
-	sort.Strings(files)
-	for _, path := range files {
-		var fi io.Writer
-		if fi, err = zw.Create(path); err != nil {
-			break
-		}
-		content, _ := rd.FileMap.Load(path)
-		_, err = fi.Write(content.([]byte))
-	}
-
-	return err
-}
-
-// serializeHeadersAndFooters serializes all headers and footers to the FileMap
-func (rd *RootDoc) serializeHeadersAndFooters() error {
-	// Serialize all headers and footers
-	for _, headerFooter := range rd.HeadersFooters {
-		xmlData, err := marshal(headerFooter)
-		if err != nil {
-			return err
-		}
-		rd.FileMap.Store(headerFooter.filename, xmlData)
-	}
-
-	return nil
-}
-
 // Save method saves the RootDoc to the specified file path.
 func (rd *RootDoc) Save() error {
-	return rd.SaveTo(rd.Path)
+	return rd.SaveTo(rd.path)
 }
 
 // SaveTo method saves the RootDoc to the specified file path.
@@ -137,4 +63,90 @@ func (rd *RootDoc) SaveTo(fileName string) error {
 
 	return rd.Write(file)
 
+}
+
+// serializeHeadersAndFooters serializes all headers and footers to the fileMap
+func (rd *RootDoc) serializeHeadersAndFooters() error {
+	// Serialize all headers and footers
+	for _, headerFooter := range rd.headersFooters {
+		xmlData, err := marshal(headerFooter)
+		if err != nil {
+			return err
+		}
+		rd.fileMap.Store(headerFooter.filename, xmlData)
+	}
+
+	return nil
+}
+
+// The function adds an XML header to the encoded data.
+func marshal(data any) ([]byte, error) {
+	body, err := xml.Marshal(data)
+	if err != nil {
+		return nil, err
+	}
+
+	out := append(constants.XMLHeader, body...)
+	return out, nil
+}
+
+// writeToZip provides a function to write to zip.Writer
+func writeToZip(rd *RootDoc, zw *zip.Writer) error {
+
+	var (
+		err   error
+		files []string
+	)
+
+	ct, err := marshal(rd.contentType)
+	if err != nil {
+		return err
+	}
+	rd.fileMap.Store(constants.ConentTypeFileIdx, []byte(ct))
+
+	docRelContent, err := marshal(rd.document.docRels)
+	if err != nil {
+		return err
+	}
+	rd.fileMap.Store(rd.document.docRels.filename, docRelContent)
+
+	rootRelContent, err := marshal(rd.rootRels)
+	if err != nil {
+		return err
+	}
+	rd.fileMap.Store(rd.rootRels.filename, rootRelContent)
+
+	docContent, err := marshal(rd.document)
+	if err != nil {
+		return err
+	}
+	rd.fileMap.Store(rd.document.filename, docContent)
+
+	docStyleBytes, err := marshal(rd.styles.ct)
+	if err != nil {
+		return err
+	}
+	rd.fileMap.Store(rd.styles.filename, docStyleBytes)
+
+	// Serialize headers and footers
+	if err := rd.serializeHeadersAndFooters(); err != nil {
+		return err
+	}
+
+	rd.fileMap.Range(func(path, content any) bool {
+		files = append(files, path.(string))
+		return true
+	})
+
+	sort.Strings(files)
+	for _, path := range files {
+		var fi io.Writer
+		if fi, err = zw.Create(path); err != nil {
+			break
+		}
+		content, _ := rd.fileMap.Load(path)
+		_, err = fi.Write(content.([]byte))
+	}
+
+	return err
 }

@@ -1,20 +1,22 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTextMarshalXML(t *testing.T) {
 	testCases := []struct {
-		input    *Text
+		input    *ctypes.Text
 		expected string
 	}{
-		{NewText(), `<w:t></w:t>`},
-		{TextFromString("Hello, World!"), `<w:t>Hello, World!</w:t>`},
+		{ctypes.NewText(), `<w:t></w:t>`},
+		{ctypes.TextFromString("Hello, World!"), `<w:t>Hello, World!</w:t>`},
 	}
 
 	for _, tc := range testCases {
@@ -42,23 +44,23 @@ func TestTextMarshalXML(t *testing.T) {
 func TestTextUnmarshalXML(t *testing.T) {
 	testCases := []struct {
 		input    string
-		expected *Text
+		expected *ctypes.Text
 	}{
-		{`<w:t></w:t>`, NewText()},
-		{`<w:t xml:space="preserve">Hello, World!</w:t>`, &Text{
+		{`<w:t></w:t>`, ctypes.NewText()},
+		{`<w:t xml:space="preserve">Hello, World!</w:t>`, &ctypes.Text{
 			Text:  "Hello, World!",
-			Space: internal.ToPtr("preserve"),
+			Space: stypes.NewString("preserve"),
 		}},
-		{`<w:t xml:space="preserve">Some text</w:t>`, &Text{
+		{`<w:t xml:space="preserve">Some text</w:t>`, &ctypes.Text{
 			Text:  "Some text",
-			Space: internal.ToPtr("preserve"),
+			Space: stypes.NewString("preserve"),
 		}},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.input, func(t *testing.T) {
 			decoder := xml.NewDecoder(strings.NewReader(tc.input))
-			var result Text
+			var result ctypes.Text
 
 			startToken, err := decoder.Token()
 			if err != nil {
@@ -74,8 +76,9 @@ func TestTextUnmarshalXML(t *testing.T) {
 				t.Errorf("Expected text %q, but got %q", tc.expected.Text, result.Text)
 			}
 
-			if err := internal.ComparePtr("space", tc.expected.Space, result.Space); err != nil {
-				t.Error(err.Error())
+			reporter := DiffReporter{}
+			if !cmp.Equal(tc.expected, &result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

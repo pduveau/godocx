@@ -45,6 +45,10 @@ func (x *XAlign) UnmarshalXMLAttr(attr xml.Attr) error {
 	return nil
 }
 
+func NewXAlign(v XAlign) *XAlign {
+	return &v
+}
+
 // YAlign Type
 type YAlign string
 
@@ -86,4 +90,8 @@ func (x *YAlign) UnmarshalXMLAttr(attr xml.Attr) error {
 	}
 	*x = val
 	return nil
+}
+
+func NewYAlign(v YAlign) *YAlign {
+	return &v
 }

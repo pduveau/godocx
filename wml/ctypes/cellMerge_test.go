@@ -1,22 +1,23 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestCellMerge_MarshalXML(t *testing.T) {
 	// Create a CellMerge instance for testing
-	cellMerge := &CellMerge{
+	cellMerge := &ctypes.CellMerge{
 		ID:         1,
 		Author:     "John Doe",
 		Date:       nil,
-		VMerge:     internal.ToPtr(AnnotationVMergeCont),
-		VMergeOrig: internal.ToPtr(AnnotationVMergeRest),
+		VMerge:     stypes.NewVMerge(stypes.VMergeCont),
+		VMergeOrig: stypes.NewVMerge(stypes.VMergeRest),
 	}
 
 	// Marshal the CellMerge instance to XML
@@ -39,16 +40,16 @@ func TestCellMerge_UnmarshalXML(t *testing.T) {
 	xmlData := []byte(`<CellMerge w:id="2" w:author="Jane Smith" w:date="2024-06-25" w:vMerge="rest"></CellMerge>`)
 
 	// Define the expected CellMerge instance after unmarshaling
-	expectedCellMerge := &CellMerge{
+	expectedCellMerge := &ctypes.CellMerge{
 		ID:         2,
 		Author:     "Jane Smith",
 		Date:       xmlStrPtr("2024-06-25"), // Helper function to get pointer to string
-		VMerge:     internal.ToPtr(AnnotationVMergeRest),
+		VMerge:     stypes.NewVMerge(stypes.VMergeRest),
 		VMergeOrig: nil,
 	}
 
 	// Variable to hold unmarshaled CellMerge instance
-	var unmarshaledCellMerge CellMerge
+	var unmarshaledCellMerge ctypes.CellMerge
 
 	// Unmarshal the XML into the CellMerge instance
 	err := xml.Unmarshal(xmlData, &unmarshaledCellMerge)
@@ -56,9 +57,10 @@ func TestCellMerge_UnmarshalXML(t *testing.T) {
 		t.Fatalf("Error unmarshaling XML to CellMerge: %v", err)
 	}
 
-	// Compare the unmarshaled CellMerge instance with the expected instance
-	if !reflect.DeepEqual(&unmarshaledCellMerge, expectedCellMerge) {
-		t.Errorf("Expected %#v, got %#v", expectedCellMerge, unmarshaledCellMerge)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(&unmarshaledCellMerge, expectedCellMerge, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }
 

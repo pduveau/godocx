@@ -1,27 +1,29 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestExpaComp_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    ExpaComp
+		input    ctypes.ExpaComp
 		expected string
 	}{
 		{
 			name:     "With value",
-			input:    ExpaComp{Val: TextScalePtr(24)},
+			input:    ctypes.ExpaComp{Val: TextScalePtr(24)},
 			expected: `<w:sz w:val="24"></w:sz>`,
 		},
 		{
 			name:     "Without value",
-			input:    ExpaComp{},
+			input:    ctypes.ExpaComp{},
 			expected: `<w:sz></w:sz>`,
 		},
 	}
@@ -50,39 +52,32 @@ func TestExpaComp_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected ExpaComp
+		expected ctypes.ExpaComp
 	}{
 		{
 			name:     "With value",
 			inputXML: `<w:w w:val="24"></w:w>`,
-			expected: ExpaComp{Val: TextScalePtr(24)},
+			expected: ctypes.ExpaComp{Val: TextScalePtr(24)},
 		},
 		{
 			name:     "Without value",
 			inputXML: `<w:w></w:w>`,
-			expected: ExpaComp{},
+			expected: ctypes.ExpaComp{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result ExpaComp
+			var result ctypes.ExpaComp
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if tt.expected.Val != nil {
-				if result.Val == nil {
-					t.Errorf("Expected Value %d but got nil", *tt.expected.Val)
-				} else if *tt.expected.Val != *result.Val {
-					t.Errorf("Expected Value %d but got %d", *tt.expected.Val, *result.Val)
-				}
-			} else {
-				if result.Val != nil {
-					t.Errorf("Expected nil but got %d", *result.Val)
-				}
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 
 		})

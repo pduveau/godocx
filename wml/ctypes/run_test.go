@@ -1,38 +1,39 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestSym_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Sym
+		input    ctypes.Sym
 		expected string
 	}{
 		{
 			name:     "Test with Font only",
-			input:    Sym{Font: internal.ToPtr("Arial")},
+			input:    ctypes.Sym{Font: stypes.NewString("Arial")},
 			expected: `<w:sym w:font="Arial"></w:sym>`,
 		},
 		{
 			name:     "Test with Char only",
-			input:    Sym{Char: internal.ToPtr("F0")},
+			input:    ctypes.Sym{Char: stypes.NewString("F0")},
 			expected: `<w:sym w:char="F0"></w:sym>`,
 		},
 		{
 			name:     "Test with Font and Char",
-			input:    Sym{Font: internal.ToPtr("Times New Roman"), Char: internal.ToPtr("03")},
+			input:    ctypes.Sym{Font: stypes.NewString("Times New Roman"), Char: stypes.NewString("03")},
 			expected: `<w:sym w:font="Times New Roman" w:char="03"></w:sym>`,
 		},
 		{
 			name:     "Test with nil values",
-			input:    Sym{},
+			input:    ctypes.Sym{},
 			expected: `<w:sym></w:sym>`,
 		},
 	}
@@ -63,37 +64,39 @@ func TestSym_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name       string
 		inputXML   string
-		expected   Sym
+		expected   ctypes.Sym
 		expectFail bool // Whether unmarshalling is expected to fail
 	}{
 		{
 			name:     "Test with Font attribute",
 			inputXML: `<w:sym w:font="Verdana"></w:sym>`,
-			expected: Sym{Font: internal.ToPtr("Verdana")},
+			expected: ctypes.Sym{Font: stypes.NewString("Verdana")},
 		},
 		{
 			name:     "Test with Char attribute",
 			inputXML: `<w:sym w:char="0E"></w:sym>`,
-			expected: Sym{Char: internal.ToPtr("0E")},
+			expected: ctypes.Sym{Char: stypes.NewString("0E")},
 		},
 		{
 			name:     "Test with Font and Char attributes",
 			inputXML: `<w:sym w:font="Arial" w:char="F2"></w:sym>`,
-			expected: Sym{Font: internal.ToPtr("Arial"), Char: internal.ToPtr("F2")},
+			expected: ctypes.Sym{Font: stypes.NewString("Arial"), Char: stypes.NewString("F2")},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Sym
+			var result ctypes.Sym
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Expected Sym %+v but got %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

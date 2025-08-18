@@ -1,36 +1,38 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestInd_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Indent
+		input    ctypes.Indent
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: Indent{
-				Left:           internal.ToPtr(720),
-				LeftChars:      internal.ToPtr(2),
-				Right:          internal.ToPtr(360),
-				RightChars:     internal.ToPtr(1),
-				Hanging:        internal.ToPtr(uint64(360)),
-				HangingChars:   internal.ToPtr(1),
-				FirstLine:      internal.ToPtr(uint64(720)),
-				FirstLineChars: internal.ToPtr(2),
+			input: ctypes.Indent{
+				Left:           stypes.NewInt(720),
+				LeftChars:      stypes.NewInt(2),
+				Right:          stypes.NewInt(360),
+				RightChars:     stypes.NewInt(1),
+				Hanging:        stypes.NewUint64(360),
+				HangingChars:   stypes.NewInt(1),
+				FirstLine:      stypes.NewUint64(720),
+				FirstLineChars: stypes.NewInt(2),
 			},
 			expected: `<w:ind w:left="720" w:leftChars="2" w:right="360" w:rightChars="1" w:hanging="360" w:hangingChars="1" w:firstLine="720" w:firstLineChars="2"></w:ind>`,
 		},
 		{
 			name:     "Without attributes",
-			input:    Indent{},
+			input:    ctypes.Indent{},
 			expected: `<w:ind></w:ind>`,
 		},
 	}
@@ -60,78 +62,42 @@ func TestInd_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Indent
+		expected ctypes.Indent
 	}{
 		{
 			name:     "With all attributes",
 			inputXML: `<w:ind w:left="720" w:leftChars="2" w:right="360" w:rightChars="1" w:hanging="360" w:hangingChars="1" w:firstLine="720" w:firstLineChars="2"></w:ind>`,
-			expected: Indent{
-				Left:           internal.ToPtr(720),
-				LeftChars:      internal.ToPtr(2),
-				Right:          internal.ToPtr(360),
-				RightChars:     internal.ToPtr(1),
-				Hanging:        internal.ToPtr(uint64(360)),
-				HangingChars:   internal.ToPtr(1),
-				FirstLine:      internal.ToPtr(uint64(720)),
-				FirstLineChars: internal.ToPtr(2),
+			expected: ctypes.Indent{
+				Left:           stypes.NewInt(720),
+				LeftChars:      stypes.NewInt(2),
+				Right:          stypes.NewInt(360),
+				RightChars:     stypes.NewInt(1),
+				Hanging:        stypes.NewUint64(360),
+				HangingChars:   stypes.NewInt(1),
+				FirstLine:      stypes.NewUint64(720),
+				FirstLineChars: stypes.NewInt(2),
 			},
 		},
 		{
 			name:     "Without attributes",
 			inputXML: `<w:ind></w:ind>`,
-			expected: Indent{},
+			expected: ctypes.Indent{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var ind Indent
+			var ind ctypes.Indent
 			err := xml.Unmarshal([]byte(tt.inputXML), &ind)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 			//
-			err = isEqualInd(tt.expected, ind)
-			if err != nil {
-				t.Fatal(err)
+
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, ind, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-// Utility function to compare two Indent structs
-func isEqualInd(a, b Indent) error {
-	if err := internal.ComparePtr("Left", a.Left, b.Left); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("LeftChars", a.LeftChars, b.LeftChars); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("Right", a.Right, b.Right); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("RightChars", a.RightChars, b.RightChars); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("Hanging", a.Hanging, b.Hanging); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("HangingChars", a.HangingChars, b.HangingChars); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("FirstLine", a.FirstLine, b.FirstLine); err != nil {
-		return err
-	}
-
-	if err := internal.ComparePtr("FirstLineChars", a.FirstLineChars, b.FirstLineChars); err != nil {
-		return err
-	}
-
-	return nil
 }

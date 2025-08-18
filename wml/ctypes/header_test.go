@@ -1,22 +1,24 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestHeaderReference_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    HeaderReference
+		input    ctypes.HeaderReference
 		expected string
 	}{
 		{
 			name: "Marshal with ID and Type",
-			input: HeaderReference{
+			input: ctypes.HeaderReference{
 				ID:   "rId1",
 				Type: stypes.HdrFtrFirst,
 			},
@@ -24,21 +26,21 @@ func TestHeaderReference_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Marshal with Type only",
-			input: HeaderReference{
+			input: ctypes.HeaderReference{
 				Type: stypes.HdrFtrEven,
 			},
 			expected: `<w:headerReference w:type="even"></w:headerReference>`,
 		},
 		{
 			name: "Marshal with ID only",
-			input: HeaderReference{
+			input: ctypes.HeaderReference{
 				ID: "rId2",
 			},
 			expected: `<w:headerReference r:id="rId2"></w:headerReference>`,
 		},
 		{
 			name:     "Marshal with neither ID nor Type",
-			input:    HeaderReference{},
+			input:    ctypes.HeaderReference{},
 			expected: `<w:headerReference></w:headerReference>`,
 		},
 	}
@@ -65,12 +67,12 @@ func TestHeaderReference_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected HeaderReference
+		expected ctypes.HeaderReference
 	}{
 		{
 			name:     "Unmarshal with ID and Type",
 			inputXML: `<w:headerReference w:type="first" r:id="rId1"></w:headerReference>`,
-			expected: HeaderReference{
+			expected: ctypes.HeaderReference{
 				ID:   "rId1",
 				Type: stypes.HdrFtrFirst,
 			},
@@ -78,35 +80,37 @@ func TestHeaderReference_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Unmarshal with Type only",
 			inputXML: `<w:headerReference w:type="even"></w:headerReference>`,
-			expected: HeaderReference{
+			expected: ctypes.HeaderReference{
 				Type: stypes.HdrFtrEven,
 			},
 		},
 		{
 			name:     "Unmarshal with ID only",
 			inputXML: `<w:headerReference r:id="rId2"></w:headerReference>`,
-			expected: HeaderReference{
+			expected: ctypes.HeaderReference{
 				ID: "rId2",
 			},
 		},
 		{
 			name:     "Unmarshal with neither ID nor Type",
 			inputXML: `<w:headerReference></w:headerReference>`,
-			expected: HeaderReference{},
+			expected: ctypes.HeaderReference{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result HeaderReference
+			var result ctypes.HeaderReference
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error during unmarshaling: %v", err)
 			}
 
-			if result.ID != tt.expected.ID || result.Type != tt.expected.Type {
-				t.Errorf("Expected %+v but got %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

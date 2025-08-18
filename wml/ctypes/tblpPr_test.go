@@ -1,44 +1,44 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"fmt"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestFloatPos_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    FloatPos
+		input    ctypes.FloatPos
 		expected string
 	}{
 		{
 			name: "With all attributes",
-			input: FloatPos{
-				LeftFromText:   internal.ToPtr(uint64(10)),
-				RightFromText:  internal.ToPtr(uint64(20)),
-				TopFromText:    internal.ToPtr(uint64(30)),
-				BottomFromText: internal.ToPtr(uint64(40)),
-				HAnchor:        internal.ToPtr(stypes.AnchorPage),
-				VAnchor:        internal.ToPtr(stypes.AnchorText),
-				XAlign:         internal.ToPtr(stypes.XAlignCenter),
-				YAlign:         internal.ToPtr(stypes.YAlignInside),
-				AbsXDist:       internal.ToPtr(int(100)),
-				AbsYDist:       internal.ToPtr(int(200)),
+			input: ctypes.FloatPos{
+				LeftFromText:   stypes.NewUint64(10),
+				RightFromText:  stypes.NewUint64(20),
+				TopFromText:    stypes.NewUint64(30),
+				BottomFromText: stypes.NewUint64(40),
+				HAnchor:        stypes.NewAnchor(stypes.AnchorPage),
+				VAnchor:        stypes.NewAnchor(stypes.AnchorText),
+				XAlign:         stypes.NewXAlign(stypes.XAlignCenter),
+				YAlign:         stypes.NewYAlign(stypes.YAlignInside),
+				AbsXDist:       stypes.NewInt(100),
+				AbsYDist:       stypes.NewInt(200),
 			},
 			expected: `<w:tblpPr w:leftFromText="10" w:rightFromText="20" w:topFromText="30" w:bottomFromText="40" w:hAnchor="page" w:vAnchor="text" w:tblpXSpec="center" w:tblpYSpec="inside" w:tblpX="100" w:tblpY="200"></w:tblpPr>`,
 		},
 		{
 			name: "Without optional attributes",
-			input: FloatPos{
-				LeftFromText: internal.ToPtr(uint64(5)),
-				HAnchor:      internal.ToPtr(stypes.AnchorMargin),
-				XAlign:       internal.ToPtr(stypes.XAlignLeft),
-				AbsXDist:     internal.ToPtr(int(50)),
+			input: ctypes.FloatPos{
+				LeftFromText: stypes.NewUint64(5),
+				HAnchor:      stypes.NewAnchor(stypes.AnchorMargin),
+				XAlign:       stypes.NewXAlign(stypes.XAlignLeft),
+				AbsXDist:     stypes.NewInt(50),
 			},
 			expected: `<w:tblpPr w:leftFromText="5" w:hAnchor="margin" w:tblpXSpec="left" w:tblpX="50"></w:tblpPr>`,
 		},
@@ -69,110 +69,50 @@ func TestFloatPos_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected FloatPos
+		expected ctypes.FloatPos
 	}{
 		{
 			name: "With all attributes",
 			inputXML: `<w:tblpPr w:leftFromText="10" w:rightFromText="20" w:topFromText="30" w:bottomFromText="40" ` +
 				`w:hAnchor="margin" w:vAnchor="page" w:tblpXSpec="center" w:tblpYSpec="inside" w:tblpX="100" w:tblpY="200"></w:tblpPr>`,
-			expected: FloatPos{
-				LeftFromText:   internal.ToPtr(uint64(10)),
-				RightFromText:  internal.ToPtr(uint64(20)),
-				TopFromText:    internal.ToPtr(uint64(30)),
-				BottomFromText: internal.ToPtr(uint64(40)),
-				HAnchor:        internal.ToPtr(stypes.AnchorMargin),
-				VAnchor:        internal.ToPtr(stypes.AnchorPage),
-				XAlign:         internal.ToPtr(stypes.XAlignCenter),
-				YAlign:         internal.ToPtr(stypes.YAlignInside),
-				AbsXDist:       internal.ToPtr(int(100)),
-				AbsYDist:       internal.ToPtr(int(200)),
+			expected: ctypes.FloatPos{
+				LeftFromText:   stypes.NewUint64(10),
+				RightFromText:  stypes.NewUint64(20),
+				TopFromText:    stypes.NewUint64(30),
+				BottomFromText: stypes.NewUint64(40),
+				HAnchor:        stypes.NewAnchor(stypes.AnchorMargin),
+				VAnchor:        stypes.NewAnchor(stypes.AnchorPage),
+				XAlign:         stypes.NewXAlign(stypes.XAlignCenter),
+				YAlign:         stypes.NewYAlign(stypes.YAlignInside),
+				AbsXDist:       stypes.NewInt(100),
+				AbsYDist:       stypes.NewInt(200),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:tblpPr w:leftFromText="5" w:hAnchor="margin" w:tblpXSpec="left" w:tblpX="50"></w:tblpPr>`,
-			expected: FloatPos{
-				LeftFromText: internal.ToPtr(uint64(5)),
-				HAnchor:      internal.ToPtr(stypes.AnchorMargin),
-				XAlign:       internal.ToPtr(stypes.XAlignLeft),
-				AbsXDist:     internal.ToPtr(int(50)),
+			expected: ctypes.FloatPos{
+				LeftFromText: stypes.NewUint64(5),
+				HAnchor:      stypes.NewAnchor(stypes.AnchorMargin),
+				XAlign:       stypes.NewXAlign(stypes.XAlignLeft),
+				AbsXDist:     stypes.NewInt(50),
 			},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result FloatPos
+			var result ctypes.FloatPos
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Compare each field individually due to pointer comparisons
-			err = compareFloatPos(tt.expected, result)
-			if err != nil {
-				t.Error(err)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-// Helper function to compare FloatPos structs
-func compareFloatPos(expected, result FloatPos) error {
-	compareUint64Ptr := func(fieldName string, a, b *uint64) error {
-		if a == nil || b == nil {
-			if a != b {
-				return fmt.Errorf("%s: expected %v but got %v", fieldName, internal.FormatPtr(a), internal.FormatPtr(b))
-			}
-		} else if *a != *b {
-			return fmt.Errorf("%s: expected %v but got %v", fieldName, *a, *b)
-		}
-		return nil
-	}
-
-	compareIntPtr := func(fieldName string, a, b *int) error {
-		if a == nil || b == nil {
-			if a != b {
-				return fmt.Errorf("%s: expected %v but got %v", fieldName, internal.FormatPtr(a), internal.FormatPtr(b))
-			}
-		} else if *a != *b {
-			return fmt.Errorf("%s: expected %v but got %v", fieldName, *a, *b)
-		}
-		return nil
-	}
-
-	// Compare each field
-	if err := compareUint64Ptr("LeftFromText", expected.LeftFromText, result.LeftFromText); err != nil {
-		return err
-	}
-	if err := compareUint64Ptr("RightFromText", expected.RightFromText, result.RightFromText); err != nil {
-		return err
-	}
-	if err := compareUint64Ptr("TopFromText", expected.TopFromText, result.TopFromText); err != nil {
-		return err
-	}
-	if err := compareUint64Ptr("BottomFromText", expected.BottomFromText, result.BottomFromText); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("HAnchor", expected.HAnchor, result.HAnchor); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("VAnchor", expected.VAnchor, result.VAnchor); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("XAlign", expected.XAlign, result.XAlign); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("YAlign", expected.YAlign, result.YAlign); err != nil {
-		return err
-	}
-	if err := compareIntPtr("AbsXDist", expected.AbsXDist, result.AbsXDist); err != nil {
-		return err
-	}
-	if err := compareIntPtr("AbsYDist", expected.AbsYDist, result.AbsYDist); err != nil {
-		return err
-	}
-
-	return nil
 }

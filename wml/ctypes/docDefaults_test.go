@@ -1,33 +1,35 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestDocDefault_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		doc      DocDefault
+		doc      ctypes.DocDefault
 		expected string
 	}{
 		{
 			name: "Marshal DocDefault with RunPropDefault and ParaPropDefault",
-			doc: DocDefault{
-				RunProp: &RunPropDefault{
-					RunProp: &RunProperty{},
+			doc: ctypes.DocDefault{
+				RunProp: &ctypes.RunPropDefault{
+					RunProp: &ctypes.RunProperty{},
 				},
-				ParaProp: &ParaPropDefault{
-					ParaProp: &ParagraphProp{},
+				ParaProp: &ctypes.ParaPropDefault{
+					ParaProp: &ctypes.ParagraphProp{},
 				},
 			},
 			expected: `<w:docDefaults><w:rPrDefault></w:rPrDefault><w:pPrDefault></w:pPrDefault></w:docDefaults>`,
 		},
 		{
 			name:     "Marshal DocDefault with nil RunPropDefault and ParaPropDefault",
-			doc:      DocDefault{},
+			doc:      ctypes.DocDefault{},
 			expected: `<w:docDefaults></w:docDefaults>`,
 		},
 	}
@@ -57,19 +59,19 @@ func TestDocDefault_MarshalXML(t *testing.T) {
 func TestRunPropDefault_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		runProp  RunPropDefault
+		runProp  ctypes.RunPropDefault
 		expected string
 	}{
 		{
 			name: "Marshal RunPropDefault with RunProperty",
-			runProp: RunPropDefault{
-				RunProp: &RunProperty{},
+			runProp: ctypes.RunPropDefault{
+				RunProp: &ctypes.RunProperty{},
 			},
 			expected: `<w:rPrDefault></w:rPrDefault>`,
 		},
 		{
 			name:     "Marshal RunPropDefault with nil RunProperty",
-			runProp:  RunPropDefault{},
+			runProp:  ctypes.RunPropDefault{},
 			expected: `<w:rPrDefault></w:rPrDefault>`,
 		},
 		// Add more test cases as needed
@@ -100,19 +102,19 @@ func TestRunPropDefault_MarshalXML(t *testing.T) {
 func TestParaPropDefault_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		paraProp ParaPropDefault
+		paraProp ctypes.ParaPropDefault
 		expected string
 	}{
 		{
 			name: "Marshal ParaPropDefault with ParagraphProp",
-			paraProp: ParaPropDefault{
-				ParaProp: &ParagraphProp{},
+			paraProp: ctypes.ParaPropDefault{
+				ParaProp: &ctypes.ParagraphProp{},
 			},
 			expected: `<w:pPrDefault></w:pPrDefault>`,
 		},
 		{
 			name:     "Marshal ParaPropDefault with nil ParagraphProp",
-			paraProp: ParaPropDefault{},
+			paraProp: ctypes.ParaPropDefault{},
 			expected: `<w:pPrDefault></w:pPrDefault>`,
 		},
 	}
@@ -142,36 +144,38 @@ func TestDocDefault_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xml      string
-		expected DocDefault
+		expected ctypes.DocDefault
 	}{
 		{
 			name: "Unmarshal DocDefault with RunPropDefault and ParaPropDefault",
 			xml:  `<w:docDefaults><w:rPrDefault><w:rPr></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr></w:pPr></w:pPrDefault></w:docDefaults>`,
-			expected: DocDefault{
-				RunProp: &RunPropDefault{
-					RunProp: &RunProperty{},
+			expected: ctypes.DocDefault{
+				RunProp: &ctypes.RunPropDefault{
+					RunProp: &ctypes.RunProperty{},
 				},
-				ParaProp: &ParaPropDefault{
-					ParaProp: &ParagraphProp{},
+				ParaProp: &ctypes.ParaPropDefault{
+					ParaProp: &ctypes.ParagraphProp{},
 				},
 			},
 		},
 		{
 			name:     "Unmarshal DocDefault with empty elements",
 			xml:      `<w:docDefaults></w:docDefaults>`,
-			expected: DocDefault{},
+			expected: ctypes.DocDefault{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var doc DocDefault
+			var doc ctypes.DocDefault
 			if err := xml.Unmarshal([]byte(tt.xml), &doc); err != nil {
 				t.Fatalf("Failed to unmarshal DocDefault XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(doc, tt.expected) {
-				t.Errorf("UnmarshalXML result:\n%+v\nExpected:\n%+v", doc, tt.expected)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, doc, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
@@ -181,31 +185,33 @@ func TestRunPropDefault_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xml      string
-		expected RunPropDefault
+		expected ctypes.RunPropDefault
 	}{
 		{
 			name: "Unmarshal RunPropDefault with RunProperty",
 			xml:  `<w:rPrDefault><w:rPr></w:rPr></w:rPrDefault>`,
-			expected: RunPropDefault{
-				RunProp: &RunProperty{},
+			expected: ctypes.RunPropDefault{
+				RunProp: &ctypes.RunProperty{},
 			},
 		},
 		{
 			name:     "Unmarshal RunPropDefault with empty element",
 			xml:      `<w:rPrDefault></w:rPrDefault>`,
-			expected: RunPropDefault{},
+			expected: ctypes.RunPropDefault{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var runProp RunPropDefault
+			var runProp ctypes.RunPropDefault
 			if err := xml.Unmarshal([]byte(tt.xml), &runProp); err != nil {
 				t.Fatalf("Failed to unmarshal RunPropDefault XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(runProp, tt.expected) {
-				t.Errorf("UnmarshalXML result:\n%+v\nExpected:\n%+v", runProp, tt.expected)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, runProp, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
@@ -215,31 +221,33 @@ func TestParaPropDefault_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		xml      string
-		expected ParaPropDefault
+		expected ctypes.ParaPropDefault
 	}{
 		{
 			name: "Unmarshal ParaPropDefault with ParagraphProp",
 			xml:  `<w:pPrDefault><w:pPr></w:pPr></w:pPrDefault>`,
-			expected: ParaPropDefault{
-				ParaProp: &ParagraphProp{},
+			expected: ctypes.ParaPropDefault{
+				ParaProp: &ctypes.ParagraphProp{},
 			},
 		},
 		{
 			name:     "Unmarshal ParaPropDefault with empty element",
 			xml:      `<w:pPrDefault></w:pPrDefault>`,
-			expected: ParaPropDefault{},
+			expected: ctypes.ParaPropDefault{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var paraProp ParaPropDefault
+			var paraProp ctypes.ParaPropDefault
 			if err := xml.Unmarshal([]byte(tt.xml), &paraProp); err != nil {
 				t.Fatalf("Failed to unmarshal ParaPropDefault XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(paraProp, tt.expected) {
-				t.Errorf("UnmarshalXML result:\n%+v\nExpected:\n%+v", paraProp, tt.expected)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, paraProp, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

@@ -1,36 +1,36 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"errors"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestLsdException_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		lsd      LsdException
+		lsd      ctypes.LsdException
 		expected string
 	}{
 		{
 			name: "All attributes set",
-			lsd: LsdException{
+			lsd: ctypes.LsdException{
 				Name:           "Heading1",
-				Locked:         internal.ToPtr(stypes.OnOffOn),
-				UIPriority:     internal.ToPtr(99),
-				SemiHidden:     internal.ToPtr(stypes.OnOffOn),
-				UnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-				QFormat:        internal.ToPtr(stypes.OnOffOn),
+				Locked:         stypes.NewOnOff(stypes.OnOffOn),
+				UIPriority:     stypes.NewInt(99),
+				SemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+				UnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+				QFormat:        stypes.NewOnOff(stypes.OnOffOn),
 			},
 			expected: `<w:lsdException w:name="Heading1" w:locked="on" w:semiHidden="on" w:uiPriority="99" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException>`,
 		},
 		{
 			name: "Only name set",
-			lsd: LsdException{
+			lsd: ctypes.LsdException{
 				Name: "Heading2",
 			},
 			expected: `<w:lsdException w:name="Heading2"></w:lsdException>`,
@@ -58,24 +58,24 @@ func TestLsdException_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected LsdException
+		expected ctypes.LsdException
 	}{
 		{
 			name:     "All attributes set",
 			inputXML: `<w:lsdException w:name="Heading1" w:locked="on" w:uiPriority="99" w:semiHidden="on" w:unhideWhenUsed="on" w:qFormat="on"></w:lsdException>`,
-			expected: LsdException{
+			expected: ctypes.LsdException{
 				Name:           "Heading1",
-				Locked:         internal.ToPtr(stypes.OnOffOn),
-				UIPriority:     internal.ToPtr(99),
-				SemiHidden:     internal.ToPtr(stypes.OnOffOn),
-				UnhideWhenUsed: internal.ToPtr(stypes.OnOffOn),
-				QFormat:        internal.ToPtr(stypes.OnOffOn),
+				Locked:         stypes.NewOnOff(stypes.OnOffOn),
+				UIPriority:     stypes.NewInt(99),
+				SemiHidden:     stypes.NewOnOff(stypes.OnOffOn),
+				UnhideWhenUsed: stypes.NewOnOff(stypes.OnOffOn),
+				QFormat:        stypes.NewOnOff(stypes.OnOffOn),
 			},
 		},
 		{
 			name:     "Only name set",
 			inputXML: `<w:lsdException w:name="Heading2"></w:lsdException>`,
-			expected: LsdException{
+			expected: ctypes.LsdException{
 				Name: "Heading2",
 			},
 		},
@@ -83,37 +83,16 @@ func TestLsdException_UnmarshalXML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var lsd LsdException
+			var lsd ctypes.LsdException
 			err := xml.Unmarshal([]byte(tt.inputXML), &lsd)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if err := compareLsdExFields(lsd, tt.expected); err != nil {
-				t.Error(err)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, lsd, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-func compareLsdExFields(a, b LsdException) error {
-	if a.Name != b.Name {
-		return errors.New("Name mismatch")
-	}
-	if err := internal.ComparePtr("Locked", a.Locked, b.Locked); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("UIPriority", a.UIPriority, b.UIPriority); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("SemiHidden", a.SemiHidden, b.SemiHidden); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("UnhideWhenUsed", a.UnhideWhenUsed, b.UnhideWhenUsed); err != nil {
-		return err
-	}
-	if err := internal.ComparePtr("QFormat", a.QFormat, b.QFormat); err != nil {
-		return err
-	}
-	return nil
 }

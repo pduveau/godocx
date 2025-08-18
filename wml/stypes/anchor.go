@@ -38,3 +38,7 @@ func (h *Anchor) UnmarshalXMLAttr(attr xml.Attr) error {
 	*h = val
 	return nil
 }
+
+func NewAnchor(v Anchor) *Anchor {
+	return &v
+}

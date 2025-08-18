@@ -47,3 +47,7 @@ func (w *Wrap) UnmarshalXMLAttr(attr xml.Attr) error {
 	*w = val
 	return nil
 }
+
+func NewWrap(v Wrap) *Wrap {
+	return &v
+}

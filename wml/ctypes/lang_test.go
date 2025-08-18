@@ -1,40 +1,44 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestLang_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		lang     Lang
+		lang     ctypes.Lang
 		expected string
 	}{
 		{
 			name:     "All attributes set",
-			lang:     Lang{Val: strPtr("en-US"), EastAsia: strPtr("ja-JP"), Bidi: strPtr("ar-SA")},
+			lang:     ctypes.Lang{Val: stypes.NewString("en-US"), EastAsia: stypes.NewString("ja-JP"), Bidi: stypes.NewString("ar-SA")},
 			expected: `<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"></w:lang>`,
 		},
 		{
 			name:     "Only val set",
-			lang:     Lang{Val: strPtr("en-US")},
+			lang:     ctypes.Lang{Val: stypes.NewString("en-US")},
 			expected: `<w:lang w:val="en-US"></w:lang>`,
 		},
 		{
 			name:     "Only eastAsia set",
-			lang:     Lang{EastAsia: strPtr("ja-JP")},
+			lang:     ctypes.Lang{EastAsia: stypes.NewString("ja-JP")},
 			expected: `<w:lang w:eastAsia="ja-JP"></w:lang>`,
 		},
 		{
 			name:     "Only bidi set",
-			lang:     Lang{Bidi: strPtr("ar-SA")},
+			lang:     ctypes.Lang{Bidi: stypes.NewString("ar-SA")},
 			expected: `<w:lang w:bidi="ar-SA"></w:lang>`,
 		},
 		{
 			name:     "No attributes set",
-			lang:     Lang{},
+			lang:     ctypes.Lang{},
 			expected: `<w:lang></w:lang>`,
 		},
 	}
@@ -60,72 +64,47 @@ func TestLang_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Lang
+		expected ctypes.Lang
 	}{
 		{
 			name:     "All attributes set",
 			inputXML: `<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"></w:lang>`,
-			expected: Lang{Val: strPtr("en-US"), EastAsia: strPtr("ja-JP"), Bidi: strPtr("ar-SA")},
+			expected: ctypes.Lang{Val: stypes.NewString("en-US"), EastAsia: stypes.NewString("ja-JP"), Bidi: stypes.NewString("ar-SA")},
 		},
 		{
 			name:     "Only val set",
 			inputXML: `<w:lang w:val="en-US"></w:lang>`,
-			expected: Lang{Val: strPtr("en-US")},
+			expected: ctypes.Lang{Val: stypes.NewString("en-US")},
 		},
 		{
 			name:     "Only eastAsia set",
 			inputXML: `<w:lang w:eastAsia="ja-JP"></w:lang>`,
-			expected: Lang{EastAsia: strPtr("ja-JP")},
+			expected: ctypes.Lang{EastAsia: stypes.NewString("ja-JP")},
 		},
 		{
 			name:     "Only bidi set",
 			inputXML: `<w:lang w:bidi="ar-SA"></w:lang>`,
-			expected: Lang{Bidi: strPtr("ar-SA")},
+			expected: ctypes.Lang{Bidi: stypes.NewString("ar-SA")},
 		},
 		{
 			name:     "No attributes set",
 			inputXML: `<w:lang></w:lang>`,
-			expected: Lang{},
+			expected: ctypes.Lang{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var lang Lang
+			var lang ctypes.Lang
 			err := xml.Unmarshal([]byte(tt.inputXML), &lang)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !langEqual(lang, tt.expected) {
-				t.Errorf("Expected %+v but got %+v", tt.expected, lang)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, lang, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-func strPtr(s string) *string {
-	return &s
-}
-
-func langEqual(a, b Lang) bool {
-	if (a.Val == nil && b.Val != nil) || (a.Val != nil && b.Val == nil) {
-		return false
-	}
-	if (a.EastAsia == nil && b.EastAsia != nil) || (a.EastAsia != nil && b.EastAsia == nil) {
-		return false
-	}
-	if (a.Bidi == nil && b.Bidi != nil) || (a.Bidi != nil && b.Bidi == nil) {
-		return false
-	}
-	if a.Val != nil && *a.Val != *b.Val {
-		return false
-	}
-	if a.EastAsia != nil && *a.EastAsia != *b.EastAsia {
-		return false
-	}
-	if a.Bidi != nil && *a.Bidi != *b.Bidi {
-		return false
-	}
-	return true
 }

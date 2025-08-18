@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 
 	"github.com/pduveau/godocx/docx"
-	"github.com/pduveau/godocx/packager"
 )
 
 //go:embed templates/default.docx
@@ -14,7 +13,7 @@ var defaultDocx []byte
 
 // NewDocument creates a new document from the default template.
 func NewDocument() (*docx.RootDoc, error) {
-	return packager.Unpack(&defaultDocx)
+	return docx.Unpack(&defaultDocx)
 }
 
 // OpenDocument opens a document from the given file name.
@@ -23,5 +22,5 @@ func OpenDocument(fileName string) (*docx.RootDoc, error) {
 	if err != nil {
 		return nil, err
 	}
-	return packager.Unpack(&docxContent)
+	return docx.Unpack(&docxContent)
 }

@@ -1,64 +1,62 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestTableProp_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    TableProp
+		input    ctypes.TableProp
 		expected string
 	}{
 		{
-			name:     "Empty TableProp",
-			input:    TableProp{},
+			name:     "Empty ctypes.TableProp",
+			input:    ctypes.TableProp{},
 			expected: `<w:tblPr></w:tblPr>`,
 		},
 		{
 			name: "With Style",
-			input: TableProp{
-				Style: NewCTString("TestStyle"),
+			input: ctypes.TableProp{
+				Style: ctypes.NewCTString("TestStyle"),
 			},
 			expected: `<w:tblPr><w:tblStyle w:val="TestStyle"></w:tblStyle></w:tblPr>`,
 		},
 		{
 			name: "With Justification",
-			input: TableProp{
-				Justification: NewGenSingleStrVal(stypes.JustificationCenter),
+			input: ctypes.TableProp{
+				Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
 			},
 			expected: `<w:tblPr><w:jc w:val="center"></w:jc></w:tblPr>`,
 		},
 		{
 			name: "With All Fields",
-			input: TableProp{
-				Style: NewCTString("TestStyle"),
-				FloatPos: &FloatPos{
-					LeftFromText: internal.ToPtr(uint64(10)),
+			input: ctypes.TableProp{
+				Style: ctypes.NewCTString("TestStyle"),
+				FloatPos: &ctypes.FloatPos{
+					LeftFromText: stypes.NewUint64(10),
 				},
-				Overlap: NewGenSingleStrVal(stypes.TblOverlapNever),
-				BidiVisual: &OnOff{
-					Val: internal.ToPtr(stypes.OnOffOne),
+				Overlap:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
+				BidiVisual:        ctypes.NewOnOffStruct(stypes.OnOffOne),
+				RowCountInRowBand: ctypes.NewDecimalNum(1),
+				RowCountInColBand: ctypes.NewDecimalNum(2),
+				Width:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
+				Justification:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				CellSpacing:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
+				Indent:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
+				Borders: &ctypes.TableBorders{
+					Top: &ctypes.Border{Val: stypes.BorderStyleApples},
 				},
-				RowCountInRowBand: &DecimalNum{Val: 1},
-				RowCountInColBand: &DecimalNum{Val: 2},
-				Width:             NewTableWidth(10, stypes.TableWidthAuto),
-				Justification:     NewGenSingleStrVal(stypes.JustificationCenter),
-				CellSpacing:       NewTableWidth(20, stypes.TableWidthDxa),
-				Indent:            NewTableWidth(30, stypes.TableWidthPct),
-				Borders: &TableBorders{
-					Top: &Border{Val: stypes.BorderStyleApples},
-				},
-				Shading:    &Shading{Val: "clear"},
-				Layout:     &TableLayout{LayoutType: internal.ToPtr(stypes.TableLayoutAutoFit)},
-				CellMargin: &CellMargins{Top: NewTableWidth(40, stypes.TableWidthDxa)},
-				Look:       DefaultTableLook(),
+				Shading:    &ctypes.Shading{Val: "clear"},
+				Layout:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
+				CellMargin: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
+				Look:       ctypes.DefaultTableLook(),
 			},
 			expected: `<w:tblPr>` +
 				`<w:tblStyle w:val="TestStyle"></w:tblStyle>` +
@@ -104,21 +102,21 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name       string
 		inputXML   string
-		expected   TableProp
+		expected   ctypes.TableProp
 		expectFail bool // Whether unmarshalling is expected to fail
 	}{
 		{
 			name:     "Empty TableProp",
 			inputXML: `<w:tblPr></w:tblPr>`,
-			expected: TableProp{},
+			expected: ctypes.TableProp{},
 		},
 		{
 			name: "With Style",
 			inputXML: `<w:tblPr>
 						<w:tblStyle w:val="TestStyle"></w:tblStyle>
 						</w:tblPr>`,
-			expected: TableProp{
-				Style: NewCTString("TestStyle"),
+			expected: ctypes.TableProp{
+				Style: ctypes.NewCTString("TestStyle"),
 			},
 		},
 		{
@@ -126,8 +124,8 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 			inputXML: `<w:tblPr>
 						<w:jc w:val="center"></w:jc>
 						</w:tblPr>`,
-			expected: TableProp{
-				Justification: NewGenSingleStrVal(stypes.JustificationCenter),
+			expected: ctypes.TableProp{
+				Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
 			},
 		},
 		{
@@ -149,28 +147,26 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 				`<w:tblCellMar><w:top w:w="40" w:type="dxa"></w:top></w:tblCellMar>` +
 				`<w:tblLook w:val="001"></w:tblLook>` +
 				`</w:tblPr>`,
-			expected: TableProp{
-				Style: NewCTString("TestStyle"),
-				FloatPos: &FloatPos{
-					LeftFromText: internal.ToPtr(uint64(10)),
+			expected: ctypes.TableProp{
+				Style: ctypes.NewCTString("TestStyle"),
+				FloatPos: &ctypes.FloatPos{
+					LeftFromText: stypes.NewUint64(10),
 				},
-				Overlap: NewGenSingleStrVal(stypes.TblOverlapNever),
-				BidiVisual: &OnOff{
-					Val: internal.ToPtr(stypes.OnOffOne),
+				Overlap:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
+				BidiVisual:        ctypes.NewOnOffStruct(stypes.OnOffOne),
+				RowCountInRowBand: ctypes.NewDecimalNum(1),
+				RowCountInColBand: ctypes.NewDecimalNum(2),
+				Width:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
+				Justification:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				CellSpacing:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
+				Indent:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
+				Borders: &ctypes.TableBorders{
+					Top: &ctypes.Border{Val: stypes.BorderStyleApples},
 				},
-				RowCountInRowBand: &DecimalNum{Val: 1},
-				RowCountInColBand: &DecimalNum{Val: 2},
-				Width:             NewTableWidth(10, stypes.TableWidthAuto),
-				Justification:     NewGenSingleStrVal(stypes.JustificationCenter),
-				CellSpacing:       NewTableWidth(20, stypes.TableWidthDxa),
-				Indent:            NewTableWidth(30, stypes.TableWidthPct),
-				Borders: &TableBorders{
-					Top: &Border{Val: stypes.BorderStyleApples},
-				},
-				Shading:    &Shading{Val: "clear"},
-				Layout:     &TableLayout{LayoutType: internal.ToPtr(stypes.TableLayoutAutoFit)},
-				CellMargin: &CellMargins{Top: NewTableWidth(40, stypes.TableWidthDxa)},
-				Look:       &TableLook{Val: "001"},
+				Shading:    &ctypes.Shading{Val: "clear"},
+				Layout:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
+				CellMargin: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
+				Look:       &ctypes.TableLook{Val: "001"},
 			},
 		},
 	}
@@ -178,7 +174,7 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			decoder := xml.NewDecoder(strings.NewReader(tt.inputXML))
-			var result TableProp
+			var result ctypes.TableProp
 
 			err := decoder.Decode(&result)
 
@@ -193,8 +189,10 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Unmarshaled TableProp struct does not match expected:\nExpected: %+v\nActual:   %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

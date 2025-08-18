@@ -1,44 +1,45 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestGrid_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    Grid
+		input    ctypes.Grid
 		expected string
 	}{
 		{
 			name: "With Columns and GridChange",
-			input: Grid{
-				Col: []Column{
-					{Width: internal.ToPtr(uint64(500))},
-					{Width: internal.ToPtr(uint64(750))},
+			input: ctypes.Grid{
+				Col: []ctypes.Column{
+					{Width: stypes.NewUint64(500)},
+					{Width: stypes.NewUint64(750)},
 				},
-				GridChange: &GridChange{ID: 1},
+				GridChange: &ctypes.GridChange{ID: 1},
 			},
 			expected: `<w:tblGrid><w:gridCol w:w="500"></w:gridCol><w:gridCol w:w="750"></w:gridCol><w:tblGridChange w:id="1"></w:tblGridChange></w:tblGrid>`,
 		},
 		{
 			name: "With Columns, without GridChange",
-			input: Grid{
-				Col: []Column{
-					{Width: internal.ToPtr(uint64(300))},
-					{Width: internal.ToPtr(uint64(600))},
+			input: ctypes.Grid{
+				Col: []ctypes.Column{
+					{Width: stypes.NewUint64(300)},
+					{Width: stypes.NewUint64(600)},
 				},
 			},
 			expected: `<w:tblGrid><w:gridCol w:w="300"></w:gridCol><w:gridCol w:w="600"></w:gridCol></w:tblGrid>`,
 		},
 		{
-			name:     "Empty Grid",
-			input:    Grid{},
+			name:     "Empty  ctypes.Grid",
+			input:    ctypes.Grid{},
 			expected: `<w:tblGrid></w:tblGrid>`,
 		},
 	}
@@ -67,47 +68,49 @@ func TestGrid_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected Grid
+		expected ctypes.Grid
 	}{
 		{
 			name:     "With Columns and GridChange",
 			inputXML: `<w:tblGrid><w:gridCol w:w="500"></w:gridCol><w:gridCol w:w="750"></w:gridCol><w:tblGridChange w:id="1"></w:tblGridChange></w:tblGrid>`,
-			expected: Grid{
-				Col: []Column{
-					{Width: internal.ToPtr(uint64(500))},
-					{Width: internal.ToPtr(uint64(750))},
+			expected: ctypes.Grid{
+				Col: []ctypes.Column{
+					{Width: stypes.NewUint64(500)},
+					{Width: stypes.NewUint64(750)},
 				},
-				GridChange: &GridChange{ID: 1},
+				GridChange: &ctypes.GridChange{ID: 1},
 			},
 		},
 		{
 			name:     "With Columns, without GridChange",
 			inputXML: `<w:tblGrid><w:gridCol w:w="300"></w:gridCol><w:gridCol w:w="600"></w:gridCol></w:tblGrid>`,
-			expected: Grid{
-				Col: []Column{
-					{Width: internal.ToPtr(uint64(300))},
-					{Width: internal.ToPtr(uint64(600))},
+			expected: ctypes.Grid{
+				Col: []ctypes.Column{
+					{Width: stypes.NewUint64(300)},
+					{Width: stypes.NewUint64(600)},
 				},
 			},
 		},
 		{
 			name:     "Empty Grid",
 			inputXML: `<w:tblGrid></w:tblGrid>`,
-			expected: Grid{},
+			expected: ctypes.Grid{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Grid
+			var result ctypes.Grid
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Unmarshaled Grid struct does not match expected:\nExpected: %+v\nActual:   %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

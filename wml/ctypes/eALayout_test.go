@@ -1,69 +1,70 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestEALayout_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		layout   EALayout
+		layout   ctypes.EALayout
 		expected string
 	}{
 		{
 			name: "All attributes set",
-			layout: EALayout{
-				ID:           internal.ToPtr(1),
-				Combine:      internal.ToPtr(stypes.OnOffOn),
-				CombineBrkts: internal.ToPtr(stypes.CombineBracketsRound),
-				Vert:         internal.ToPtr(stypes.OnOffOff),
-				VertCompress: internal.ToPtr(stypes.OnOffOn),
+			layout: ctypes.EALayout{
+				ID:           stypes.NewInt(1),
+				Combine:      stypes.NewOnOff(stypes.OnOffOn),
+				CombineBrkts: stypes.NewCombineBrackets(stypes.CombineBracketsRound),
+				Vert:         stypes.NewOnOff(stypes.OnOffOff),
+				VertCompress: stypes.NewOnOff(stypes.OnOffOn),
 			},
 			expected: `<w:eastAsianLayout w:id="1" w:combine="on" w:combineBrackets="round" w:vert="off" w:vertCompress="on"></w:eastAsianLayout>`,
 		},
 		{
 			name: "Only ID set",
-			layout: EALayout{
-				ID: internal.ToPtr(2),
+			layout: ctypes.EALayout{
+				ID: stypes.NewInt(2),
 			},
 			expected: `<w:eastAsianLayout w:id="2"></w:eastAsianLayout>`,
 		},
 		{
 			name: "Only Combine set",
-			layout: EALayout{
-				Combine: internal.ToPtr(stypes.OnOffOn),
+			layout: ctypes.EALayout{
+				Combine: stypes.NewOnOff(stypes.OnOffOn),
 			},
 			expected: `<w:eastAsianLayout w:combine="on"></w:eastAsianLayout>`,
 		},
 		{
 			name: "Only CombineBrkts set",
-			layout: EALayout{
-				CombineBrkts: internal.ToPtr(stypes.CombineBracketsSquare),
+			layout: ctypes.EALayout{
+				CombineBrkts: stypes.NewCombineBrackets(stypes.CombineBracketsSquare),
 			},
 			expected: `<w:eastAsianLayout w:combineBrackets="square"></w:eastAsianLayout>`,
 		},
 		{
 			name: "Only Vert set",
-			layout: EALayout{
-				Vert: internal.ToPtr(stypes.OnOffOff),
+			layout: ctypes.EALayout{
+				Vert: stypes.NewOnOff(stypes.OnOffOff),
 			},
 			expected: `<w:eastAsianLayout w:vert="off"></w:eastAsianLayout>`,
 		},
 		{
 			name: "Only VertCompress set",
-			layout: EALayout{
-				VertCompress: internal.ToPtr(stypes.OnOffOn),
+			layout: ctypes.EALayout{
+				VertCompress: stypes.NewOnOff(stypes.OnOffOn),
 			},
 			expected: `<w:eastAsianLayout w:vertCompress="on"></w:eastAsianLayout>`,
 		},
 		{
 			name:     "No attributes set",
-			layout:   EALayout{},
+			layout:   ctypes.EALayout{},
 			expected: `<w:eastAsianLayout></w:eastAsianLayout>`,
 		},
 	}
@@ -89,106 +90,73 @@ func TestEALayout_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected EALayout
+		expected ctypes.EALayout
 	}{
 		{
 			name:     "All attributes set",
 			inputXML: `<w:eastAsianLayout w:id="1" w:combine="on" w:combineBrackets="round" w:vert="off" w:vertCompress="on"></w:eastAsianLayout>`,
-			expected: EALayout{
-				ID:           internal.ToPtr(1),
-				Combine:      internal.ToPtr(stypes.OnOffOn),
-				CombineBrkts: internal.ToPtr(stypes.CombineBracketsRound),
-				Vert:         internal.ToPtr(stypes.OnOffOff),
-				VertCompress: internal.ToPtr(stypes.OnOffOn),
+			expected: ctypes.EALayout{
+				ID:           stypes.NewInt(1),
+				Combine:      stypes.NewOnOff(stypes.OnOffOn),
+				CombineBrkts: stypes.NewCombineBrackets(stypes.CombineBracketsRound),
+				Vert:         stypes.NewOnOff(stypes.OnOffOff),
+				VertCompress: stypes.NewOnOff(stypes.OnOffOn),
 			},
 		},
 		{
 			name:     "Only ID set",
 			inputXML: `<w:eastAsianLayout w:id="2"></w:eastAsianLayout>`,
-			expected: EALayout{
-				ID: internal.ToPtr(2),
+			expected: ctypes.EALayout{
+				ID: stypes.NewInt(2),
 			},
 		},
 		{
 			name:     "Only Combine set",
 			inputXML: `<w:eastAsianLayout w:combine="on"></w:eastAsianLayout>`,
-			expected: EALayout{
-				Combine: internal.ToPtr(stypes.OnOffOn),
+			expected: ctypes.EALayout{
+				Combine: stypes.NewOnOff(stypes.OnOffOn),
 			},
 		},
 		{
 			name:     "Only CombineBrkts set",
 			inputXML: `<w:eastAsianLayout w:combineBrackets="square"></w:eastAsianLayout>`,
-			expected: EALayout{
-				CombineBrkts: internal.ToPtr(stypes.CombineBracketsSquare),
+			expected: ctypes.EALayout{
+				CombineBrkts: stypes.NewCombineBrackets(stypes.CombineBracketsSquare),
 			},
 		},
 		{
 			name:     "Only Vert set",
 			inputXML: `<w:eastAsianLayout w:vert="off"></w:eastAsianLayout>`,
-			expected: EALayout{
-				Vert: internal.ToPtr(stypes.OnOffOff),
+			expected: ctypes.EALayout{
+				Vert: stypes.NewOnOff(stypes.OnOffOff),
 			},
 		},
 		{
 			name:     "Only VertCompress set",
 			inputXML: `<w:eastAsianLayout w:vertCompress="on"></w:eastAsianLayout>`,
-			expected: EALayout{
-				VertCompress: internal.ToPtr(stypes.OnOffOn),
+			expected: ctypes.EALayout{
+				VertCompress: stypes.NewOnOff(stypes.OnOffOn),
 			},
 		},
 		{
 			name:     "No attributes set",
 			inputXML: `<w:eastAsianLayout></w:eastAsianLayout>`,
-			expected: EALayout{},
+			expected: ctypes.EALayout{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var layout EALayout
+			var layout ctypes.EALayout
 			err := xml.Unmarshal([]byte(tt.inputXML), &layout)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !compareEALayout(layout, tt.expected) {
-				t.Errorf("Expected %+v but got %+v", tt.expected, layout)
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, layout, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}
-}
-
-func compareEALayout(a, b EALayout) bool {
-	if (a.ID == nil && b.ID != nil) || (a.ID != nil && b.ID == nil) {
-		return false
-	}
-	if a.ID != nil && *a.ID != *b.ID {
-		return false
-	}
-	if (a.Combine == nil && b.Combine != nil) || (a.Combine != nil && b.Combine == nil) {
-		return false
-	}
-	if a.Combine != nil && *a.Combine != *b.Combine {
-		return false
-	}
-	if (a.CombineBrkts == nil && b.CombineBrkts != nil) || (a.CombineBrkts != nil && b.CombineBrkts == nil) {
-		return false
-	}
-	if a.CombineBrkts != nil && *a.CombineBrkts != *b.CombineBrkts {
-		return false
-	}
-	if (a.Vert == nil && b.Vert != nil) || (a.Vert != nil && b.Vert == nil) {
-		return false
-	}
-	if a.Vert != nil && *a.Vert != *b.Vert {
-		return false
-	}
-	if (a.VertCompress == nil && b.VertCompress != nil) || (a.VertCompress != nil && b.VertCompress == nil) {
-		return false
-	}
-	if a.VertCompress != nil && *a.VertCompress != *b.VertCompress {
-		return false
-	}
-	return true
 }

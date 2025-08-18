@@ -2,11 +2,11 @@ package dmlct
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/pduveau/godocx/internal"
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func TestRelativeRect_MarshalXML(t *testing.T) {
@@ -18,18 +18,18 @@ func TestRelativeRect_MarshalXML(t *testing.T) {
 		{
 			name: "All fields set",
 			input: RelativeRect{
-				Left:   internal.ToPtr(10),
-				Right:  internal.ToPtr(20),
-				Top:    internal.ToPtr(30),
-				Bottom: internal.ToPtr(40),
+				Left:   stypes.NewInt(10),
+				Right:  stypes.NewInt(20),
+				Top:    stypes.NewInt(30),
+				Bottom: stypes.NewInt(40),
 			},
 			expected: `<RelativeRect t="30" l="10" b="40" r="20"></RelativeRect>`,
 		},
 		{
 			name: "Some fields set",
 			input: RelativeRect{
-				Top:    internal.ToPtr(30),
-				Bottom: internal.ToPtr(40),
+				Top:    stypes.NewInt(30),
+				Bottom: stypes.NewInt(40),
 			},
 			expected: `<RelativeRect t="30" b="40"></RelativeRect>`,
 		},
@@ -70,18 +70,18 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 			name:     "All fields set",
 			inputXML: `<RelativeRect l="10" r="20" t="30" b="40"></RelativeRect>`,
 			expected: RelativeRect{
-				Left:   internal.ToPtr(10),
-				Right:  internal.ToPtr(20),
-				Top:    internal.ToPtr(30),
-				Bottom: internal.ToPtr(40),
+				Left:   stypes.NewInt(10),
+				Right:  stypes.NewInt(20),
+				Top:    stypes.NewInt(30),
+				Bottom: stypes.NewInt(40),
 			},
 		},
 		{
 			name:     "Some fields set",
 			inputXML: `<RelativeRect t="30" b="40"></RelativeRect>`,
 			expected: RelativeRect{
-				Top:    internal.ToPtr(30),
-				Bottom: internal.ToPtr(40),
+				Top:    stypes.NewInt(30),
+				Bottom: stypes.NewInt(40),
 			},
 		},
 		{
@@ -100,9 +100,10 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			// Compare unmarshaled result with expected
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Unmarshaled RelativeRect does not match expected:\nExpected: %+v\nGot: %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

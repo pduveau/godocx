@@ -28,6 +28,18 @@ func NewUint64(value uint64) *uint64 {
 	return &value
 }
 
+func NewInt64(value int64) *int64 {
+	return &value
+}
+
+func NewUint(value uint) *uint {
+	return &value
+}
+
 func NewInt(value int) *int {
+	return &value
+}
+
+func NewBool(value bool) *bool {
 	return &value
 }

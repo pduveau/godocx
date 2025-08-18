@@ -1,11 +1,12 @@
-package ctypes
+package ctypes_test
 
 import (
 	"bytes"
 	"encoding/xml"
-	"reflect"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -18,13 +19,13 @@ func TestTableBorders_MarshalXML(t *testing.T) {
 	shadow := stypes.OnOff("true")
 	frame := stypes.OnOff("false")
 
-	borders := &TableBorders{
-		Top:     &Border{Val: stypes.BorderStyleSingle, Color: &colorRed, ThemeColor: &themeColorAccent1, ThemeTint: &themeTint, ThemeShade: &themeShade, Space: &space, Shadow: &shadow, Frame: &frame},
-		Left:    &Border{Val: stypes.BorderStyleDouble},
-		Bottom:  &Border{Val: stypes.BorderStyleDashed},
-		Right:   &Border{Val: stypes.BorderStyleDotted},
-		InsideH: &Border{Val: stypes.BorderStyleSingle},
-		InsideV: &Border{Val: stypes.BorderStyleDouble},
+	borders := &ctypes.TableBorders{
+		Top:     &ctypes.Border{Val: stypes.BorderStyleSingle, Color: &colorRed, ThemeColor: &themeColorAccent1, ThemeTint: &themeTint, ThemeShade: &themeShade, Space: &space, Shadow: &shadow, Frame: &frame},
+		Left:    &ctypes.Border{Val: stypes.BorderStyleDouble},
+		Bottom:  &ctypes.Border{Val: stypes.BorderStyleDashed},
+		Right:   &ctypes.Border{Val: stypes.BorderStyleDotted},
+		InsideH: &ctypes.Border{Val: stypes.BorderStyleSingle},
+		InsideV: &ctypes.Border{Val: stypes.BorderStyleDouble},
 	}
 
 	xmlData, err := xml.Marshal(borders)
@@ -47,7 +48,7 @@ func TestTableBorders_MarshalXML(t *testing.T) {
 }
 
 func TestDefaultTableBorders_MarshalXML(t *testing.T) {
-	borders := DefaultTableBorders()
+	borders := ctypes.DefaultTableBorders()
 
 	xmlData, err := xml.Marshal(borders)
 	if err != nil {
@@ -71,23 +72,25 @@ func TestTableBorders_UnmarshalXML_Valid(t *testing.T) {
 		<w:insideV w:val="double"></w:insideV>
 	</w:tblBorders>`
 
-	expectedBorders := &TableBorders{
-		Top:     &Border{Val: stypes.BorderStyleSingle},
-		Left:    &Border{Val: stypes.BorderStyleDouble},
-		Bottom:  &Border{Val: stypes.BorderStyleDashed},
-		Right:   &Border{Val: stypes.BorderStyleDotted},
-		InsideH: &Border{Val: stypes.BorderStyleSingle},
-		InsideV: &Border{Val: stypes.BorderStyleDouble},
+	expectedBorders := &ctypes.TableBorders{
+		Top:     &ctypes.Border{Val: stypes.BorderStyleSingle},
+		Left:    &ctypes.Border{Val: stypes.BorderStyleDouble},
+		Bottom:  &ctypes.Border{Val: stypes.BorderStyleDashed},
+		Right:   &ctypes.Border{Val: stypes.BorderStyleDotted},
+		InsideH: &ctypes.Border{Val: stypes.BorderStyleSingle},
+		InsideV: &ctypes.Border{Val: stypes.BorderStyleDouble},
 	}
 
-	var unmarshaledBorders TableBorders
+	var unmarshaledBorders ctypes.TableBorders
 
 	err := xml.Unmarshal([]byte(xmlData), &unmarshaledBorders)
 	if err != nil {
 		t.Fatalf("Error unmarshaling XML to TableBorders: %v", err)
 	}
 
-	if !reflect.DeepEqual(&unmarshaledBorders, expectedBorders) {
-		t.Errorf("Expected %#v, got %#v", expectedBorders, unmarshaledBorders)
+	// Compare the decoded result with the expectedStruct
+	reporter := DiffReporter{}
+	if !cmp.Equal(expectedBorders, &unmarshaledBorders, cmp.Reporter(&reporter)) {
+		t.Errorf("Comparison error:\n%s", reporter.String())
 	}
 }

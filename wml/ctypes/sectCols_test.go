@@ -1,21 +1,24 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
 	"strings"
 	"testing"
+
+	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml/stypes"
 )
 
 func SetSectCols_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		shading  Cols
+		shading  ctypes.Cols
 		expected string
 	}{
 		{
 			name: "Cols with space",
-			shading: Cols{
-				Space: intPtr(2),
+			shading: ctypes.Cols{
+				Space: stypes.NewInt(2),
 			},
 			expected: `<w:cols w:space="2"></w:cols>`,
 		},
@@ -45,25 +48,25 @@ func TestSectCols_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name        string
 		inputXML    string
-		expectedShd Cols
+		expectedShd ctypes.Cols
 	}{
 		{
 			name:     "BCold with space",
 			inputXML: `<w:cols w:space="2"></w:cols>`,
-			expectedShd: Cols{
-				Space: intPtr(2),
+			expectedShd: ctypes.Cols{
+				Space: stypes.NewInt(2),
 			},
 		},
 		{
 			name:        "Invalid XML",
 			inputXML:    `<w:cols invalidattr="invalid"></w:cols>`,
-			expectedShd: Cols{},
+			expectedShd: ctypes.Cols{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result Cols
+			var result ctypes.Cols
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 
 			if err != nil {

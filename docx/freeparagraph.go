@@ -231,7 +231,7 @@ func (rd *RootDoc) AppendFreeParagraph(p *FreeParagraph) *Paragraph {
 			ct:   p._paragraph.ct,
 		},
 	}
-	rd.Document.Body.Children = append(rd.Document.Body.Children, bodyElem)
+	rd.document.Body.Children = append(rd.document.Body.Children, bodyElem)
 
 	return bodyElem.Para
 }

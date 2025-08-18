@@ -1,26 +1,28 @@
-package ctypes
+package ctypes_test
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
+	"github.com/pduveau/godocx/wml/ctypes"
 )
 
 func TestFitText_MarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
-		input    FitText
+		input    ctypes.FitText
 		expected string
 	}{
 		{
 			name:     "With ID",
-			input:    FitText{Val: 123, ID: IntPtr(456)},
+			input:    ctypes.FitText{Val: 123, ID: IntPtr(456)},
 			expected: `<w:fitText w:val="123" w:id="456"></w:fitText>`,
 		},
 		{
 			name:     "Without ID",
-			input:    FitText{Val: 789},
+			input:    ctypes.FitText{Val: 789},
 			expected: `<w:fitText w:val="789"></w:fitText>`,
 		},
 	}
@@ -49,31 +51,33 @@ func TestFitText_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name     string
 		inputXML string
-		expected FitText
+		expected ctypes.FitText
 	}{
 		{
 			name:     "With ID",
 			inputXML: `<w:fitText w:val="123" w:id="456"></w:fitText>`,
-			expected: FitText{Val: 123, ID: IntPtr(456)},
+			expected: ctypes.FitText{Val: 123, ID: IntPtr(456)},
 		},
 		{
 			name:     "Without ID",
 			inputXML: `<w:fitText w:val="789"></w:fitText>`,
-			expected: FitText{Val: 789},
+			expected: ctypes.FitText{Val: 789},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result FitText
+			var result ctypes.FitText
 
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 			if err != nil {
 				t.Fatalf("Error unmarshaling XML: %v", err)
 			}
 
-			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("Expected %+v but got %+v", tt.expected, result)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expected, result, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

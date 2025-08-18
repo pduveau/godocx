@@ -2,9 +2,10 @@ package dmlct
 
 import (
 	"encoding/xml"
-	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 )
 
 func TestNewPoint2D(t *testing.T) {
@@ -70,8 +71,10 @@ func TestUnmarshalPoint2D(t *testing.T) {
 				t.Fatalf("Unmarshal() failed: %v", err)
 			}
 
-			if !reflect.DeepEqual(start, tt.expectedPoint2D) {
-				t.Errorf("Unmarshal() failed: Expected %+v, got %+v", tt.expectedPoint2D, start)
+			// Compare the decoded result with the expectedStruct
+			reporter := DiffReporter{}
+			if !cmp.Equal(tt.expectedPoint2D, start, cmp.Reporter(&reporter)) {
+				t.Errorf("Comparison error:\n%s", reporter.String())
 			}
 		})
 	}

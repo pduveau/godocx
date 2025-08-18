@@ -18,19 +18,19 @@ func (rd *RootDoc) AddHeading(text string, level uint) (*Paragraph, error) {
 	}
 
 	p := newParagraph(rd)
-	p.ct.Property = ctypes.DefaultParaProperty()
+	p.ct.Property = &ctypes.ParagraphProp{}
 
 	style := "Title"
 	if level != 0 {
 		style = fmt.Sprintf("Heading%d", level)
 	}
 
-	p.ct.Property.Style = ctypes.NewParagraphStyle(style)
+	p.ct.Property.Style = ctypes.NewCTString(style)
 
 	bodyElem := DocumentChild{
 		Para: p,
 	}
-	rd.Document.Body.Children = append(rd.Document.Body.Children, bodyElem)
+	rd.document.Body.Children = append(rd.document.Body.Children, bodyElem)
 
 	p.AddText(text)
 	return p, nil

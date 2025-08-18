@@ -43,3 +43,7 @@ func (c *CombineBrackets) UnmarshalXMLAttr(attr xml.Attr) error {
 
 	return nil
 }
+
+func NewCombineBrackets(v CombineBrackets) *CombineBrackets {
+	return &v
+}

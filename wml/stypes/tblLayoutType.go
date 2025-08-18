@@ -35,3 +35,7 @@ func (t *TableLayout) UnmarshalXMLAttr(attr xml.Attr) error {
 
 	return nil
 }
+
+func NewTableLayout(v TableLayout) *TableLayout {
+	return &v
+}

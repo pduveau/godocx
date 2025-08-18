@@ -12,7 +12,6 @@ import (
 	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlpic"
-	"github.com/pduveau/godocx/internal"
 	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
@@ -27,39 +26,15 @@ func (p *Paragraph) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 	return p.ct.UnmarshalXML(d, start)
 }
 
-// type paraOpts struct {
-//	text string
-// }
-
-// func newParaOpts() *paraOpts {
-//	return &paraOpts{}
-// }
-
-// paraOption defines a type for functions that can configure a Paragraph.
-type paraOption func(*Paragraph)
-
 // newParagraph creates and initializes a new Paragraph instance with given options.
-func newParagraph(root *RootDoc, opts ...paraOption) *Paragraph {
+func newParagraph(root *RootDoc) *Paragraph {
 	p := &Paragraph{
 		root: root,
-	}
-	for _, opt := range opts {
-		opt(p)
+		ct: ctypes.Paragraph{
+			Property: &ctypes.ParagraphProp{},
+		},
 	}
 	return p
-}
-
-// paraWithText is an option for adding text to a Paragraph.
-func paraWithText(text string) paraOption {
-	return func(p *Paragraph) {
-		p.AddText(text)
-	}
-}
-
-func (p *Paragraph) ensureProp() {
-	if p.ct.Property == nil {
-		p.ct.Property = ctypes.DefaultParaProperty()
-	}
 }
 
 // GetCT returns a pointer to the underlying Paragraph Complex Type.
@@ -74,229 +49,26 @@ func (p *Paragraph) GetCT() *ctypes.Paragraph {
 //   - text: The text to be added to the paragraph.
 //
 // Returns:
-//   - p: The created Paragraph instance.
-func (rd *RootDoc) AddParagraph(text string) *Paragraph {
-	p := newParagraph(rd)
+//   - The created Paragraph instance.
+func (rd *RootDoc) AddParagraphText(text string) *Paragraph {
+	p := rd.AddParagraph()
 	p.AddText(text)
+	return p
+}
+
+// AddParagraph adds a new empty paragraph to the document.
+// It returns the created Paragraph instance.
+//
+// Returns:
+//   - The created Paragraph instance.
+func (rd *RootDoc) AddParagraph() *Paragraph {
+	p := newParagraph(rd)
+
 	bodyElem := DocumentChild{
 		Para: p,
 	}
-	rd.Document.Body.Children = append(rd.Document.Body.Children, bodyElem)
+	rd.document.Body.Children = append(rd.document.Body.Children, bodyElem)
 
-	return p
-}
-
-/*
-@param before: Spacing Above Paragraph in twips
-@param after: Spacing Below Paragraph in twips
-*/
-func (p *Paragraph) Spacing(before uint64, after uint64) {
-	p.ensureProp()
-	p.ct.Property.Spacing = ctypes.NewParagraphSpacing(before, after)
-}
-
-// Style sets the paragraph style.
-//
-// Parameters:
-//   - value: A string representing the style value. It can be any valid style defined in the WordprocessingML specification.
-//
-// Example:
-//
-//	p1 := document.AddParagraph("Example para")
-//	paragraph.Style("List Number")
-func (p *Paragraph) Style(value string) *Paragraph {
-	p.ensureProp()
-	p.ct.Property.Style = ctypes.NewParagraphStyle(value)
-	return p
-}
-
-// Justification sets the paragraph justification type.
-//
-// Parameters:
-//   - value: A value of type stypes.Justification representing the justification type.
-//     It can be one of the Justification type values defined in the stypes package.
-//
-// Example:
-//
-//	p1 := document.AddParagraph("Example justified para")
-//	p1.Justification(stypes.JustificationCenter) // Center justification
-func (p *Paragraph) Justification(value stypes.Justification) {
-	p.ensureProp()
-
-	p.ct.Property.Justification = ctypes.NewGenSingleStrVal(value)
-}
-
-// Numbering sets the paragraph numbering properties.
-//
-// This function assigns a numbering definition ID and a level to the paragraph,
-// which affects how numbering is displayed in the document.
-//
-// Parameters:
-//   - id: An integer representing the numbering definition ID.
-//   - level: An integer representing the level within the numbering definition.
-//
-// Example:
-//
-//	p1 := document.AddParagraph("Example numbered para")
-//	p1.Numbering(1, 0)
-//
-// In this example, the paragraph p1 is assigned the numbering properties
-// defined by numbering definition ID 1 and level 0.
-func (p *Paragraph) Numbering(id int, level int) {
-
-	p.ensureProp()
-
-	if p.ct.Property.NumProp == nil {
-		p.ct.Property.NumProp = &ctypes.NumProp{}
-	}
-
-	p.ct.Property.NumProp.NumID = ctypes.NewDecimalNum(id)
-	p.ct.Property.NumProp.ILvl = ctypes.NewDecimalNum(level)
-}
-
-// Indent sets the paragraph indentation properties.
-//
-// This function assigns an indent definition to the paragraph,
-// which affects how exactly the paragraph is going to be indented.
-//
-// Parameters:
-//   - indentProp: A ctypes.Indent instance pointer representing exact indentation
-//     measurements to use.
-//
-// Example:
-//
-//	var size360 int = 360
-//	var sizeu420 uint64 = 420
-//	indent360 := ctypes.Indent{Left: &size360, Hanging: &sizeu420}
-//
-//	p1 := document.AddParagraph("Example indented para")
-//	p1.Indent(&indent360)
-func (p *Paragraph) Indent(indentProp *ctypes.Indent) *Paragraph {
-
-	p.ensureProp()
-
-	p.ct.Property.Indent = indentProp
-	return p
-}
-
-// LangCheck set the language parameter
-//
-// Parameter:
-//   - if a parameter is a string it will be used as the language
-//   - if a parameter is a boolean it will be used to set the check (true) or nocheck (false)
-//
-// The two type parameters can be provide together only the last value of each type is keept
-func (p *Paragraph) LangCheck(check ...any) *Paragraph {
-	p.ensureProp()
-	if p.ct.Property.RunProperty == nil {
-		p.ct.Property.RunProperty = &ctypes.RunProperty{}
-	}
-
-	var lang *ctypes.Lang
-	var lang_set bool
-	var nogrammar *ctypes.OnOff = &ctypes.OnOff{}
-
-	for _, c := range check {
-		switch v := c.(type) {
-		case bool:
-			if v {
-				nogrammar = nil
-			}
-		case string:
-			lang_set = true
-			if v != "" {
-				nogrammar = nil
-				lang = &ctypes.Lang{Val: stypes.NewString(v)}
-			}
-		}
-	}
-
-	if lang_set {
-		p.ct.Property.RunProperty.Lang = lang
-	}
-	p.ct.Property.RunProperty.NoGrammar = nogrammar
-
-	for _, child := range p.ct.Children {
-		if child.Run != nil {
-			if child.Run.Property == nil {
-				child.Run.Property = &ctypes.RunProperty{}
-			}
-			child.Run.Property.NoGrammar = nogrammar
-			child.Run.Property.Lang = lang
-		}
-	}
-	return p
-}
-
-// KeepLines set/unset the KeepLines parameter
-//
-// Paramter:
-// - val: none or true Set
-// - val: false Unset
-
-func (p *Paragraph) KeepLines(val ...bool) *Paragraph {
-	if len(val) == 0 || val[0] {
-		p.ensureProp()
-		p.ct.Property.KeepLines = &ctypes.OnOff{}
-	} else {
-		if p.ct.Property != nil {
-			p.ct.Property.KeepLines = nil
-		}
-	}
-	return p
-}
-
-// KeepNext set/unset the KeepNext parameter
-//
-// Paramter:
-// - val: none or true Set
-// - val: false Unset
-
-func (p *Paragraph) KeepNext(val ...bool) *Paragraph {
-	if len(val) == 0 || val[0] {
-		p.ensureProp()
-		p.ct.Property.KeepNext = &ctypes.OnOff{}
-	} else {
-		if p.ct.Property != nil {
-			p.ct.Property.KeepNext = nil
-		}
-	}
-	return p
-}
-
-// PageBreakBefore set/unset the PageBreakBefore parameter
-//
-// Paramter:
-// - val: none or true Set
-// - val: false Unset
-
-func (p *Paragraph) PageBreakBefore(val ...bool) *Paragraph {
-	if len(val) == 0 || val[0] {
-		p.ensureProp()
-		p.ct.Property.PageBreakBefore = &ctypes.OnOff{}
-	} else {
-		if p.ct.Property != nil {
-			p.ct.Property.PageBreakBefore = nil
-		}
-	}
-	return p
-}
-
-// SuppressAutoHyphens set/unset the SuppressAutoHyphens parameter
-//
-// Paramter:
-// - val: none or true Set
-// - val: false Unset
-
-func (p *Paragraph) SuppressAutoHyphens(val ...bool) *Paragraph {
-	if len(val) == 0 || val[0] {
-		p.ensureProp()
-		p.ct.Property.SuppressAutoHyphens = &ctypes.OnOff{}
-	} else {
-		if p.ct.Property != nil {
-			p.ct.Property.SuppressAutoHyphens = nil
-		}
-	}
 	return p
 }
 
@@ -327,22 +99,6 @@ func (p *Paragraph) AddText(text string) *Run {
 	return newRun(p.root, run)
 }
 
-// AddEmptyParagraph adds a new empty paragraph to the document.
-// It returns the created Paragraph instance.
-//
-// Returns:
-//   - p: The created Paragraph instance.
-func (rd *RootDoc) AddEmptyParagraph() *Paragraph {
-	p := newParagraph(rd)
-
-	bodyElem := DocumentChild{
-		Para: p,
-	}
-	rd.Document.Body.Children = append(rd.Document.Body.Children, bodyElem)
-
-	return p
-}
-
 func (p *Paragraph) AddRun() *Run {
 
 	run := &ctypes.Run{}
@@ -358,7 +114,7 @@ func (p *Paragraph) AddRun() *Run {
 //   - *ctypes.Style: The style information of the Paragraph.
 //   - error: An error if the style information is not found.
 func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
-	if p.ct.Property == nil || p.ct.Property.Style == nil {
+	if p.ct.Property.Style == nil {
 		return nil, errors.New("no property for the style")
 	}
 
@@ -370,24 +126,8 @@ func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
 	return style, nil
 }
 
-// AddTab add the tabulations to the paragraph proprety
-//
-// Parameters:
-// - tab is a tab definition
-//
-// Returns:
-// - pointer to the paragraph
-func (p *Paragraph) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *Paragraph {
-	p.ct.Property.Tabs.Tab = append(p.ct.Property.Tabs.Tab, ctypes.Tab{
-		Val:        val,
-		Position:   position,
-		LeaderChar: &leaderChar,
-	})
-	return p
-}
-
 func (p *Paragraph) AddLink(text string, link string) *Hyperlink {
-	rId := p.root.Document.addLinkRelation(link)
+	rId := p.root.document.addLinkRelation(link)
 
 	runChildren := []ctypes.RunChild{}
 	runChildren = append(runChildren, ctypes.RunChild{
@@ -455,14 +195,14 @@ func (p *Paragraph) addDrawing(rID string, imgCount uint, width units.Inch, heig
 
 func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch) (*PicMeta, error) {
 
-	imgBytes, err := internal.FileToByte(path)
+	imgBytes, err := fileToByte(path)
 	if err != nil {
 		return nil, err
 	}
 
 	imgExt := filepath.Ext(path)
-	p.root.ImageCount += 1
-	fileName := fmt.Sprintf("image%d%s", p.root.ImageCount, imgExt)
+	p.root.imageCount += 1
+	fileName := fmt.Sprintf("image%d%s", p.root.imageCount, imgExt)
 	fileIdxPath := fmt.Sprintf("%s%s", constants.MediaPath, fileName)
 
 	imgExtStripDot := strings.TrimPrefix(imgExt, ".")
@@ -471,27 +211,175 @@ func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch)
 		return nil, err
 	}
 
-	err = p.root.ContentType.AddExtension(imgExtStripDot, imgMIME)
+	err = p.root.contentType.AddExtension(imgExtStripDot, imgMIME)
 	if err != nil {
 		return nil, err
 	}
 
 	overridePart := fmt.Sprintf("/%s%s", constants.MediaPath, fileName)
-	err = p.root.ContentType.AddOverride(overridePart, imgMIME)
+	err = p.root.contentType.AddOverride(overridePart, imgMIME)
 	if err != nil {
 		return nil, err
 	}
 
-	p.root.FileMap.Store(fileIdxPath, imgBytes)
+	p.root.fileMap.Store(fileIdxPath, imgBytes)
 
 	relName := fmt.Sprintf("media/%s", fileName)
 
-	rID := p.root.Document.addRelation(constants.SourceRelationshipImage, relName)
+	rID := p.root.document.addRelation(constants.SourceRelationshipImage, relName)
 
-	inline := p.addDrawing(rID, p.root.ImageCount, width, height)
+	inline := p.addDrawing(rID, p.root.imageCount, width, height)
 
 	return &PicMeta{
 		Para:   p,
 		Inline: inline,
 	}, nil
+}
+
+// Spacing set the paragraph Spacing
+//
+// Parameters:
+// - before: Spacing Above Paragraph in twips
+// - after: Spacing Below Paragraph in twips
+//
+// Returns: ref to paragraph for subsequent call
+func (p *Paragraph) Spacing(before uint64, after uint64) *Paragraph {
+	p.ct.Property.SetSpacing(before, after)
+	return p
+}
+
+// Style sets the paragraph style.
+//
+// Parameters:
+//   - value: A string representing the style value. It can be any valid style defined in the WordprocessingML specification.
+//
+// Example:
+//
+//	p1 := document.AddParagraph()
+//	p1.Style("List Number")
+func (p *Paragraph) Style(value string) *Paragraph {
+	p.ct.Property.SetStyle(value)
+	return p
+}
+
+// Justification sets the paragraph justification type.
+//
+// Parameters:
+//   - value: A value of type stypes.Justification representing the justification type.
+//     It can be one of the Justification type values defined in the stypes package.
+//
+// Example:
+//
+//	p1 := document.AddParagraph("Example justified para")
+//	p1.Justification(stypes.JustificationCenter) // Center justification
+func (p *Paragraph) Justification(value stypes.Justification) *Paragraph {
+	p.ct.Property.SetJustification(value)
+	return p
+}
+
+// Numbering sets the paragraph numbering properties.
+//
+// This function assigns a numbering definition ID and a level to the paragraph,
+// which affects how numbering is displayed in the document.
+//
+// Parameters:
+//   - id: An integer representing the numbering definition ID.
+//   - level: An integer representing the level within the numbering definition.
+//
+// Example:
+//
+//	p1 := document.AddParagraph("Example numbered para")
+//	p1.Numbering(1, 0)
+//
+// In this example, the paragraph p1 is assigned the numbering properties
+// defined by numbering definition ID 1 and level 0.
+func (p *Paragraph) Numbering(id int, level int) *Paragraph {
+	p.ct.Property.SetNumbering(id, level)
+	return p
+}
+
+// Indent sets the paragraph indentation properties.
+//
+// This function assigns an indent definition to the paragraph,
+// which affects how exactly the paragraph is going to be indented.
+//
+// Parameters:
+//   - indentProp: A Indent instance pointer representing exact indentation
+//     measurements to use.
+//
+// Example:
+//
+//	var size360 int = 360
+//	var sizeu420 uint64 = 420
+//	indent360 := Indent{Left: &size360, Hanging: &sizeu420}
+//
+//	p1 := document.AddParagraph("Example indented para")
+//	p1.Indent(&indent360)
+func (p *Paragraph) Indent(indentProp *ctypes.Indent) *Paragraph {
+	p.ct.Property.SetIndent(indentProp)
+	return p
+}
+
+// LangCheck set the language parameter
+//
+// Parameter:
+//   - if a parameter is a string it will be used as the language
+//   - if a parameter is a boolean it will be used to set the check (true) or nocheck (false)
+//
+// The two type parameters can be provide together only the last value of each type is keept
+func (p *Paragraph) LangCheck(check ...any) *Paragraph {
+	p.ct.SetLangCheck(check)
+	return p
+}
+
+// KeepLines set/unset the KeepLines parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+func (p *Paragraph) KeepLines(val ...bool) *Paragraph {
+	p.ct.Property.SetKeepLines(val...)
+	return p
+}
+
+// KeepNext set/unset the KeepNext parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+func (p *Paragraph) KeepNext(val ...bool) *Paragraph {
+	p.ct.Property.SetKeepNext(val...)
+	return p
+}
+
+// PageBreakBefore set/unset the PageBreakBefore parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+func (p *Paragraph) PageBreakBefore(val ...bool) *Paragraph {
+	p.ct.Property.SetPageBreakBefore(val...)
+	return p
+}
+
+// SuppressAutoHyphens set/unset the SuppressAutoHyphens parameter
+//
+// Paramter:
+// - val: none or true Set
+// - val: false Unset
+func (p *Paragraph) SuppressAutoHyphens(val ...bool) *Paragraph {
+	p.ct.Property.SetSuppressAutoHyphens(val...)
+	return p
+}
+
+// AddTab add the tabulations to the paragraph proprety
+//
+// Parameters:
+// - tab is a tab definition
+//
+// Returns:
+// - pointer to the paragraph
+func (p *Paragraph) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *Paragraph {
+	p.ct.Property.AddTab(val, position, leaderChar)
+	return p
 }
