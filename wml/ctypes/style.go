@@ -405,3 +405,118 @@ func (s *Style) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 
 	return e.EncodeToken(start.End())
 }
+
+// 5. Linked Style Reference
+func (t *Style) SetLink(value string) *Style {
+	if value != "" {
+		t.Link = NewCTString(value)
+	} else {
+		t.Link = nil
+	}
+	return t
+}
+
+// 6.Automatically Merge User Formatting Into Style Definition
+func (t *Style) SetAutoRedefine(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.AutoRedefine = &OnOff{}
+	} else {
+		t.AutoRedefine = nil
+	}
+	return t
+}
+
+// 7.Hide Style From User Interface
+func (t *Style) SetHidden(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.Hidden = &OnOff{}
+	} else {
+		t.Hidden = nil
+	}
+	return t
+}
+
+// 8.Optional User Interface Sorting Order
+func (t *Style) SetUIPriority(value int) *Style {
+	t.UIPriority = NewDecimalNum(value)
+	return t
+}
+
+// 9. Hide Style From Main User Interface
+func (t *Style) SetSemiHidden(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.SemiHidden = &OnOff{}
+	} else {
+		t.SemiHidden = nil
+	}
+	return t
+}
+
+// 10. Remove Semi-Hidden Property When Style Is Used
+func (t *Style) SetUnhideWhenUsed(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.UnhideWhenUsed = &OnOff{}
+	} else {
+		t.UnhideWhenUsed = nil
+	}
+	return t
+}
+
+// 11. Primary Style
+func (t *Style) SetQFormat(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.QFormat = &OnOff{}
+	} else {
+		t.QFormat = nil
+	}
+	return t
+}
+
+// 12. Style Cannot Be Applied
+func (t *Style) SetLocked(value ...bool) *Style {
+	if len(value) == 0 || value[0] {
+		t.Locked = &OnOff{}
+	} else {
+		t.Locked = nil
+	}
+	return t
+}
+
+// Initialize Table Style Conditional Formatting Paragraph Properties
+func (t *Style) InitParaProperty() *ParagraphProp {
+	t.ParaProp = &ParagraphProp{}
+	return t.ParaProp
+}
+
+// Initialize Table Style Conditional Formatting Run Properties
+func (t *Style) InitRunProperty() *RunProperty {
+	t.RunProp = &RunProperty{}
+	return t.RunProp
+}
+
+// Initialize Table Style Conditional Formatting Table Properties
+func (t *Style) InitTableProp() *TableProp {
+	t.TableProp = &TableProp{}
+	return t.TableProp
+}
+
+// Initialize Table Style Conditional Formatting Table Row Properties
+func (t *Style) InitRowProperty() *RowProperty {
+	t.TableRowProp = &RowProperty{}
+	return t.TableRowProp
+}
+
+// Initialize Table Style Conditional Formatting Table Cell Properties
+func (t *Style) InitCellProperty() *CellProperty {
+	t.TableCellProp = &CellProperty{}
+	return t.TableCellProp
+}
+
+func (t *Style) AddTableStyleProperty(typ stypes.TblStyleOverrideType) *TableStyleProp {
+	tsp := TableStyleProp{
+		Type: typ,
+	}
+	t.TableStylePr = append(t.TableStylePr, tsp)
+
+	return &tsp
+}

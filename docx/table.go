@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
+	"github.com/pduveau/godocx/common/constants"
 	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
@@ -223,6 +224,24 @@ func (t *Table) Style(value string, option t_TABLE_STYLE_OPTION) *Table {
 	return t
 }
 
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the Table
+func (t *Table) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *Table {
+	if t.ct.TableProp.Borders == nil {
+		t.ct.TableProp.Borders = &ctypes.TableBorders{}
+	}
+	t.ct.TableProp.SetBorders(which, style, color, space, size)
+	return t
+}
+
 // Row Wrapper
 type Row struct {
 	// Reverse inheriting the Rootdoc into paragraph to access other elements
@@ -324,17 +343,20 @@ func (c *Cell) Width(width int, widthType stypes.TableWidth) *Cell {
 	return c
 }
 
-func (c *Cell) Borders(top *ctypes.Border, left *ctypes.Border, bottom *ctypes.Border, right *ctypes.Border,
-	insideH *ctypes.Border, insideV *ctypes.Border, tl2br *ctypes.Border, tr2bl *ctypes.Border) *Cell {
-	c.ct.Property.Borders = &ctypes.CellBorders{
-		Top:     top,
-		Left:    left,
-		Bottom:  bottom,
-		Right:   right,
-		InsideH: insideH,
-		InsideV: insideV,
-		TL2BR:   tl2br,
-		TR2BL:   tr2bl,
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the Cell
+func (c *Cell) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *Cell {
+	if c.ct.Property.Borders == nil {
+		c.ct.Property.Borders = &ctypes.CellBorders{}
 	}
+	c.ct.Property.SetBorders(which, style, color, space, size)
 	return c
 }

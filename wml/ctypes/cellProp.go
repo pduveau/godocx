@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"github.com/pduveau/godocx/common/constants"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -245,4 +246,77 @@ func (t TCPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
+}
+
+func (c *CellProperty) SetShading(shading *Shading) *CellProperty {
+	c.Shading = shading
+	return c
+}
+
+func (c *CellProperty) SetVAling(value stypes.VerticalJc) *CellProperty {
+	c.VAlign = NewGenSingleStrVal(value)
+	return c
+}
+
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the CellProperty
+func (c *CellProperty) SetBorders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *CellProperty {
+	g := c.Borders
+	b := NewBorder(border, color, space, size)
+	for _, f := range v_border_list {
+		switch which & f {
+		case constants.BORDER_TOP:
+			g.Top = b
+		case constants.BORDER_LEFT:
+			g.Left = b
+		case constants.BORDER_BOTTOM:
+			g.Bottom = b
+		case constants.BORDER_RIGHT:
+			g.Right = b
+		case constants.BORDER_INSIDEH:
+			g.InsideH = b
+		case constants.BORDER_INSIDEV:
+			g.InsideV = b
+		case constants.BORDER_TL2BR:
+			g.TL2BR = b
+		case constants.BORDER_TR2BL:
+			g.TR2BL = b
+		}
+	}
+	return c
+}
+
+var v_border_list []constants.BORDER = []constants.BORDER{
+	constants.BORDER_TOP, constants.BORDER_LEFT, constants.BORDER_BOTTOM, constants.BORDER_RIGHT,
+	constants.BORDER_INSIDEH, constants.BORDER_INSIDEV, constants.BORDER_TL2BR, constants.BORDER_TR2BL,
+}
+
+func (c *CellProperty) SetCellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *CellProperty {
+	g := c.Margins
+	b := NewTableWidth(width, widthType)
+	for _, f := range v_margin_list {
+		switch which & f {
+		case constants.MARGIN_TOP:
+			g.Top = b
+		case constants.MARGIN_LEFT:
+			g.Left = b
+		case constants.MARGIN_BOTTOM:
+			g.Bottom = b
+		case constants.MARGIN_RIGHT:
+			g.Right = b
+		}
+	}
+	return c
+}
+
+var v_margin_list []constants.MARGIN = []constants.MARGIN{
+	constants.MARGIN_TOP, constants.MARGIN_LEFT, constants.MARGIN_BOTTOM, constants.MARGIN_RIGHT,
 }

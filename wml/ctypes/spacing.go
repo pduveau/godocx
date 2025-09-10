@@ -31,11 +31,21 @@ type Spacing struct {
 	LineRule *stypes.LineSpacingRule `xml:"lineRule,attr,omitempty"`
 }
 
-func NewParagraphSpacing(before uint64, after uint64) *Spacing {
-	return &Spacing{
-		Before: &before,
-		After:  &after,
+func NewParagraphSpacing(before int64, after int64, line int, lineRule stypes.LineSpacingRule) *Spacing {
+	s := Spacing{}
+	if before >= 0 {
+		s.Before = stypes.NewUint64(uint64(before))
 	}
+	if after >= 0 {
+		s.After = stypes.NewUint64(uint64(after))
+	}
+	if line >= 0 {
+		s.Line = &line
+	}
+	if lineRule != stypes.LineSpacingRuleRemove {
+		s.LineRule = &lineRule
+	}
+	return &s
 }
 
 func (s Spacing) MarshalXML(e *xml.Encoder, start xml.StartElement) error {

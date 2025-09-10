@@ -22,9 +22,9 @@ type RootDoc struct {
 	rID        int // rId is used to generate unique relationship IDs.
 	imageCount uint
 
-	// Headers and footers storage
-	headersFooters []*HeaderFooter // Headers stores all headers for automatic serialization
-	//	Footers []*Footer // Footers stores all footers for automatic serialization
+	headersFooters []*HeaderFooter // HeadersFooters stores all headers and footers for automatic serialization
+
+	CoreProps CoreProperties
 }
 
 // NewRootDoc creates a new instance of the RootDoc structure.

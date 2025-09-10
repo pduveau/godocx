@@ -387,3 +387,270 @@ func (rp RunProperty) NoMarshalling() bool {
 
 	return true
 }
+
+// Sets the color of the Run.
+// Parameters:
+//   - colorCode: A string representing the color code (e.g., "FF0000" for red).
+//
+// Returns:
+//   - *Run: The modified Run instance with the updated color.
+//
+// an empty string removes the parameter
+func (rp *RunProperty) SetColor(colorCode string) *RunProperty {
+	if colorCode != "" {
+		rp.Color = NewColor(colorCode)
+	} else {
+		rp.Color = nil
+	}
+	return rp
+}
+
+// Sets the size of the Run.
+// Parameters:
+//   - size: An integer representing the font size.
+//
+// Returns:
+//   - *Run: The modified Run instance with the updated size.
+//
+// a zero (0) removes the parameter
+func (rp *RunProperty) SetSize(size uint64) *RunProperty {
+	if size > 0 {
+		rp.Size = NewFontSize(size * 2)
+	} else {
+		rp.Size = nil
+	}
+	return rp
+}
+
+// Font sets the font for the run.
+// an empty string removes the parameter
+func (rp *RunProperty) SetFont(font string) *RunProperty {
+	if font == "" {
+		rp.Fonts = nil
+		return rp
+	}
+
+	if rp.Fonts == nil {
+		rp.Fonts = &RunFonts{}
+	}
+
+	rp.Fonts.Ascii = font
+	rp.Fonts.HAnsi = font
+	return rp
+}
+
+// Shading sets the shading properties (type, color, fill) for the run
+// ShdRemove removes the parameter
+func (rp *RunProperty) SetShading(shdType stypes.Shading, color, fill string) *RunProperty {
+	if shdType != stypes.ShdRemove {
+		rp.Shading = NewShading().SetShadingType(shdType).SetColor(color).SetFill(fill)
+	} else {
+		rp.Shading = nil
+	}
+	return rp
+}
+
+// AddHighlight sets the highlight color for the run.
+// false removes the parameter
+func (rp *RunProperty) SetHighlight(color string) *RunProperty {
+	if color != "" {
+		rp.Highlight = NewCTString(color)
+	} else {
+		rp.Highlight = nil
+	}
+	return rp
+}
+
+// AddBold enables bold formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetBold(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Bold = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Bold = nil
+	}
+	return rp
+}
+
+// Italic enables or disables italic formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetItalic(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Italic = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Italic = nil
+	}
+	return rp
+}
+
+// Specifies that the contents of this run shall be displayed with a single horizontal line through the center of the line.
+// false removes the parameter
+func (rp *RunProperty) SetStrike(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Strike = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Strike = nil
+	}
+	return rp
+}
+
+// Specifies that the contents of this run shall be displayed with two horizontal lines through each character displayed on the line
+// false removes the parameter
+func (rp *RunProperty) SetDoubleStrike(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.DoubleStrike = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.DoubleStrike = nil
+	}
+	return rp
+}
+
+// Display All Characters As Capital Letters
+// Any lowercase characters in this text run shall be formatted for display only as their capital letter character equivalents
+// false removes the parameter
+func (rp *RunProperty) SetCaps(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Caps = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Caps = nil
+	}
+	return rp
+}
+
+// Specifies that all small letter characters in this text run shall be formatted for display only as their capital letter character equivalents
+// false removes the parameter
+func (rp *RunProperty) SetSmallCaps(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.SmallCaps = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.SmallCaps = nil
+	}
+	return rp
+}
+
+// Outline enables or disables outline formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetOutline(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Outline = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Outline = nil
+	}
+	return rp
+}
+
+// Shadow enables or disables shadow formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetShadow(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Shadow = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Shadow = nil
+	}
+	return rp
+}
+
+// Emboss enables or disables embossing formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetEmboss(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Emboss = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Emboss = nil
+	}
+	return rp
+}
+
+// Imprint enables or disables imprint formatting for the run.
+// false removes the parameter
+func (rp *RunProperty) SetImprint(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Imprint = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Imprint = nil
+	}
+	return rp
+}
+
+// Do Not Check Spelling or Grammar
+// false removes the parameter
+func (rp *RunProperty) SetNoGrammar(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.NoGrammar = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.NoGrammar = nil
+	}
+	return rp
+}
+
+// Use Document Grid Settings For Inter-Character Spacing
+// false removes the parameter
+func (rp *RunProperty) SetSnapToGrid(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.SnapToGrid = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.SnapToGrid = nil
+	}
+	return rp
+}
+
+// Hidden Text
+// false removes the parameter
+func (rp *RunProperty) SetHideText(value ...bool) *RunProperty {
+	if len(value) == 0 || value[0] {
+		rp.Vanish = NewOnOffStruct(stypes.OnOffTrue)
+	} else {
+		rp.Vanish = nil
+	}
+	return rp
+}
+
+// Spacing sets the spacing between characters in the run.
+// a number less than 1 remove the parameter
+func (rp *RunProperty) SetSpacing(value int) *RunProperty {
+	if value > 0 {
+		rp.Spacing = NewDecimalNum(value)
+	} else {
+		rp.Spacing = nil
+	}
+	return rp
+}
+
+// Underline sets the underline style for the run.
+// UndelineRemove removes the parameter
+func (rp *RunProperty) SetUnderline(value stypes.Underline) *RunProperty {
+	if value == stypes.UnderlineRemove {
+		rp.Underline = nil
+	} else {
+		rp.Underline = NewGenSingleStrVal(value)
+	}
+	return rp
+}
+
+// Style sets the style of the run.
+// An empty string removes the parameter
+func (rp *RunProperty) SetStyle(value string) *RunProperty {
+	if value != "" {
+		rp.Style = NewRunStyle(value)
+	} else {
+		rp.Style = nil
+	}
+	return rp
+}
+
+// SetVerticalAlign sets the vertical alignment for the run text.
+//
+// Parameter: A value from the stypes.VerticalAlignRun type indicating the desired vertical alignment. One of:
+//
+//		VerticalAlignRunBaseline, VerticalAlignRunSuperscript, VerticalAlignRunSubscript
+//	 VerticalAlignRunRemove removes the parameter
+//
+// Returns: The modified Run instance with the updated vertical alignment.
+func (rp *RunProperty) SetVerticalAlign(value stypes.VerticalAlignRun) *RunProperty {
+	if value == stypes.VerticalAlignRunRemove {
+		rp.VertAlign = nil
+	} else {
+		rp.VertAlign = NewGenSingleStrVal(value)
+	}
+	return rp
+}

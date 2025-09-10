@@ -9,9 +9,9 @@ const (
 	OFFICE_DOC_TYPE    = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
 	CORE_PROP_TYPE     = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
 	EXTENDED_PROP_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties"
-	StylesType         = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
-	Header_Type        = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header"
-	Footer_Type        = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer"
+	STYLES_TYPE        = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+	HEADER_TYPE        = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header"
+	FOOTER_TYPE        = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer"
 )
 
 var (

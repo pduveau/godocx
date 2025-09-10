@@ -9,6 +9,7 @@ import (
 type Underline string
 
 const (
+	UnderlineRemove          Underline = ""
 	UnderlineNone            Underline = "none"
 	UnderlineSingle          Underline = "single"
 	UnderlineWords           Underline = "words"

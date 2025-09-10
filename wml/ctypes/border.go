@@ -19,14 +19,15 @@ type Border struct {
 	Size       *int               `xml:"sz,attr,omitempty"`
 }
 
-/*
-new cell border
-@param style: border style
-@param color: border color; @see github.com/pduveau/godocx/wml/color
-@param space: the gap between the border and the cell content
-@param size:  border size
-*/
-func NewCellBorder(style stypes.BorderStyle, color string, space string, size int) *Border {
+// NewBorder create a Border type
+// Parameters:
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - A new border
+func NewBorder(style stypes.BorderStyle, color string, space string, size int) *Border {
 	if size < 0 {
 		size = 0
 	}

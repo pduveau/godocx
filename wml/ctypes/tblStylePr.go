@@ -78,3 +78,33 @@ func (t *TableStyleProp) MarshalXML(e *xml.Encoder, start xml.StartElement) erro
 
 	return e.EncodeToken(start.End())
 }
+
+// Initialize Table Style Conditional Formatting Paragraph Properties
+func (t *TableStyleProp) InitParaProperty() *ParagraphProp {
+	t.ParaProp = &ParagraphProp{}
+	return t.ParaProp
+}
+
+// Initialize Table Style Conditional Formatting Run Properties
+func (t *TableStyleProp) InitRunProperty() *RunProperty {
+	t.RunProp = &RunProperty{}
+	return t.RunProp
+}
+
+// Initialize Table Style Conditional Formatting Table Properties
+func (t *TableStyleProp) InitTableProp() *TableProp {
+	t.TableProp = &TableProp{}
+	return t.TableProp
+}
+
+// Initialize Table Style Conditional Formatting Table Row Properties
+func (t *TableStyleProp) InitRowProperty() *RowProperty {
+	t.RowProp = &RowProperty{}
+	return t.RowProp
+}
+
+// Initialize Table Style Conditional Formatting Table Cell Properties
+func (t *TableStyleProp) InitCellProperty() *CellProperty {
+	t.CellProp = &CellProperty{}
+	return t.CellProp
+}

@@ -26,150 +26,175 @@ func (r *Run) getProp() *ctypes.RunProperty {
 }
 
 // Sets the color of the Run.
-//
-// Example:
-//
-//	modifiedRun := run.Color("FF0000")
-//
 // Parameters:
 //   - colorCode: A string representing the color code (e.g., "FF0000" for red).
 //
 // Returns:
 //   - *Run: The modified Run instance with the updated color.
+//
+// An empty string removes the parameter
 func (r *Run) Color(colorCode string) *Run {
-	r.getProp().Color = ctypes.NewColor(colorCode)
+	r.getProp().SetColor(colorCode)
 	return r
 }
 
 // Sets the size of the Run.
-
-// This method takes an integer parameter representing the desired font size.
-// It updates the size property of the Run instance with the specified size,
-// Example:
-
-// 	modifiedRun := run.Size(12)
-
 // Parameters:
 //   - size: An integer representing the font size.
-
+//
 // Returns:
 //   - *Run: The modified Run instance with the updated size.
+//
+// a zero (0) removes the parameter
 func (r *Run) Size(size uint64) *Run {
-	r.getProp().Size = ctypes.NewFontSize(size * 2)
+	r.getProp().SetSize(size * 2)
 	return r
 }
 
 // Font sets the font for the run.
+// An empty string removes the parameter
 func (r *Run) Font(font string) *Run {
-	if r.getProp().Fonts == nil {
-		r.getProp().Fonts = &ctypes.RunFonts{}
-	}
-
-	r.getProp().Fonts.Ascii = font
-	r.getProp().Fonts.HAnsi = font
+	r.getProp().SetFont(font)
 	return r
 }
 
 // Shading sets the shading properties (type, color, fill) for the run
+// ShdRemove removes the parameter
 func (r *Run) Shading(shdType stypes.Shading, color, fill string) *Run {
-	r.getProp().Shading = ctypes.NewShading().SetShadingType(shdType).SetColor(color).SetFill(fill)
+	r.getProp().SetShading(shdType, color, fill)
 	return r
 }
 
 // AddHighlight sets the highlight color for the run.
+// An empty string removes the parameter
 func (r *Run) Highlight(color string) *Run {
-	r.getProp().Highlight = ctypes.NewCTString(color)
+	r.getProp().SetHighlight(color)
 	return r
 }
 
 // AddBold enables bold formatting for the run.
-func (r *Run) Bold(value bool) *Run {
-	r.getProp().Bold = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Bold(value ...bool) *Run {
+	r.getProp().SetBold(value...)
 	return r
 }
 
 // Italic enables or disables italic formatting for the run.
-func (r *Run) Italic(value bool) *Run {
-	r.getProp().Italic = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Italic(value ...bool) *Run {
+	r.getProp().SetItalic(value...)
 	return r
 }
 
 // Specifies that the contents of this run shall be displayed with a single horizontal line through the center of the line.
-func (r *Run) Strike(value bool) *Run {
-	r.getProp().Strike = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Strike(value ...bool) *Run {
+	r.getProp().SetStrike(value...)
 	return r
 }
 
 // Specifies that the contents of this run shall be displayed with two horizontal lines through each character displayed on the line
-func (r *Run) DoubleStrike(value bool) *Run {
-	r.getProp().DoubleStrike = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) DoubleStrike(value ...bool) *Run {
+	r.getProp().SetDoubleStrike(value...)
 	return r
 }
 
 // Display All Characters As Capital Letters
 // Any lowercase characters in this text run shall be formatted for display only as their capital letter character equivalents
-func (r *Run) Caps(value bool) *Run {
-	r.getProp().Caps = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Caps(value ...bool) *Run {
+	r.getProp().SetCaps(value...)
 	return r
 }
 
 // Specifies that all small letter characters in this text run shall be formatted for display only as their capital letter character equivalents
-func (r *Run) SmallCaps(value bool) *Run {
-	r.getProp().Caps = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) SmallCaps(value ...bool) *Run {
+	r.getProp().SetSmallCaps(value...)
 	return r
 }
 
 // Outline enables or disables outline formatting for the run.
-func (r *Run) Outline(value bool) *Run {
-	r.getProp().Outline = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Outline(value ...bool) *Run {
+	r.getProp().SetOutline(value...)
 	return r
 }
 
 // Shadow enables or disables shadow formatting for the run.
-func (r *Run) Shadow(value bool) *Run {
-	r.getProp().Shadow = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Shadow(value ...bool) *Run {
+	r.getProp().SetShadow(value...)
 	return r
 }
 
 // Emboss enables or disables embossing formatting for the run.
-func (r *Run) Emboss(value bool) *Run {
-	r.getProp().Emboss = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Emboss(value ...bool) *Run {
+	r.getProp().SetEmboss(value...)
 	return r
 }
 
 // Imprint enables or disables imprint formatting for the run.
-func (r *Run) Imprint(value bool) *Run {
-	r.getProp().Imprint = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) Imprint(value ...bool) *Run {
+	r.getProp().SetImprint(value...)
 	return r
 }
 
 // Do Not Check Spelling or Grammar
-func (r *Run) NoGrammer(value bool) *Run {
-	r.getProp().NoGrammar = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) NoGrammar(value ...bool) *Run {
+	r.getProp().SetNoGrammar(value...)
 	return r
 }
 
 // Use Document Grid Settings For Inter-Character Spacing
-func (r *Run) SnapToGrid(value bool) *Run {
-	r.getProp().SnapToGrid = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) SnapToGrid(value ...bool) *Run {
+	r.getProp().SetSnapToGrid(value...)
 	return r
 }
 
 // Hidden Text
-func (r *Run) HideText(value bool) *Run {
-	r.getProp().Vanish = ctypes.OnOffFromBool(value)
+// false removes the parameter
+func (r *Run) HideText(value ...bool) *Run {
+	r.getProp().SetHideText(value...)
 	return r
 }
 
 // Spacing sets the spacing between characters in the run.
+// a number less than 1 remove the parameter
 func (r *Run) Spacing(value int) *Run {
-	r.getProp().Spacing = ctypes.NewDecimalNum(value)
+	r.getProp().SetSpacing(value)
 	return r
 }
 
 // Underline sets the underline style for the run.
+// UndelineRemove removes the parameter
 func (r *Run) Underline(value stypes.Underline) *Run {
-	r.getProp().Underline = ctypes.NewGenSingleStrVal(value)
+	r.getProp().SetUnderline(value)
+	return r
+}
+
+// Style sets the style of the run.
+// An empty string removes the parameter
+func (r *Run) Style(value string) *Run {
+	r.getProp().SetStyle(value)
+	return r
+}
+
+// VerticalAlign sets the vertical alignment for the run text.
+//
+// Parameter: A value from the stypes.VerticalAlignRun type indicating the desired vertical alignment. One of:
+//
+//		VerticalAlignRunBaseline, VerticalAlignRunSuperscript, VerticalAlignRunSubscript
+//	 VerticalAlignRunRemove removes the parameter
+//
+// Returns: The modified Run instance with the updated vertical alignment.
+func (r *Run) VerticalAlign(value stypes.VerticalAlignRun) *Run {
+	r.getProp().SetVerticalAlign(value)
 	return r
 }
 
@@ -189,22 +214,4 @@ func (r *Run) AddBreak(breakType *stypes.BreakType) {
 	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
 		Break: &br,
 	})
-}
-
-// Style sets the style of the run.
-func (r *Run) Style(value string) *Run {
-	r.getProp().Style = ctypes.NewRunStyle(value)
-	return r
-}
-
-// VerticalAlign sets the vertical alignment for the run text.
-//
-// Parameter: A value from the stypes.VerticalAlignRun type indicating the desired vertical alignment. One of:
-//
-//	VerticalAlignRunBaseline, VerticalAlignRunSuperscript, VerticalAlignRunSubscript
-//
-// Returns: The modified Run instance with the updated vertical alignment.
-func (r *Run) VerticalAlign(value stypes.VerticalAlignRun) *Run {
-	r.getProp().VertAlign = ctypes.NewGenSingleStrVal(value)
-	return r
 }

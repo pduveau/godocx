@@ -11,6 +11,7 @@ const (
 	LineSpacingRuleAuto    LineSpacingRule = "auto"    // Automatically Determined Line Height
 	LineSpacingRuleExact   LineSpacingRule = "exact"   // Exact Line Height
 	LineSpacingRuleAtLeast LineSpacingRule = "atLeast" // Minimum Line Height
+	LineSpacingRuleRemove  LineSpacingRule = ""
 )
 
 func LineSpacingRuleFromStr(value string) (LineSpacingRule, error) {

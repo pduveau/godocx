@@ -1,6 +1,7 @@
 package docx
 
 import (
+	"github.com/pduveau/godocx/common/constants"
 	"github.com/pduveau/godocx/wml/ctypes"
 	"github.com/pduveau/godocx/wml/stypes"
 )
@@ -214,8 +215,8 @@ type FreeCell struct {
 }
 
 // Adds paragraph with text and returns Paragraph
-func (c *FreeCell) AddParagraph(text string) *FreeParagraph {
-	p := NewFreeParagraph(text)
+func (c *FreeCell) AddParagraphText(text string) *FreeParagraph {
+	p := NewFreeParagraphText(text)
 	tblContent := ctypes.TCBlockContent{
 		Paragraph: &p._paragraph.ct,
 	}
@@ -226,8 +227,8 @@ func (c *FreeCell) AddParagraph(text string) *FreeParagraph {
 }
 
 // Add empty paragraph without any text and returns Paragraph
-func (c *FreeCell) AddEmptyPara() *FreeParagraph {
-	p := NewFreeEmptyParagraph()
+func (c *FreeCell) AddParagraph() *FreeParagraph {
+	p := NewFreeParagraph()
 	tblContent := ctypes.TCBlockContent{
 		Paragraph: &p._paragraph.ct,
 	}
@@ -265,8 +266,17 @@ func (c *FreeCell) Width(width int, widthType stypes.TableWidth) *FreeCell {
 	return c
 }
 
-func (c *FreeCell) Borders(top *ctypes.Border, left *ctypes.Border, bottom *ctypes.Border, right *ctypes.Border,
-	insideH *ctypes.Border, insideV *ctypes.Border, tl2br *ctypes.Border, tr2bl *ctypes.Border) *FreeCell {
-	c._cell.Borders(top, left, bottom, right, insideH, insideV, tl2br, tr2bl)
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the Cell
+func (c *FreeCell) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *FreeCell {
+	c._cell.Borders(which, style, color, space, size)
 	return c
 }

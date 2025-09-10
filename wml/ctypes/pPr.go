@@ -424,8 +424,8 @@ func (p PPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 @param before: Spacing Above Paragraph in twips
 @param after: Spacing Below Paragraph in twips
 */
-func (pp *ParagraphProp) SetSpacing(before uint64, after uint64) *ParagraphProp {
-	pp.Spacing = NewParagraphSpacing(before, after)
+func (pp *ParagraphProp) SetSpacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *ParagraphProp {
+	pp.Spacing = NewParagraphSpacing(before, after, line, lineRule)
 	return pp
 }
 

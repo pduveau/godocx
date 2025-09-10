@@ -52,20 +52,20 @@ func (rd *RootDoc) GetStyleByID(styleID string, styleType stypes.StyleType) *cty
 // ErrorDifferentTypeStyleAlreadyExists error is return otherwise it is replaced.
 // If no matching style is found then the provided style is append to the list of styles.
 
-func (d *RootDoc) AddOrReplaceStyle(style ctypes.Style) error {
+func (d *RootDoc) AddOrReplaceStyle(style *ctypes.Style) error {
 	if *style.ID == "" {
 		return &ErrorInvalidStyleDefinition{}
 	}
 	for i, t := range d.styles.ct.StyleList {
 		if t.ID == style.ID {
 			if t.Type == style.Type {
-				d.styles.ct.StyleList[i] = style
+				d.styles.ct.StyleList[i] = *style
 				return nil
 			}
 			return &ErrorDifferentTypeStyleAlreadyExists{}
 		}
 	}
-	d.styles.ct.StyleList = append(d.styles.ct.StyleList, style)
+	d.styles.ct.StyleList = append(d.styles.ct.StyleList, *style)
 	return nil
 }
 
@@ -76,7 +76,6 @@ func NewStyleParagraph(id, name string) *ctypes.Style {
 		ID:          stypes.NewString(id),
 		Name:        ctypes.NewCTString(name),
 		QFormat:     &ctypes.OnOff{},
-		ParaProp:    &ctypes.ParagraphProp{},
 	}
 }
 
@@ -88,6 +87,5 @@ func NewStyleTable(id, name string) *ctypes.Style {
 		Name:        ctypes.NewCTString(name),
 		BasedOn:     ctypes.NewCTString("TableauNormal"),
 		UIPriority:  ctypes.NewDecimalNum(99),
-		ParaProp:    &ctypes.ParagraphProp{},
 	}
 }

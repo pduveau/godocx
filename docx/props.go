@@ -3,7 +3,6 @@ package docx
 import (
 	"bytes"
 	"encoding/xml"
-	"io"
 
 	"github.com/pduveau/godocx/common/constants"
 )
@@ -13,175 +12,164 @@ type decodeDcTerms struct {
 	Type string `xml:"xsi:type,attr"`
 }
 
-// CoreProperties represents the core properties of a document, such as title, creator, and version.
-// It is used to store metadata information about the document.
-type coreProperties struct {
-	Category       string
-	ContentStatus  string
-	Created        string
-	Creator        string
-	Description    string
-	Identifier     string
-	Keywords       string
-	LastModifiedBy string
-	Modified       string
-	Revision       string
-	Subject        string
-	Title          string
-	Language       string
-	Version        string
+// sourceCoreProps is an intermediate structure used for decoding XML data related to core properties.
+type CoreProperties struct {
+	XMLName        xml.Name      `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties coreProperties"`
+	Title          string        `xml:"http://purl.org/dc/elements/1.1/ title"`
+	Subject        string        `xml:"http://purl.org/dc/elements/1.1/ subject"`
+	Creator        string        `xml:"http://purl.org/dc/elements/1.1/ creator"`
+	Keywords       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties keywords"`
+	Description    string        `xml:"http://purl.org/dc/elements/1.1/ description"`
+	LastModifiedBy string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties lastModifiedBy"`
+	Revision       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties revision,omitempty"`
+	Created        decodeDcTerms `xml:"http://purl.org/dc/terms/ created"`
+	Modified       decodeDcTerms `xml:"http://purl.org/dc/terms/ modified"`
+	Category       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties category,omitempty"`
+	ContentStatus  string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties contentStatus,omitempty"`
 	filename       string
 }
 
-// sourceCoreProps is an intermediate structure used for decoding XML data related to core properties.
-type sourceCoreProps struct {
-	XMLName        xml.Name       `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties coreProperties"`
-	Title          string         `xml:"http://purl.org/dc/elements/1.1/ title,omitempty"`
-	Subject        string         `xml:"http://purl.org/dc/elements/1.1/ subject,omitempty"`
-	Creator        string         `xml:"http://purl.org/dc/elements/1.1/ creator"`
-	Keywords       string         `xml:"keywords,omitempty"`
-	Description    string         `xml:"http://purl.org/dc/elements/1.1/ description,omitempty"`
-	LastModifiedBy string         `xml:"lastModifiedBy"`
-	Language       string         `xml:"http://purl.org/dc/elements/1.1/ language,omitempty"`
-	Identifier     string         `xml:"http://purl.org/dc/elements/1.1/ identifier,omitempty"`
-	Revision       string         `xml:"revision,omitempty"`
-	Created        *decodeDcTerms `xml:"http://purl.org/dc/terms/ created"`
-	Modified       *decodeDcTerms `xml:"http://purl.org/dc/terms/ modified"`
-	ContentStatus  string         `xml:"contentStatus,omitempty"`
-	Category       string         `xml:"category,omitempty"`
-	Version        string         `xml:"version,omitempty"`
+var propsAttrsOrder = []string{
+	"xmlns:cp", "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
+	"xmlns:dc", "http://purl.org/dc/elements/1.1/",
+	"xmlns:dcterms", "http://purl.org/dc/terms/",
+	"xmlns:dcmitype", "http://purl.org/dc/dcmitype/",
+	"xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance",
 }
 
-// finalCoreProps is the final structure used for encoding core properties data to XML.
-// type finalCoreProps struct {
-// 	FilePath       string       `xml:"-"`
-// 	XMLName        xml.Name     `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties coreProperties"`
-// 	Dc             string       `xml:"xmlns:dc,attr"`
-// 	Dcterms        string       `xml:"xmlns:dcterms,attr"`
-// 	Dcmitype       string       `xml:"xmlns:dcmitype,attr"`
-// 	XSI            string       `xml:"xmlns:xsi,attr"`
-// 	Title          string       `xml:"dc:title,omitempty"`
-// 	Subject        string       `xml:"dc:subject,omitempty"`
-// 	Creator        string       `xml:"dc:creator"`
-// 	Keywords       string       `xml:"keywords,omitempty"`
-// 	Description    string       `xml:"dc:description,omitempty"`
-// 	LastModifiedBy string       `xml:"lastModifiedBy"`
-// 	Language       string       `xml:"dc:language,omitempty"`
-// 	Identifier     string       `xml:"dc:identifier,omitempty"`
-// 	Revision       string       `xml:"revision,omitempty"`
-// 	Created        *docxDcTerms `xml:"dcterms:created"`
-// 	Modified       *docxDcTerms `xml:"dcterms:modified"`
-// 	ContentStatus  string       `xml:"contentStatus,omitempty"`
-// 	Category       string       `xml:"category,omitempty"`
-// 	Version        string       `xml:"version,omitempty"`
-// }
+func (cp CoreProperties) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
+	start.Name.Local = "cp:coreProperties"
+
+	for i := 0; i < len(propsAttrsOrder); {
+		attr := xml.Attr{Name: xml.Name{Local: docAttrsOrder[i]}, Value: docAttrsOrder[i+1]}
+		start.Attr = append(start.Attr, attr)
+		i += 2
+	}
+
+	err = e.EncodeToken(start)
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Title, xml.StartElement{Name: xml.Name{Local: "dc:title"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Subject, xml.StartElement{Name: xml.Name{Local: "dc:subject"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Creator, xml.StartElement{Name: xml.Name{Local: "dc:creator"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Keywords, xml.StartElement{Name: xml.Name{Local: "cp:keywords"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Description, xml.StartElement{Name: xml.Name{Local: "dc:description"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.LastModifiedBy, xml.StartElement{Name: xml.Name{Local: "cp:lastModifiedBy"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Revision, xml.StartElement{Name: xml.Name{Local: "cp:revision"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Created, xml.StartElement{Name: xml.Name{Local: "dcterms:created"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Modified, xml.StartElement{Name: xml.Name{Local: "dcterms:modified"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.Category, xml.StartElement{Name: xml.Name{Local: "cp:category"}})
+	if err != nil {
+		return err
+	}
+	err = e.EncodeElement(cp.ContentStatus, xml.StartElement{Name: xml.Name{Local: "cp:contentStatus"}})
+	if err != nil {
+		return err
+	}
+	return e.EncodeToken(xml.EndElement{Name: start.Name})
+}
 
 // ExtendedProperties represents extended properties of a document, such as application details and statistics.
 // It is used to store additional metadata information about the document.
-type ExtendedProperties struct {
-	Application       string
-	ScaleCrop         bool
-	DocSecurity       int
-	Company           string
-	LinksUpToDate     bool
-	HyperlinksChanged bool
-	AppVersion        string
-}
+// type ExtendedProperties struct {
+// 	Application       string
+// 	ScaleCrop         bool
+// 	DocSecurity       int
+// 	Company           string
+// 	LinksUpToDate     bool
+// 	HyperlinksChanged bool
+// 	AppVersion        string
+// }
 
 // ctExtendedProperties is the structure used for encoding extended properties data to XML.
-type ctExtendedProperties struct {
-	FilePath             string         `xml:"-"`
-	XMLName              xml.Name       `xml:"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties Properties"`
-	VT                   string         `xml:"xmlns:vt,attr"`
-	Template             *string        `xml:"Template,omitempty"`
-	TotalTime            *int           `xml:"TotalTime,omitempty"`
-	Pages                *int           `xml:"Pages,omitempty"`
-	Words                *int           `xml:"Words,omitempty"`
-	Characters           *int           `xml:"Characters,omitempty"`
-	Application          *string        `xml:"Application,omitempty"`
-	DocSecurity          *int           `xml:"DocSecurity,omitempty"`
-	Lines                *int           `xml:"Lines,omitempty"`
-	Paragraphs           *int           `xml:"Paragraphs,omitempty"`
-	ScaleCrop            *bool          `xml:"ScaleCrop,omitempty"`
-	HeadingPairs         *HeadingPairs  `xml:"HeadingPairs,omitempty"`
-	TitlesOfParts        *TitlesOfParts `xml:"TitlesOfParts,omitempty"`
-	Manager              *string        `xml:"Manager,omitempty"`
-	Company              *string        `xml:"Company,omitempty"`
-	LinksUpToDate        *bool          `xml:"LinksUpToDate,omitempty"`
-	CharactersWithSpaces *int           `xml:"CharactersWithSpaces,omitempty"`
-	SharedDoc            *bool          `xml:"SharedDoc,omitempty"`
-	HyperlinkBase        *string        `xml:"HyperlinkBase,omitempty"`
-	HyperlinksChanged    *bool          `xml:"HyperlinksChanged,omitempty"`
-	AppVersion           *string        `xml:"AppVersion,omitempty"`
-}
+// type ctExtendedProperties struct {
+// 	filename             string
+// 	XMLName              xml.Name       `xml:"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties Properties"`
+// 	VT                   string         `xml:"xmlns:vt,attr"`
+// 	Template             *string        `xml:"Template,omitempty"`
+// 	TotalTime            *int           `xml:"TotalTime,omitempty"`
+// 	Pages                *int           `xml:"Pages,omitempty"`
+// 	Words                *int           `xml:"Words,omitempty"`
+// 	Characters           *int           `xml:"Characters,omitempty"`
+// 	Application          *string        `xml:"Application,omitempty"`
+// 	DocSecurity          *int           `xml:"DocSecurity,omitempty"`
+// 	Lines                *int           `xml:"Lines,omitempty"`
+// 	Paragraphs           *int           `xml:"Paragraphs,omitempty"`
+// 	ScaleCrop            *bool          `xml:"ScaleCrop,omitempty"`
+// 	HeadingPairs         *HeadingPairs  `xml:"HeadingPairs,omitempty"`
+// 	TitlesOfParts        *TitlesOfParts `xml:"TitlesOfParts,omitempty"`
+// 	Manager              *string        `xml:"Manager,omitempty"`
+// 	Company              *string        `xml:"Company,omitempty"`
+// 	LinksUpToDate        *bool          `xml:"LinksUpToDate,omitempty"`
+// 	CharactersWithSpaces *int           `xml:"CharactersWithSpaces,omitempty"`
+// 	SharedDoc            *bool          `xml:"SharedDoc,omitempty"`
+// 	HyperlinkBase        *string        `xml:"HyperlinkBase,omitempty"`
+// 	HyperlinksChanged    *bool          `xml:"HyperlinksChanged,omitempty"`
+// 	AppVersion           *string        `xml:"AppVersion,omitempty"`
+// }
 
 // HeadingPairs represents a set of heading pairs used in extended properties.
-type HeadingPairs struct {
-	Vector Vector `xml:"HeadingPairs"`
-}
+// type HeadingPairs struct {
+// 	Vector Vector `xml:"HeadingPairs"`
+// }
 
 // TitlesOfParts represents a set of titles of parts used in extended properties.
-type TitlesOfParts struct {
-	Vector Vector `xml:"TitlesOfParts"`
-}
+// type TitlesOfParts struct {
+// 	Vector Vector `xml:"TitlesOfParts"`
+// }
 
 // Vector represents a vector structure used in extended properties.
-type Vector struct {
-	Size     int       `xml:"size,attr"`
-	BaseType string    `xml:"baseType,attr"`
-	Variant  []Variant `xml:"variant,omitempty"`
-}
+// type Vector struct {
+// 	Size     int       `xml:"size,attr"`
+// 	BaseType string    `xml:"baseType,attr"`
+// 	Variant  []Variant `xml:"variant,omitempty"`
+// }
 
 // Variant represents a variant structure used in extended properties.
-type Variant struct {
-	LPStr string `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes lpstr,omitempty"`
-	I4    int    `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes i4,omitempty"`
-}
-
-// xmlNewDecoder creates a new XML decoder instance for the given reader.
-// It returns the decoder, and it is used for decoding XML data.
-func xmlNewDecoder(rdr io.Reader) (ret *xml.Decoder) {
-	ret = xml.NewDecoder(rdr)
-	// ret.CharsetReader = f.CharsetReader
-	return
-}
+// type Variant struct {
+// 	LPStr string `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes lpstr,omitempty"`
+// 	I4    int    `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes i4,omitempty"`
+// }
 
 // LoadDocProps decodes the provided XML data and returns a CoreProperties instance.
 // It is used to load core properties from the document file.
 //
 // Parameters:
+//   - filename: The XML data representing the core properties of the document.
 //   - fileBytes: The XML data representing the core properties of the document.
 //
 // Returns:
-//   - cp: The CoreProperties instance containing the decoded core properties.
 //   - err: An error, if any occurred during the decoding process.
-func (rd *RootDoc) LoadDocProps(filename string, fileBytes []byte) (cp *coreProperties, err error) {
-	core := new(sourceCoreProps)
-
-	if err = xmlNewDecoder(bytes.NewReader(constants.TranslateNamespace(fileBytes))).
-		Decode(core); err != nil && err != io.EOF {
-		return
-	}
-	cp, err = &coreProperties{
-		Category:       core.Category,
-		ContentStatus:  core.ContentStatus,
-		Creator:        core.Creator,
-		Description:    core.Description,
-		Identifier:     core.Identifier,
-		Keywords:       core.Keywords,
-		LastModifiedBy: core.LastModifiedBy,
-		Revision:       core.Revision,
-		Subject:        core.Subject,
-		Title:          core.Title,
-		Language:       core.Language,
-		Version:        core.Version,
-		filename:       filename,
-	}, nil
-	if core.Created != nil {
-		cp.Created = core.Created.Text
-	}
-	if core.Modified != nil {
-		cp.Modified = core.Modified.Text
-	}
-	return
+func (rd *RootDoc) loadDocProps(filename string, fileBytes []byte) error {
+	dec := xml.NewDecoder(bytes.NewReader(constants.TranslateNamespace(fileBytes)))
+	rd.CoreProps.filename = filename
+	return dec.Decode(&rd.CoreProps)
 }

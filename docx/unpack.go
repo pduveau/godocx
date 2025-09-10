@@ -6,18 +6,17 @@ import (
 	"fmt"
 	"io"
 	"path"
+	"strconv"
 	"strings"
 
 	"github.com/pduveau/godocx/common/constants"
 )
 
 // getRelsURI returns the URI of the .rels file for the specified OPC file.
-func getRelsURI(filePath string) (*string, error) {
-	baseURI := path.Dir(filePath)
-	_, fileName := path.Split(filePath)
+func getRelsURI(filePath string) string {
+	baseURI, fileName := path.Split(filePath)
 	relsFilename := fmt.Sprintf("%s.rels", fileName)
-	relsURI := path.Join(baseURI, "_rels", relsFilename)
-	return &relsURI, nil
+	return path.Join(baseURI, "_rels", relsFilename)
 }
 
 func readFileFromZip(file *zip.File) ([]byte, error) {
@@ -66,7 +65,10 @@ func Unpack(content *[]byte) (*RootDoc, error) {
 	}
 
 	// Load content type details
-	ctBytes := fileIndex[constants.ConentTypeFileIdx]
+	ctBytes, ok := fileIndex[constants.ConentTypeFileIdx]
+	if !ok {
+		return nil, fmt.Errorf("not a Word document : no [Content_Types].xml at the root")
+	}
 	err = rd.loadContentTypes(ctBytes)
 	if err != nil {
 		return nil, err
@@ -75,17 +77,17 @@ func Unpack(content *[]byte) (*RootDoc, error) {
 
 	rd.imageCount = 0
 
-	rootRelURI, err := getRelsURI("")
-	if err != nil {
-		return nil, err
-	}
+	rootRelURI := getRelsURI("")
 
-	rootRelBytes := fileIndex[*rootRelURI]
-	err = rd.loadRelationShips(*rootRelURI, rootRelBytes)
+	rootRelBytes, ok := fileIndex[rootRelURI]
+	if !ok {
+		return nil, fmt.Errorf("not a Word document : %s does not exist", rootRelURI)
+	}
+	err = rd.loadRelationShips(rootRelURI, rootRelBytes)
 	if err != nil {
 		return nil, err
 	}
-	delete(fileIndex, *rootRelURI)
+	delete(fileIndex, rootRelURI)
 
 	var docPath string
 
@@ -93,66 +95,74 @@ func Unpack(content *[]byte) (*RootDoc, error) {
 		switch relation.Type {
 		case constants.OFFICE_DOC_TYPE:
 			docPath = relation.Target
+			// Load document
+			docFile, ok := fileIndex[docPath]
+			if !ok {
+				return nil, fmt.Errorf("corrupted Word document : %s does not exist", docPath)
+			}
+			err = rd.loadDocXml(docPath, docFile)
+			if err != nil {
+				return nil, err
+			}
+			delete(fileIndex, docPath)
+		case constants.CORE_PROP_TYPE:
+			data, ok := fileIndex[relation.Target]
+			if ok {
+				err = rd.loadDocProps(relation.Target, data)
+				if err != nil {
+					return nil, err
+				}
+				delete(fileIndex, relation.Target)
+			}
 		}
 	}
 
 	if docPath == "" {
 		return nil, fmt.Errorf("root officeDocument type not found")
 	}
+	wordDir := path.Dir(docPath)
 
-	docRelURI, err := getRelsURI(docPath)
+	docRelURI := getRelsURI(docPath)
 	if err != nil {
 		return nil, err
 	}
-
-	// Load document
-	docFile := fileIndex[docPath]
-	err = rd.loadDocXml(docPath, docFile)
-	if err != nil {
-		return nil, err
-	}
-	delete(fileIndex, docPath)
 
 	// Load Relationship details
-	docRelFile := fileIndex[*docRelURI]
-	err = rd.loadRelationShips(*docRelURI, docRelFile)
+	docRelFile, ok := fileIndex[docRelURI]
+	if !ok {
+		return nil, fmt.Errorf("corrupted Word document : %s does not exist", docPath)
+	}
+	err = rd.loadRelationShips(docRelURI, docRelFile)
 	if err != nil {
 		return nil, err
 	}
-	delete(fileIndex, *rootRelURI)
-
-	wordDir := path.Dir(docPath)
+	delete(fileIndex, rootRelURI)
 
 	rID := 0
 	for _, relation := range rd.rootRels.Relationships {
-		rID += 1
-		switch relation.Type {
-		case constants.StylesType:
-			sFileName := relation.Target
-			if sFileName == "" {
-				continue
-			}
-			stylesPath := path.Join(wordDir, sFileName)
+		id, _ := strconv.Atoi(relation.ID)
+		rID = max(rID, id)
+		sFileName := relation.Target
+		filePath := path.Join(wordDir, sFileName)
+		fileData, ok := fileIndex[filePath]
+		if sFileName == "" || !ok {
+			continue
+		}
 
+		switch relation.Type {
+		case constants.STYLES_TYPE:
 			//Load Styles
-			stylesFile := fileIndex[stylesPath]
-			err = rd.loadStyles(stylesPath, stylesFile)
+			err = rd.loadStyles(filePath, fileData)
 			if err != nil {
 				return nil, err
 			}
-			delete(fileIndex, stylesPath)
+			delete(fileIndex, filePath)
 
-		case constants.Header_Type:
+		case constants.HEADER_TYPE:
 			fallthrough
-		case constants.Footer_Type:
-			sFileName := relation.Target
-			if sFileName == "" {
-				continue
-			}
-			filePath := path.Join(wordDir, sFileName)
+		case constants.FOOTER_TYPE:
 
-			//Load Styles
-			fileData := fileIndex[filePath]
+			//Load Header and Footer
 			err := rd.loadHeaderFooter(filePath, fileData)
 			if err != nil {
 				return nil, err

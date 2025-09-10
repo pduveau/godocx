@@ -84,3 +84,39 @@ func (s *Shading) SetShadingType(shdType stypes.Shading) *Shading {
 	s.Val = shdType
 	return s
 }
+
+// ThemeColor sets the theme color for the shading.
+func (s *Shading) SetThemeColor(color stypes.ThemeColor) *Shading {
+	s.ThemeColor = &color
+	return s
+}
+
+// ThemeFill sets the theme fill for the shading.
+func (s *Shading) SetThemeFill(fill stypes.ThemeColor) *Shading {
+	s.ThemeFill = &fill
+	return s
+}
+
+// ThemeTint sets the theme tint for the shading.
+func (s *Shading) SetThemeTint(value string) *Shading {
+	s.ThemeTint = &value
+	return s
+}
+
+// ThemeShade sets the theme shade for the shading.
+func (s *Shading) SetThemeShade(value string) *Shading {
+	s.ThemeShade = &value
+	return s
+}
+
+// ThemeTint sets the theme tint for the shading.
+func (s *Shading) SetThemeFillTint(value string) *Shading {
+	s.ThemeFillTint = &value
+	return s
+}
+
+// ThemeShade sets the theme shade for the shading.
+func (s *Shading) SetThemeFillShade(value string) *Shading {
+	s.ThemeFillShade = &value
+	return s
+}

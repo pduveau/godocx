@@ -9,6 +9,7 @@ import (
 type VerticalAlignRun string
 
 const (
+	VerticalAlignRunRemove      VerticalAlignRun = ""            // Regular Vertical Positioning
 	VerticalAlignRunBaseline    VerticalAlignRun = "baseline"    // Regular Vertical Positioning
 	VerticalAlignRunSuperscript VerticalAlignRun = "superscript" // Superscript
 	VerticalAlignRunSubscript   VerticalAlignRun = "subscript"   // Subscript

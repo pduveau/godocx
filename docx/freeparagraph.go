@@ -15,7 +15,7 @@ func (p *FreeParagraph) GetCT() *ctypes.Paragraph {
 	return p._paragraph.GetCT()
 }
 
-// AddParagraph adds a new paragraph with the specified text to the document.
+// NewFreeParagraphText Create a free paragraph with the specified text.
 // It returns the created FreeParagraph instance.
 //
 // Parameters:
@@ -27,7 +27,7 @@ func (p *FreeParagraph) GetCT() *ctypes.Paragraph {
 // Warning:
 //   As the paragraph is not linked to a document inserting relations (images, hyperlinks...) are implemented
 
-func NewFreeParagraph(text string) *FreeParagraph {
+func NewFreeParagraphText(text string) *FreeParagraph {
 	p := &Paragraph{}
 	p.AddText(text)
 	return &FreeParagraph{
@@ -35,7 +35,7 @@ func NewFreeParagraph(text string) *FreeParagraph {
 	}
 }
 
-// AddParagraph adds a new paragraph with the specified text to the document.
+// NewFreeParagraph Create a free paragraph.
 // It returns the created FreeParagraph instance.
 //
 // Parameters:
@@ -47,7 +47,7 @@ func NewFreeParagraph(text string) *FreeParagraph {
 // Warning:
 //   As the paragraph is not linked to a document inserting relations (images, hyperlinks...) are implemented
 
-func NewFreeEmptyParagraph() *FreeParagraph {
+func NewFreeParagraph() *FreeParagraph {
 	p := &Paragraph{}
 	return &FreeParagraph{
 		_paragraph: p,
@@ -58,8 +58,8 @@ func NewFreeEmptyParagraph() *FreeParagraph {
 @param before: Spacing Above Paragraph in twips
 @param after: Spacing Below Paragraph in twips
 */
-func (p *FreeParagraph) Spacing(before uint64, after uint64) *FreeParagraph {
-	p._paragraph.Spacing(before, after)
+func (p *FreeParagraph) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *FreeParagraph {
+	p._paragraph.Spacing(before, after, line, lineRule)
 	return p
 }
 

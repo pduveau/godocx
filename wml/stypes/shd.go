@@ -10,6 +10,7 @@ type Shading string
 
 // List of valid Shading values.
 const (
+	ShdRemove                Shading = ""
 	ShdNil                   Shading = "nil"
 	ShdClear                 Shading = "clear"
 	ShdSolid                 Shading = "solid"

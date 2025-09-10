@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"strconv"
 
+	"github.com/pduveau/godocx/common/constants"
 	"github.com/pduveau/godocx/wml/stypes"
 )
 
@@ -286,4 +287,161 @@ func (t TblPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
+}
+
+func (c *TableProp) SetStyle(id string) *TableProp {
+	c.Style = NewCTString(id)
+	return c
+}
+
+// 2. Floating Table Positioning
+func (c *TableProp) SetFloatPos(floatpos *FloatPos) *TableProp {
+	c.FloatPos = floatpos
+	return c
+}
+
+// 3.Floating Table Allows Other Tables to Overlap
+func (c *TableProp) SetOverlap(value string) *TableProp {
+	v, err := stypes.TblOverlapFromStr(value)
+	if err == nil {
+		c.Overlap = NewGenSingleStrVal(v)
+	}
+	return c
+}
+
+// 4. Visually Right to Left Table
+func (c *TableProp) SetBidiVisual(value ...bool) *TableProp {
+	if len(value) == 0 || value[0] {
+		c.BidiVisual = &OnOff{}
+	} else {
+		c.BidiVisual = nil
+	}
+	return c
+}
+
+// 5. Number of Rows in Row Band
+func (c *TableProp) SetRowCountInRowBand(n int) *TableProp {
+	if n > 0 {
+		c.RowCountInRowBand = NewDecimalNum(n)
+	} else {
+		c.RowCountInRowBand = nil
+	}
+	return c
+}
+
+// 6. Number of Columns in Column Band
+func (c *TableProp) SetRowCountInColBand(n int) *TableProp {
+	if n > 0 {
+		c.RowCountInColBand = NewDecimalNum(n)
+	} else {
+		c.RowCountInColBand = nil
+	}
+	return c
+}
+
+// 7. Preferred Table Width
+func (c *TableProp) SetWidth(width int, widthType stypes.TableWidth) *TableProp {
+	if width > 0 {
+		c.Width = NewTableWidth(width, widthType)
+	} else {
+		c.Width = nil
+	}
+	return c
+}
+
+// 8.Table Alignment
+func (c *TableProp) SetJustification(jc stypes.Justification) *TableProp {
+	c.Justification = NewGenSingleStrVal(jc)
+	return c
+}
+
+// 9.Table Cell Spacing Default
+func (c *TableProp) SetCellSpacing(width int, widthType stypes.TableWidth) *TableProp {
+	if width > 0 {
+		c.CellSpacing = NewTableWidth(width, widthType)
+	} else {
+		c.CellSpacing = nil
+	}
+	return c
+}
+
+// 10. Table Indent from Leading Margin
+func (c *TableProp) SetIndent(width int, widthType stypes.TableWidth) *TableProp {
+	if width > 0 {
+		c.Indent = NewTableWidth(width, widthType)
+	} else {
+		c.Indent = nil
+	}
+	return c
+}
+
+// 11. Table Indent from Leading Margin
+
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the CellProperty
+func (c *TableProp) SetBorders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *TableProp {
+	g := c.Borders
+	b := NewBorder(border, color, space, size)
+	for _, f := range v_border_list {
+		switch which & f {
+		case constants.BORDER_TOP:
+			g.Top = b
+		case constants.BORDER_LEFT:
+			g.Left = b
+		case constants.BORDER_BOTTOM:
+			g.Bottom = b
+		case constants.BORDER_RIGHT:
+			g.Right = b
+		case constants.BORDER_INSIDEH:
+			g.InsideH = b
+		case constants.BORDER_INSIDEV:
+			g.InsideV = b
+		}
+	}
+	return c
+}
+
+// 12. Table Shading
+func (c *TableProp) SetShading(shading *Shading) *TableProp {
+	c.Shading = shading
+	return c
+}
+
+// 13. Table Layout
+func (c *TableProp) SetLayout(layout *TableLayout) *TableProp {
+	c.Layout = layout
+	return c
+}
+
+// 14. Table Cell Margin Defaults
+func (c *TableProp) SetCellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *TableProp {
+	g := c.CellMargin
+	b := NewTableWidth(width, widthType)
+	for _, f := range v_margin_list {
+		switch which & f {
+		case constants.MARGIN_TOP:
+			g.Top = b
+		case constants.MARGIN_LEFT:
+			g.Left = b
+		case constants.MARGIN_BOTTOM:
+			g.Bottom = b
+		case constants.MARGIN_RIGHT:
+			g.Right = b
+		}
+	}
+	return c
+}
+
+// 15. Table Style Conditional Formatting Settings
+func (c *TableProp) SetLook(look *TableLook) *TableProp {
+	c.Look = look
+	return c
 }

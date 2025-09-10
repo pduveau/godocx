@@ -41,7 +41,7 @@ func (rd *RootDoc) AddTableOfItems(itemSelector, styleName string) {
 
 	item := fmt.Sprintf(` TOC \h \z \c "%s" `, itemSelector)
 
-	paraStyle := ctypes.Style{
+	paraStyle := &ctypes.Style{
 		Type:           stypes.NewStyleType(stypes.StyleTypeParagraph),
 		CustomStyle:    stypes.NewOnOff(stypes.OnOffOne),
 		ID:             stypes.NewString(styleID),

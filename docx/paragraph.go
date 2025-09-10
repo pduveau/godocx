@@ -262,8 +262,8 @@ func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch)
 // - after: Spacing Below Paragraph in twips
 //
 // Returns: ref to paragraph for subsequent call
-func (p *Paragraph) Spacing(before uint64, after uint64) *Paragraph {
-	p.ct.Property.SetSpacing(before, after)
+func (p *Paragraph) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *Paragraph {
+	p.ct.Property.SetSpacing(before, after, line, lineRule)
 	return p
 }
 
