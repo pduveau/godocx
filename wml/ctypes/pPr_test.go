@@ -23,8 +23,8 @@ func TestParagraphProp(t *testing.T) {
 	}
 
 	expectedParagraphProp := ctypes.ParagraphProp{
-		Style:         ctypes.NewCTString("Heading1"),
-		Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+		Style_v:         ctypes.NewCTString("Heading1"),
+		Justification_v: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
 	}
 
 	reporter := DiffReporter{}
@@ -52,71 +52,71 @@ func TestDefaultParagraphStyle(t *testing.T) {
 }
 func TestParagraphProp_MarshalUnmarshal(t *testing.T) {
 	paraProp := ctypes.ParagraphProp{
-		Style: &ctypes.CTString{
+		Style_v: &ctypes.CTString{
 			Val: "teststyle",
 		},
-		NumProp: &ctypes.NumProp{
+		NumProp_v: &ctypes.NumProp{
 			ILvl: ctypes.NewDecimalNum(10),
 		},
-		Indent: &ctypes.Indent{
-			Left: stypes.NewInt(10),
+		Indent_v: &ctypes.Indent{
+			Left_v: stypes.NewInt(10),
 		},
-		Spacing: &ctypes.Spacing{
+		Spacing_v: &ctypes.Spacing{
 			After: stypes.NewUint64(10),
 		},
-		Border: &ctypes.ParaBorder{
+		Border_v: &ctypes.ParaBorder{
 			Top: &ctypes.Border{
 				Val: "single",
 			},
 		},
-		FrameProp: &ctypes.FrameProp{
+		FrameProp_v: &ctypes.FrameProp{
 			Width: stypes.NewInt64(10),
 		},
-		KeepNext:            &ctypes.OnOff{},
-		KeepLines:           &ctypes.OnOff{},
-		PageBreakBefore:     &ctypes.OnOff{},
-		WindowControl:       &ctypes.OnOff{},
-		SuppressLineNmbrs:   &ctypes.OnOff{},
-		SuppressAutoHyphens: &ctypes.OnOff{},
-		Kinsoku:             &ctypes.OnOff{},
-		WordWrap:            &ctypes.OnOff{},
-		OverflowPunct:       &ctypes.OnOff{},
-		TopLinePunct:        &ctypes.OnOff{},
-		AutoSpaceDE:         &ctypes.OnOff{},
-		AutoSpaceDN:         &ctypes.OnOff{},
-		Bidi:                &ctypes.OnOff{},
-		AdjustRightInd:      &ctypes.OnOff{},
-		SnapToGrid:          &ctypes.OnOff{},
-		CtxlSpacing:         &ctypes.OnOff{},
-		MirrorIndents:       &ctypes.OnOff{},
-		SuppressOverlap:     &ctypes.OnOff{},
-		Shading: &ctypes.Shading{
+		KeepNext_v:            &ctypes.OnOff{},
+		KeepLines_v:           &ctypes.OnOff{},
+		PageBreakBefore_v:     &ctypes.OnOff{},
+		WindowControl_v:       &ctypes.OnOff{},
+		SuppressLineNmbrs_v:   &ctypes.OnOff{},
+		SuppressAutoHyphens_v: &ctypes.OnOff{},
+		Kinsoku_v:             &ctypes.OnOff{},
+		WordWrap_v:            &ctypes.OnOff{},
+		OverflowPunct_v:       &ctypes.OnOff{},
+		TopLinePunct_v:        &ctypes.OnOff{},
+		AutoSpaceDE_v:         &ctypes.OnOff{},
+		AutoSpaceDN_v:         &ctypes.OnOff{},
+		Bidi_v:                &ctypes.OnOff{},
+		AdjustRightInd_v:      &ctypes.OnOff{},
+		SnapToGrid_v:          &ctypes.OnOff{},
+		CtxlSpacing_v:         &ctypes.OnOff{},
+		MirrorIndents_v:       &ctypes.OnOff{},
+		SuppressOverlap_v:     &ctypes.OnOff{},
+		Shading_v: &ctypes.Shading{
 			Val: stypes.ShdDiagStripe,
 		},
-		TextDirection:    ctypes.NewGenSingleStrVal(stypes.TextDirectionBtLr),
-		TextAlignment:    ctypes.NewGenSingleStrVal(stypes.TextAlignAuto),
-		TextboxTightWrap: ctypes.NewGenSingleStrVal(stypes.TextboxTightWrapAllLines),
-		Tabs: ctypes.Tabs{
+		TextDirection_v:    ctypes.NewGenSingleStrVal(stypes.TextDirectionBottomToTopLeftToRight),
+		TextAlignment_v:    ctypes.NewGenSingleStrVal(stypes.TextAlignAuto),
+		TextboxTightWrap_v: ctypes.NewGenSingleStrVal(stypes.TextboxTightWrapAllLines),
+		Tabs_v: ctypes.Tabs{
 			Tab: []ctypes.Tab{
 				{
 					Val: stypes.CustTabStopBar,
 				},
 			},
 		},
-		OutlineLvl: &ctypes.DecimalNum{
+		OutlineLvl_v: &ctypes.DecimalNum{
 			Val: 10000,
 		},
-		DivID: &ctypes.DecimalNum{
+		DivID_v: &ctypes.DecimalNum{
 			Val: 2222222,
 		},
-		ConfStyle: &ctypes.ConfStyle{
+		ConfStyle_v: &ctypes.ConfStyle{
 			Val: "cnftest",
 		},
 		RunProperty: &ctypes.RunProperty{
 			Shading: ctypes.DefaultShading(),
 		},
-		Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
-		PPrChange: &ctypes.PPrChange{
+		Justification_v: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+		PPrChange_v: &ctypes.PPrChange{
 			ID:     1,
 			Author: "authortest",
 		},

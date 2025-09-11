@@ -11,103 +11,103 @@ import (
 // Numbering Level Associated Paragraph Properties
 type ParagraphProp struct {
 	// 1. This element specifies the style ID of the paragraph style which shall be used to format the contents of this paragraph.
-	Style *CTString `xml:"pStyle,omitempty"`
+	Style_v *CTString `xml:"pStyle,omitempty"`
 
 	// 2. Keep Paragraph With Next Paragraph
-	KeepNext *OnOff `xml:"keepNext,omitempty"`
+	KeepNext_v *OnOff `xml:"keepNext,omitempty"`
 
 	// 3. Keep All Lines On One Page
-	KeepLines *OnOff `xml:"keepLines,omitempty"`
+	KeepLines_v *OnOff `xml:"keepLines,omitempty"`
 
 	// 4. Start Paragraph on Next Page
-	PageBreakBefore *OnOff `xml:"pageBreakBefore,omitempty"`
+	PageBreakBefore_v *OnOff `xml:"pageBreakBefore,omitempty"`
 
 	// 5. Text Frame Properties
-	FrameProp *FrameProp `xml:"framePr,omitempty"`
+	FrameProp_v *FrameProp `xml:"framePr,omitempty"`
 
 	// 6. Allow First/Last Line to Display on a Separate Page
-	WindowControl *OnOff `xml:"widowControl,omitempty"`
+	WindowControl_v *OnOff `xml:"widowControl,omitempty"`
 
 	// 7. Numbering Definition Instance Reference
-	NumProp *NumProp `xml:"numPr,omitempty"`
+	NumProp_v *NumProp `xml:"numPr,omitempty"`
 
 	// 8. Suppress Line Numbers for Paragraph
-	SuppressLineNmbrs *OnOff `xml:"suppressLineNumbers,omitempty"`
+	SuppressLineNmbrs_v *OnOff `xml:"suppressLineNumbers,omitempty"`
 
 	// 9. Paragraph Borders
-	Border *ParaBorder `xml:"pBdr,omitempty"`
+	Border_v *ParaBorder `xml:"pBdr,omitempty"`
 
 	// 10. This element specifies the shading applied to the contents of the paragraph.
-	Shading *Shading `xml:"shd,omitempty"`
+	Shading_v *Shading `xml:"shd,omitempty"`
 
 	// 11. Set of Custom Tab Stops
-	Tabs Tabs `xml:"tabs,omitempty"`
+	Tabs_v Tabs `xml:"tabs,omitempty"`
 
 	// 12. Suppress Hyphenation for Paragraph
-	SuppressAutoHyphens *OnOff `xml:"suppressAutoHyphens,omitempty"`
+	SuppressAutoHyphens_v *OnOff `xml:"suppressAutoHyphens,omitempty"`
 
 	// 13. Use East Asian Typography Rules for First and Last Character per Line
-	Kinsoku *OnOff `xml:"kinsoku,omitempty"`
+	Kinsoku_v *OnOff `xml:"kinsoku,omitempty"`
 
 	// 14. Allow Line Breaking At Character Level
-	WordWrap *OnOff `xml:"wordWrap,omitempty"`
+	WordWrap_v *OnOff `xml:"wordWrap,omitempty"`
 
 	// 15. Allow Punctuation to Extent Past Text Extents
-	OverflowPunct *OnOff `xml:"overflowPunct,omitempty"`
+	OverflowPunct_v *OnOff `xml:"overflowPunct,omitempty"`
 
 	// 16. Compress Punctuation at Start of a Line
-	TopLinePunct *OnOff `xml:"topLinePunct,omitempty"`
+	TopLinePunct_v *OnOff `xml:"topLinePunct,omitempty"`
 
 	// 17. Automatically Adjust Spacing of Latin and East Asian Text
-	AutoSpaceDE *OnOff `xml:"autoSpaceDE,omitempty"`
+	AutoSpaceDE_v *OnOff `xml:"autoSpaceDE,omitempty"`
 
 	// 18. Automatically Adjust Spacing of East Asian Text and Numbers
-	AutoSpaceDN *OnOff `xml:"autoSpaceDN,omitempty"`
+	AutoSpaceDN_v *OnOff `xml:"autoSpaceDN,omitempty"`
 
 	// 19. Right to Left Paragraph Layout
-	Bidi *OnOff `xml:"bidi,omitempty"`
+	Bidi_v *OnOff `xml:"bidi,omitempty"`
 
 	// 20. Automatically Adjust Right Indent When Using Document Grid
-	AdjustRightInd *OnOff `xml:"adjustRightInd,omitempty"`
+	AdjustRightInd_v *OnOff `xml:"adjustRightInd,omitempty"`
 
 	// 21. Use Document Grid Settings for Inter-Line Paragraph Spacing
-	SnapToGrid *OnOff `xml:"snapToGrid,omitempty"`
+	SnapToGrid_v *OnOff `xml:"snapToGrid,omitempty"`
 
 	// 22. Spacing Between Lines and Above/Below Paragraph
-	Spacing *Spacing `xml:"spacing,omitempty"`
+	Spacing_v *Spacing `xml:"spacing,omitempty"`
 
 	// 23. Paragraph Indentation
-	Indent *Indent `xml:"ind,omitempty"`
+	Indent_v *Indent `xml:"ind,omitempty"`
 
 	// 24. Ignore Spacing Above and Below When Using Identical Styles
-	CtxlSpacing *OnOff `xml:"contextualSpacing,omitempty"`
+	CtxlSpacing_v *OnOff `xml:"contextualSpacing,omitempty"`
 
 	// 25. Use Left/Right Indents as Inside/Outside Indents
-	MirrorIndents *OnOff `xml:"mirrorIndents,omitempty"`
+	MirrorIndents_v *OnOff `xml:"mirrorIndents,omitempty"`
 
 	// 26. Prevent Text Frames From Overlapping
-	SuppressOverlap *OnOff `xml:"suppressOverlap,omitempty"`
+	SuppressOverlap_v *OnOff `xml:"suppressOverlap,omitempty"`
 
 	// 27. Paragraph Alignment
-	Justification *GenSingleStrVal[stypes.Justification] `xml:"jc,omitempty"`
+	Justification_v *GenSingleStrVal[stypes.Justification] `xml:"jc,omitempty"`
 
 	// 28. Paragraph Text Flow Direction
-	TextDirection *GenSingleStrVal[stypes.TextDirection] `xml:"textDirection,omitempty"`
+	TextDirection_v *GenSingleStrVal[stypes.TextDirection] `xml:"textDirection,omitempty"`
 
 	// 29. Vertical Character Alignment on Line
-	TextAlignment *GenSingleStrVal[stypes.TextAlign] `xml:"textAlignment,omitempty"`
+	TextAlignment_v *GenSingleStrVal[stypes.TextAlign] `xml:"textAlignment,omitempty"`
 
 	// 30.Allow Surrounding Paragraphs to Tight Wrap to Text Box Contents
-	TextboxTightWrap *GenSingleStrVal[stypes.TextboxTightWrap] `xml:"textboxTightWrap,omitempty"`
+	TextboxTightWrap_v *GenSingleStrVal[stypes.TextboxTightWrap] `xml:"textboxTightWrap,omitempty"`
 
 	// 31. Associated Outline Level
-	OutlineLvl *DecimalNum `xml:"outlineLvl,omitempty"`
+	OutlineLvl_v *DecimalNum `xml:"outlineLvl,omitempty"`
 
 	// 32. Associated HTML div ID
-	DivID *DecimalNum `xml:"divId,omitempty"`
+	DivID_v *DecimalNum `xml:"divId,omitempty"`
 
 	// 34. Paragraph Conditional Formatting
-	ConfStyle *ConfStyle `xml:"cnfStyle,omitempty"`
+	ConfStyle_v *ConfStyle `xml:"cnfStyle,omitempty"`
 
 	// 34. Run Properties for the Paragraph Mark
 	RunProperty *RunProperty `xml:"rPr,omitempty"`
@@ -116,7 +116,7 @@ type ParagraphProp struct {
 	SectPr *SectionProp `xml:"sectPr,omitempty"`
 
 	// 36. Revision Information for Paragraph Properties
-	PPrChange *PPrChange `xml:"pPrChange,omitempty"`
+	PPrChange_v *PPrChange `xml:"pPrChange,omitempty"`
 }
 
 type binElems struct {
@@ -137,8 +137,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 1. PStyle
-	if pp.Style != nil {
-		if err = pp.Style.MarshalXML(e, xml.StartElement{
+	if pp.Style_v != nil {
+		if err = pp.Style_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:pStyle"},
 		}); err != nil {
 			return fmt.Errorf("style: %w", err)
@@ -146,9 +146,9 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	bElems1 := []binElems{
-		{pp.KeepNext, "w:keepNext"},               //2
-		{pp.KeepLines, "w:keepLines"},             //3
-		{pp.PageBreakBefore, "w:pageBreakBefore"}, //4
+		{pp.KeepNext_v, "w:keepNext"},               //2
+		{pp.KeepLines_v, "w:keepLines"},             //3
+		{pp.PageBreakBefore_v, "w:pageBreakBefore"}, //4
 	}
 
 	for _, entry := range bElems1 {
@@ -163,15 +163,15 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 5. FrameProp
-	if pp.FrameProp != nil {
-		if err = pp.FrameProp.MarshalXML(e, xml.StartElement{}); err != nil {
+	if pp.FrameProp_v != nil {
+		if err = pp.FrameProp_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("FrameProp: %w", err)
 		}
 	}
 
 	// 6. WindowControl
-	if pp.WindowControl != nil {
-		if err = pp.WindowControl.MarshalXML(e, xml.StartElement{
+	if pp.WindowControl_v != nil {
+		if err = pp.WindowControl_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:widowControl"},
 		}); err != nil {
 			return fmt.Errorf("WindowControl: %w", err)
@@ -179,15 +179,15 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 7. NumProp
-	if pp.NumProp != nil {
-		if err = pp.NumProp.MarshalXML(e, xml.StartElement{}); err != nil {
+	if pp.NumProp_v != nil {
+		if err = pp.NumProp_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("NumberingProperty: %w", err)
 		}
 	}
 
 	// 8. SuppressLineNmbrs
-	if pp.SuppressLineNmbrs != nil {
-		if err = pp.SuppressLineNmbrs.MarshalXML(e, xml.StartElement{
+	if pp.SuppressLineNmbrs_v != nil {
+		if err = pp.SuppressLineNmbrs_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:suppressLineNumbers"},
 		}); err != nil {
 			return fmt.Errorf("SuppressLineNmbrs: %w", err)
@@ -195,15 +195,15 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 9.Border
-	if pp.Border != nil {
-		if err = pp.Border.MarshalXML(e, xml.StartElement{}); err != nil {
+	if pp.Border_v != nil {
+		if err = pp.Border_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("Border: %w", err)
 		}
 	}
 
 	// 10. Shading
-	if pp.Shading != nil {
-		if err = pp.Shading.MarshalXML(e, xml.StartElement{
+	if pp.Shading_v != nil {
+		if err = pp.Shading_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:shd"},
 		}); err != nil {
 			return fmt.Errorf("Shading: %w", err)
@@ -211,21 +211,21 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 11. Tabs
-	if err = pp.Tabs.MarshalXML(e, xml.StartElement{}); err != nil {
+	if err = pp.Tabs_v.MarshalXML(e, xml.StartElement{}); err != nil {
 		return fmt.Errorf("Tabs: %w", err)
 	}
 
 	bElems2 := []binElems{
-		{pp.SuppressAutoHyphens, "w:suppressAutoHyphens"}, //12
-		{pp.Kinsoku, "w:kinsoku"},                         //13
-		{pp.WordWrap, "w:wordWrap"},                       //4
-		{pp.OverflowPunct, "w:overflowPunct"},             //15
-		{pp.TopLinePunct, "w:topLinePunct"},               //16
-		{pp.AutoSpaceDE, "w:autoSpaceDE"},                 //17
-		{pp.AutoSpaceDN, "w:autoSpaceDN"},                 //18
-		{pp.Bidi, "w:bidi"},                               //19
-		{pp.AdjustRightInd, "w:adjustRightInd"},           //20
-		{pp.SnapToGrid, "w:snapToGrid"},                   //21
+		{pp.SuppressAutoHyphens_v, "w:suppressAutoHyphens"}, //12
+		{pp.Kinsoku_v, "w:kinsoku"},                         //13
+		{pp.WordWrap_v, "w:wordWrap"},                       //4
+		{pp.OverflowPunct_v, "w:overflowPunct"},             //15
+		{pp.TopLinePunct_v, "w:topLinePunct"},               //16
+		{pp.AutoSpaceDE_v, "w:autoSpaceDE"},                 //17
+		{pp.AutoSpaceDN_v, "w:autoSpaceDN"},                 //18
+		{pp.Bidi_v, "w:bidi"},                               //19
+		{pp.AdjustRightInd_v, "w:adjustRightInd"},           //20
+		{pp.SnapToGrid_v, "w:snapToGrid"},                   //21
 	}
 
 	for _, entry := range bElems2 {
@@ -240,23 +240,23 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 22. Spacing
-	if pp.Spacing != nil {
-		if err = pp.Spacing.MarshalXML(e, xml.StartElement{}); err != nil {
+	if pp.Spacing_v != nil {
+		if err = pp.Spacing_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("Spacing: %w", err)
 		}
 	}
 
 	// 23. Indent
-	if pp.Indent != nil {
-		if err = pp.Indent.MarshalXML(e, xml.StartElement{}); err != nil {
+	if pp.Indent_v != nil {
+		if err = pp.Indent_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("Indent: %w", err)
 		}
 	}
 
 	bElems3 := []binElems{
-		{pp.CtxlSpacing, "w:contextualSpacing"},   //24
-		{pp.MirrorIndents, "w:mirrorIndents"},     //25
-		{pp.SuppressOverlap, "w:suppressOverlap"}, //26
+		{pp.CtxlSpacing_v, "w:contextualSpacing"},   //24
+		{pp.MirrorIndents_v, "w:mirrorIndents"},     //25
+		{pp.SuppressOverlap_v, "w:suppressOverlap"}, //26
 	}
 
 	for _, entry := range bElems3 {
@@ -271,8 +271,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 27. Justification
-	if pp.Justification != nil {
-		if err = pp.Justification.MarshalXML(e, xml.StartElement{
+	if pp.Justification_v != nil {
+		if err = pp.Justification_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:jc"},
 		}); err != nil {
 			return fmt.Errorf("justification: %w", err)
@@ -280,8 +280,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 28. TextDirection
-	if pp.TextDirection != nil {
-		if err = pp.TextDirection.MarshalXML(e, xml.StartElement{
+	if pp.TextDirection_v != nil {
+		if err = pp.TextDirection_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textDirection"},
 		}); err != nil {
 			return fmt.Errorf("textDirection: %w", err)
@@ -289,8 +289,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 29. TextAlignment
-	if pp.TextAlignment != nil {
-		if err = pp.TextAlignment.MarshalXML(e, xml.StartElement{
+	if pp.TextAlignment_v != nil {
+		if err = pp.TextAlignment_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textAlignment"},
 		}); err != nil {
 			return fmt.Errorf("textAlignment: %w", err)
@@ -298,8 +298,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 30. TextboxTightWrap
-	if pp.TextboxTightWrap != nil {
-		if err = pp.TextboxTightWrap.MarshalXML(e, xml.StartElement{
+	if pp.TextboxTightWrap_v != nil {
+		if err = pp.TextboxTightWrap_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:textboxTightWrap"},
 		}); err != nil {
 			return fmt.Errorf("textboxTightWrap: %w", err)
@@ -307,8 +307,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 31. OutlineLvl
-	if pp.OutlineLvl != nil {
-		if err = pp.OutlineLvl.MarshalXML(e, xml.StartElement{
+	if pp.OutlineLvl_v != nil {
+		if err = pp.OutlineLvl_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:outlineLvl"},
 		}); err != nil {
 			return fmt.Errorf("outlineLvl: %w", err)
@@ -316,8 +316,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	// 32. DivID
-	if pp.DivID != nil {
-		if err = pp.DivID.MarshalXML(e, xml.StartElement{
+	if pp.DivID_v != nil {
+		if err = pp.DivID_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:divId"},
 		}); err != nil {
 			return fmt.Errorf("divID: %w", err)
@@ -325,8 +325,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	//33. confStyle
-	if pp.ConfStyle != nil {
-		if err = pp.ConfStyle.MarshalXML(e, xml.StartElement{
+	if pp.ConfStyle_v != nil {
+		if err = pp.ConfStyle_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cnfStyle"},
 		}); err != nil {
 			return fmt.Errorf("pPrChange: %w", err)
@@ -351,8 +351,8 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 
 	//36. PPrChange
-	if pp.PPrChange != nil {
-		if err = pp.PPrChange.MarshalXML(e, xml.StartElement{
+	if pp.PPrChange_v != nil {
+		if err = pp.PPrChange_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:pPrChange"},
 		}); err != nil {
 			return fmt.Errorf("pPrChange: %w", err)
@@ -364,12 +364,12 @@ func (pp *ParagraphProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 
 func (pp *ParagraphProp) NoMarshalling() bool {
 
-	if pp.Style != nil || pp.KeepNext != nil || pp.KeepLines != nil || pp.PageBreakBefore != nil || pp.FrameProp != nil || pp.WindowControl != nil || pp.NumProp != nil ||
-		pp.SuppressLineNmbrs != nil || pp.Border != nil || pp.Shading != nil || len(pp.Tabs.Tab) > 0 || pp.SuppressAutoHyphens != nil || pp.Kinsoku != nil ||
-		pp.WordWrap != nil || pp.OverflowPunct != nil || pp.TopLinePunct != nil || pp.AutoSpaceDE != nil || pp.AutoSpaceDN != nil || pp.Bidi != nil ||
-		pp.AdjustRightInd != nil || pp.SnapToGrid != nil || pp.Spacing != nil || pp.Indent != nil || pp.CtxlSpacing != nil || pp.MirrorIndents != nil ||
-		pp.SuppressOverlap != nil || pp.Justification != nil || pp.TextDirection != nil || pp.TextAlignment != nil || pp.TextboxTightWrap != nil ||
-		pp.OutlineLvl != nil || pp.DivID != nil || pp.RunProperty != nil || pp.SectPr != nil || pp.PPrChange != nil || pp.ConfStyle != nil {
+	if pp.Style_v != nil || pp.KeepNext_v != nil || pp.KeepLines_v != nil || pp.PageBreakBefore_v != nil || pp.FrameProp_v != nil || pp.WindowControl_v != nil || pp.NumProp_v != nil ||
+		pp.SuppressLineNmbrs_v != nil || pp.Border_v != nil || pp.Shading_v != nil || len(pp.Tabs_v.Tab) > 0 || pp.SuppressAutoHyphens_v != nil || pp.Kinsoku_v != nil ||
+		pp.WordWrap_v != nil || pp.OverflowPunct_v != nil || pp.TopLinePunct_v != nil || pp.AutoSpaceDE_v != nil || pp.AutoSpaceDN_v != nil || pp.Bidi_v != nil ||
+		pp.AdjustRightInd_v != nil || pp.SnapToGrid_v != nil || pp.Spacing_v != nil || pp.Indent_v != nil || pp.CtxlSpacing_v != nil || pp.MirrorIndents_v != nil ||
+		pp.SuppressOverlap_v != nil || pp.Justification_v != nil || pp.TextDirection_v != nil || pp.TextAlignment_v != nil || pp.TextboxTightWrap_v != nil ||
+		pp.OutlineLvl_v != nil || pp.DivID_v != nil || pp.RunProperty != nil || pp.SectPr != nil || pp.PPrChange_v != nil || pp.ConfStyle_v != nil {
 		return false
 	}
 
@@ -424,8 +424,8 @@ func (p PPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 @param before: Spacing Above Paragraph in twips
 @param after: Spacing Below Paragraph in twips
 */
-func (pp *ParagraphProp) SetSpacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *ParagraphProp {
-	pp.Spacing = NewParagraphSpacing(before, after, line, lineRule)
+func (pp *ParagraphProp) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *ParagraphProp {
+	pp.Spacing_v = NewParagraphSpacing(before, after, line, lineRule)
 	return pp
 }
 
@@ -433,8 +433,8 @@ func (pp *ParagraphProp) SetSpacing(before, after int64, line int, lineRule styp
 //
 // Parameters:
 //   - value: A string representing the style value. It can be any valid style defined in the WordprocessingML specification.
-func (pp *ParagraphProp) SetStyle(value string) *ParagraphProp {
-	pp.Style = NewCTString(value)
+func (pp *ParagraphProp) Style(value string) *ParagraphProp {
+	pp.Style_v = NewCTString(value)
 	return pp
 }
 
@@ -443,9 +443,9 @@ func (pp *ParagraphProp) SetStyle(value string) *ParagraphProp {
 // Parameters:
 //   - value: A value of type stypes.Justification representing the justification type.
 //     It can be one of the Justification type values defined in the stypes package.
-func (pp *ParagraphProp) SetJustification(value stypes.Justification) *ParagraphProp {
+func (pp *ParagraphProp) Justification(value stypes.Justification) *ParagraphProp {
 
-	pp.Justification = NewGenSingleStrVal(value)
+	pp.Justification_v = NewGenSingleStrVal(value)
 	return pp
 }
 
@@ -457,12 +457,12 @@ func (pp *ParagraphProp) SetJustification(value stypes.Justification) *Paragraph
 // Parameters:
 //   - id: An integer representing the numbering definition ID.
 //   - level: An integer representing the level within the numbering definition.
-func (pp *ParagraphProp) SetNumbering(id int, level int) *ParagraphProp {
-	if pp.NumProp == nil {
-		pp.NumProp = &NumProp{}
+func (pp *ParagraphProp) Numbering(id int, level int) *ParagraphProp {
+	if pp.NumProp_v == nil {
+		pp.NumProp_v = &NumProp{}
 	}
-	pp.NumProp.NumID = NewDecimalNum(id)
-	pp.NumProp.ILvl = NewDecimalNum(level)
+	pp.NumProp_v.NumID = NewDecimalNum(id)
+	pp.NumProp_v.ILvl = NewDecimalNum(level)
 	return pp
 }
 
@@ -474,9 +474,9 @@ func (pp *ParagraphProp) SetNumbering(id int, level int) *ParagraphProp {
 // Parameters:
 //   - indentProp: A Indent instance pointer representing exact indentation
 //     measurements to use.
-func (pp *ParagraphProp) SetIndent(indentProp *Indent) *ParagraphProp {
+func (pp *ParagraphProp) Indent(indentProp *Indent) *ParagraphProp {
 
-	pp.Indent = indentProp
+	pp.Indent_v = indentProp
 	return pp
 }
 
@@ -487,7 +487,7 @@ func (pp *ParagraphProp) SetIndent(indentProp *Indent) *ParagraphProp {
 //   - if a parameter is a boolean it will be used to set the check (true) or nocheck (false)
 //
 // The two type parameters can be provide together only the last value of each type is keept
-func (pp *ParagraphProp) SetLangCheck(check ...any) *ParagraphProp {
+func (pp *ParagraphProp) LangCheck(check ...any) *ParagraphProp {
 	if pp.RunProperty == nil {
 		pp.RunProperty = &RunProperty{}
 	}
@@ -522,15 +522,15 @@ func (pp *ParagraphProp) SetLangCheck(check ...any) *ParagraphProp {
 // KeepLines set/unset the KeepLines parameter
 //
 // Paramter:
-// - val: none or true Set
+// - val: none or true set
 // - val: false Unset
 
-func (pp *ParagraphProp) SetKeepLines(val ...bool) *ParagraphProp {
+func (pp *ParagraphProp) KeepLines(val ...bool) *ParagraphProp {
 	if len(val) == 0 || val[0] {
-		pp.KeepLines = &OnOff{}
+		pp.KeepLines_v = &OnOff{}
 	} else {
 		if pp != nil {
-			pp.KeepLines = nil
+			pp.KeepLines_v = nil
 		}
 	}
 	return pp
@@ -539,15 +539,15 @@ func (pp *ParagraphProp) SetKeepLines(val ...bool) *ParagraphProp {
 // KeepNext set/unset the KeepNext parameter
 //
 // Paramter:
-// - val: none or true Set
+// - val: none or true set
 // - val: false Unset
 
-func (pp *ParagraphProp) SetKeepNext(val ...bool) *ParagraphProp {
+func (pp *ParagraphProp) KeepNext(val ...bool) *ParagraphProp {
 	if len(val) == 0 || val[0] {
-		pp.KeepNext = &OnOff{}
+		pp.KeepNext_v = &OnOff{}
 	} else {
 		if pp != nil {
-			pp.KeepNext = nil
+			pp.KeepNext_v = nil
 		}
 	}
 	return pp
@@ -556,15 +556,15 @@ func (pp *ParagraphProp) SetKeepNext(val ...bool) *ParagraphProp {
 // PageBreakBefore set/unset the PageBreakBefore parameter
 //
 // Paramter:
-// - val: none or true Set
+// - val: none or true set
 // - val: false Unset
 
-func (pp *ParagraphProp) SetPageBreakBefore(val ...bool) *ParagraphProp {
+func (pp *ParagraphProp) PageBreakBefore(val ...bool) *ParagraphProp {
 	if len(val) == 0 || val[0] {
-		pp.PageBreakBefore = &OnOff{}
+		pp.PageBreakBefore_v = &OnOff{}
 	} else {
 		if pp != nil {
-			pp.PageBreakBefore = nil
+			pp.PageBreakBefore_v = nil
 		}
 	}
 	return pp
@@ -573,15 +573,15 @@ func (pp *ParagraphProp) SetPageBreakBefore(val ...bool) *ParagraphProp {
 // SuppressAutoHyphens set/unset the SuppressAutoHyphens parameter
 //
 // Paramter:
-// - val: none or true Set
+// - val: none or true set
 // - val: false Unset
 
-func (pp *ParagraphProp) SetSuppressAutoHyphens(val ...bool) *ParagraphProp {
+func (pp *ParagraphProp) SuppressAutoHyphens(val ...bool) *ParagraphProp {
 	if len(val) == 0 || val[0] {
-		pp.SuppressAutoHyphens = &OnOff{}
+		pp.SuppressAutoHyphens_v = &OnOff{}
 	} else {
 		if pp != nil {
-			pp.SuppressAutoHyphens = nil
+			pp.SuppressAutoHyphens_v = nil
 		}
 	}
 	return pp
@@ -595,7 +595,7 @@ func (pp *ParagraphProp) SetSuppressAutoHyphens(val ...bool) *ParagraphProp {
 // Returns:
 // - pointer to the paragraph
 func (pp *ParagraphProp) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *ParagraphProp {
-	pp.Tabs.Tab = append(pp.Tabs.Tab, Tab{
+	pp.Tabs_v.Tab = append(pp.Tabs_v.Tab, Tab{
 		Val:        val,
 		Position:   position,
 		LeaderChar: &leaderChar,

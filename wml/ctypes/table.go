@@ -64,8 +64,8 @@ func (t Table) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 				if t.confStyle.oddVBand != nil && ov%2 == oddV {
 					cs = t.confStyle.oddVBand
 				}
-				if c.Cell.Property.GridSpan != nil {
-					ov += c.Cell.Property.GridSpan.Val
+				if c.Cell.Property.GridSpan_v != nil {
+					ov += c.Cell.Property.GridSpan_v.Val
 				} else {
 					ov++
 				}
@@ -95,9 +95,9 @@ func (t Table) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 										p.Paragraph.Property = &ParagraphProp{}
 									}
 									if i%2 == oddH {
-										p.Paragraph.Property.ConfStyle = t.confStyle.oddHBand
+										p.Paragraph.Property.ConfStyle_v = t.confStyle.oddHBand
 									} else {
-										p.Paragraph.Property.ConfStyle = t.confStyle.none
+										p.Paragraph.Property.ConfStyle_v = t.confStyle.none
 									}
 								}
 							}
@@ -111,7 +111,7 @@ func (t Table) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 					if c.Cell.Property == nil {
 						c.Cell.Property = &CellProperty{}
 					}
-					c.Cell.Property.ConfStyle = cs
+					c.Cell.Property.ConfStyle_v = cs
 				}
 			}
 		}
@@ -215,7 +215,7 @@ loop:
 }
 
 func (t *Table) SetConfStyle() {
-	g := t.TableProp.Look
+	g := t.TableProp.Look_v
 	if g.FirstRow == 1 {
 		t.confStyle.firstRow = &ConfStyle{
 			Val:      "100000000000",

@@ -25,7 +25,7 @@ func (rd *RootDoc) AddHeading(text string, level uint) (*Paragraph, error) {
 		style = fmt.Sprintf("Heading%d", level)
 	}
 
-	p.ct.Property.Style = ctypes.NewCTString(style)
+	p.ct.Property.Style_v = ctypes.NewCTString(style)
 
 	bodyElem := DocumentChild{
 		Para: p,

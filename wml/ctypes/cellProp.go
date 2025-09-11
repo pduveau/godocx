@@ -11,61 +11,61 @@ import (
 
 type CellProperty struct {
 
-	// Sequnce:
+	// Sequence:
 
 	// 1. Table Cell Conditional Formatting
-	ConfStyle *ConfStyle `xml:"cnfStyle,omitempty"`
+	ConfStyle_v *ConfStyle `xml:"cnfStyle,omitempty"`
 
 	// 2. Preferred Table Cell Width
-	Width *TableWidth `xml:"tcW,omitempty"`
+	Width_v *TableWidth `xml:"tcW,omitempty"`
 
 	// 3.Grid Columns Spanned by Current Table Cell
-	GridSpan *DecimalNum `xml:"gridSpan,omitempty"`
+	GridSpan_v *DecimalNum `xml:"gridSpan,omitempty"`
 
 	// 4.Horizontally Merged Cell
-	HMerge *GenOptStrVal[stypes.MergeCell] `xml:"hMerge,omitempty"`
+	HMerge_v *GenOptStrVal[stypes.MergeCell] `xml:"hMerge,omitempty"`
 
 	// 5.Vertically Merged Cell
-	VMerge *GenOptStrVal[stypes.MergeCell] `xml:"vMerge,omitempty"`
+	VMerge_v *GenOptStrVal[stypes.MergeCell] `xml:"vMerge,omitempty"`
 
 	// 6.Table Cell Borders
-	Borders *CellBorders `xml:"tcBorders,omitempty"`
+	Borders_v *CellBorders `xml:"tcBorders,omitempty"`
 
 	//7.Table Cell Shading
-	Shading *Shading `xml:"shd,omitempty"`
+	Shading_v *Shading `xml:"shd,omitempty"`
 
 	//8.Don't Wrap Cell Content
-	NoWrap *OnOff `xml:"noWrap,omitempty"`
+	NoWrap_v *OnOff `xml:"noWrap,omitempty"`
 
 	//9.Single Table Cell Margins
-	Margins *CellMargins `xml:"tcMar,omitempty"`
+	Margins_v *CellMargins `xml:"tcMar,omitempty"`
 
 	//10.Table Cell Text Flow Direction
-	TextDirection *GenSingleStrVal[stypes.TextDirection] `xml:"textDirection,omitempty"`
+	TextDirection_v *GenSingleStrVal[stypes.TextDirection] `xml:"textDirection,omitempty"`
 
 	//11.Fit Text Within Cell
-	FitText *OnOff `xml:"tcFitText,omitempty"`
+	FitText_v *OnOff `xml:"tcFitText,omitempty"`
 
 	//12. Table Cell Vertical Alignment
-	VAlign *GenSingleStrVal[stypes.VerticalJc] `xml:"vAlign,omitempty"`
+	VAlign_v *GenSingleStrVal[stypes.VerticalJc] `xml:"vAlign,omitempty"`
 
 	//13.Ignore End Of Cell Marker In Row Height Calculation
-	HideMark *OnOff `xml:"hideMark,omitempty"`
+	HideMark_v *OnOff `xml:"hideMark,omitempty"`
 
 	//14. Choice - ZeroOrOne
 	// At max only one of these element should exist
 
 	//Table Cell Insertion
-	CellInsertion *TrackChange `xml:"cellIns,omitempty"`
+	CellInsertion_v *TrackChange `xml:"cellIns,omitempty"`
 
 	//Table Cell Deletion
-	CellDeletion *TrackChange `xml:"cellDel,omitempty"`
+	CellDeletion_v *TrackChange `xml:"cellDel,omitempty"`
 
 	//Vertically Merged/Split Table Cells
-	CellMerge *CellMerge `xml:"cellMerge,omitempty"`
+	CellMerge_v *CellMerge `xml:"cellMerge,omitempty"`
 
 	//15.Revision Information for Table Cell Properties
-	PrChange *TCPrChange `xml:"tcPrChange,omitempty"`
+	PrChange_v *TCPrChange `xml:"tcPrChange,omitempty"`
 }
 
 func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
@@ -80,8 +80,8 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 	}
 
 	//1. Table Cell Conditional Formatting
-	if t.ConfStyle != nil {
-		if err = t.ConfStyle.MarshalXML(e, xml.StartElement{
+	if t.ConfStyle_v != nil {
+		if err = t.ConfStyle_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cnfStyle"},
 		}); err != nil {
 			return fmt.Errorf("marshaling cnfstyle failed in table cell property: %w", err)
@@ -89,108 +89,108 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 	}
 
 	//2. Preferred Table Cell Width
-	if t.Width != nil {
-		if err = t.Width.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcW"}}); err != nil {
+	if t.Width_v != nil {
+		if err = t.Width_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcW"}}); err != nil {
 			return err
 		}
 	}
 
 	//3. Grid Columns Spanned by Current Table Cell
-	if t.GridSpan != nil {
-		if err = t.GridSpan.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:gridSpan"}}); err != nil {
+	if t.GridSpan_v != nil {
+		if err = t.GridSpan_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:gridSpan"}}); err != nil {
 			return err
 		}
 	}
 
 	//4. Horizontally Merged Cell
-	if t.HMerge != nil {
-		if err = t.HMerge.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hMerge"}}); err != nil {
+	if t.HMerge_v != nil {
+		if err = t.HMerge_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hMerge"}}); err != nil {
 			return err
 		}
 	}
 
 	//5. Vertically Merged Cell
-	if t.VMerge != nil {
-		if err = t.VMerge.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:vMerge"}}); err != nil {
+	if t.VMerge_v != nil {
+		if err = t.VMerge_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:vMerge"}}); err != nil {
 			return err
 		}
 	}
 
 	//6.Table Cell Borders
-	if t.Borders != nil {
-		if err = t.Borders.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcBorders"}}); err != nil {
+	if t.Borders_v != nil {
+		if err = t.Borders_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcBorders"}}); err != nil {
 			return err
 		}
 	}
 
 	//7.Table Cell Shading
-	if t.Shading != nil {
-		if err = t.Shading.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:shd"}}); err != nil {
+	if t.Shading_v != nil {
+		if err = t.Shading_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:shd"}}); err != nil {
 			return err
 		}
 	}
 
 	//8.Don't Wrap Cell Content
-	if t.NoWrap != nil {
-		if err = t.NoWrap.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:noWrap"}}); err != nil {
+	if t.NoWrap_v != nil {
+		if err = t.NoWrap_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:noWrap"}}); err != nil {
 			return err
 		}
 	}
 
 	//9.Single Table Cell Margins
-	if t.Margins != nil {
-		if err = t.Margins.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcMar"}}); err != nil {
+	if t.Margins_v != nil {
+		if err = t.Margins_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcMar"}}); err != nil {
 			return err
 		}
 	}
 
 	//10.Table Cell Text Flow Direction
-	if t.TextDirection != nil {
-		if err = t.TextDirection.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:textDirection"}}); err != nil {
+	if t.TextDirection_v != nil {
+		if err = t.TextDirection_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:textDirection"}}); err != nil {
 			return err
 		}
 	}
 
 	//11.Table Cell Text Flow Direction
-	if t.FitText != nil {
-		if err = t.FitText.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcFitText"}}); err != nil {
+	if t.FitText_v != nil {
+		if err = t.FitText_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:tcFitText"}}); err != nil {
 			return err
 		}
 	}
 
 	//12.Table Cell Vertical Alignment
-	if t.VAlign != nil {
-		if err = t.VAlign.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:vAlign"}}); err != nil {
+	if t.VAlign_v != nil {
+		if err = t.VAlign_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:vAlign"}}); err != nil {
 			return err
 		}
 	}
 
 	//13.Ignore End Of Cell Marker In Row Height Calculation
-	if t.HideMark != nil {
-		if err = t.HideMark.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hideMark"}}); err != nil {
+	if t.HideMark_v != nil {
+		if err = t.HideMark_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hideMark"}}); err != nil {
 			return err
 		}
 	}
 
 	//14. Choice: Cell Markup Elements
-	if t.CellInsertion != nil {
-		if err = t.CellInsertion.MarshalXML(e, xml.StartElement{
+	if t.CellInsertion_v != nil {
+		if err = t.CellInsertion_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cellIns"},
 		}); err != nil {
 			return err
 		}
 	}
 
-	if t.CellDeletion != nil {
-		if err = t.CellDeletion.MarshalXML(e, xml.StartElement{
+	if t.CellDeletion_v != nil {
+		if err = t.CellDeletion_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cellDel"},
 		}); err != nil {
 			return err
 		}
 	}
 
-	if t.CellMerge != nil {
-		if err = t.CellMerge.MarshalXML(e, xml.StartElement{
+	if t.CellMerge_v != nil {
+		if err = t.CellMerge_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cellMerge"},
 		}); err != nil {
 			return err
@@ -198,8 +198,8 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 	}
 
 	//15. Revision Information for Table Cell Properties
-	if t.PrChange != nil {
-		if err = t.PrChange.MarshalXML(e, xml.StartElement{}); err != nil {
+	if t.PrChange_v != nil {
+		if err = t.PrChange_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return err
 		}
 	}
@@ -209,9 +209,9 @@ func (t CellProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) (err er
 
 func (t CellProperty) NoMarshaliing() bool {
 
-	if t.ConfStyle != nil || t.Width != nil || t.GridSpan != nil || t.HMerge != nil || t.VMerge != nil || t.Borders != nil || t.Shading != nil || t.NoWrap != nil ||
-		t.Margins != nil || t.TextDirection != nil || t.FitText != nil || t.VAlign != nil || t.HideMark != nil || t.CellInsertion != nil || t.CellDeletion != nil ||
-		t.CellMerge != nil || t.PrChange != nil {
+	if t.ConfStyle_v != nil || t.Width_v != nil || t.GridSpan_v != nil || t.HMerge_v != nil || t.VMerge_v != nil || t.Borders_v != nil || t.Shading_v != nil || t.NoWrap_v != nil ||
+		t.Margins_v != nil || t.TextDirection_v != nil || t.FitText_v != nil || t.VAlign_v != nil || t.HideMark_v != nil || t.CellInsertion_v != nil || t.CellDeletion_v != nil ||
+		t.CellMerge_v != nil || t.PrChange_v != nil {
 		return false
 	}
 
@@ -248,17 +248,52 @@ func (t TCPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
 }
 
-func (c *CellProperty) SetShading(shading *Shading) *CellProperty {
-	c.Shading = shading
+// Shading set the shading of the cell
+//
+// Parameters:
+// - value: defines the shading to set
+// Returns:
+// - the CellProperty
+func (c *CellProperty) Shading(value *Shading) *CellProperty {
+	c.Shading_v = value
 	return c
 }
 
-func (c *CellProperty) SetVAling(value stypes.VerticalJc) *CellProperty {
-	c.VAlign = NewGenSingleStrVal(value)
+// VAlign set the vertical alignment of the cell
+//
+// Parameters:
+// - value: defines the vertical alignment to set
+// Returns:
+// - the CellProperty
+func (c *CellProperty) VAlign(value stypes.VerticalJc) *CellProperty {
+	c.VAlign_v = NewGenSingleStrVal(value)
 	return c
 }
 
-// Borders set the Borders
+// Width set the width of the cell
+//
+// Parameters:
+// - width: value of the width
+// - widthType:  widthType
+// Returns:
+// - the CellProperty
+func (c *CellProperty) Width(width int, widthType stypes.TableWidth) *CellProperty {
+	c.Width_v = NewTableWidth(width, widthType)
+	return c
+}
+
+// TextDirection set the text direction in the cell
+//
+// Parameters:
+// - value: text direction
+// Returns:
+// - the CellProperty
+func (c *CellProperty) TextDirection(value stypes.TextDirection) *CellProperty {
+	c.TextDirection_v = NewGenSingleStrVal(value)
+	return c
+}
+
+// Borders set one or more borders of the cell
 //
 // Parameters:
 // - which: defines the list of borders to set
@@ -268,8 +303,8 @@ func (c *CellProperty) SetVAling(value stypes.VerticalJc) *CellProperty {
 // - size:  border size
 // Returns:
 // - the CellProperty
-func (c *CellProperty) SetBorders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *CellProperty {
-	g := c.Borders
+func (c *CellProperty) Borders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *CellProperty {
+	g := c.Borders_v
 	b := NewBorder(border, color, space, size)
 	for _, f := range v_border_list {
 		switch which & f {
@@ -299,8 +334,16 @@ var v_border_list []constants.BORDER = []constants.BORDER{
 	constants.BORDER_INSIDEH, constants.BORDER_INSIDEV, constants.BORDER_TL2BR, constants.BORDER_TR2BL,
 }
 
-func (c *CellProperty) SetCellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *CellProperty {
-	g := c.Margins
+// CellMargin set one or more margins of the cell
+//
+// Parameters:
+// - which: defines the list of margins to set
+// - width: value of the width
+// - widthType:  widthType
+// Returns:
+// - the CellProperty
+func (c *CellProperty) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *CellProperty {
+	g := c.Margins_v
 	b := NewTableWidth(width, widthType)
 	for _, f := range v_margin_list {
 		switch which & f {

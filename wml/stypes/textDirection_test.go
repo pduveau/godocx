@@ -12,12 +12,12 @@ func TestTextDirectionFromStr_ValidValues(t *testing.T) {
 		input    string
 		expected stypes.TextDirection
 	}{
-		{"lrTb", stypes.TextDirectionLrTb},
-		{"tbRl", stypes.TextDirectionTbRl},
-		{"btLr", stypes.TextDirectionBtLr},
-		{"lrTbV", stypes.TextDirectionLrTbV},
-		{"tbRlV", stypes.TextDirectionTbRlV},
-		{"tbLrV", stypes.TextDirectionTbLrV},
+		{"lrTb", stypes.TextDirectionLeftToRightTopToBottom},
+		{"tbRl", stypes.TextDirectionTopToBottomRightToLeft},
+		{"btLr", stypes.TextDirectionBottomToTopLeftToRight},
+		{"lrTbV", stypes.TextDirectionLeftToRightTopToBottomRotated},
+		{"tbRlV", stypes.TextDirectionTopToBottomRightToLeftRotated},
+		{"tbLrV", stypes.TextDirectionTopToBottomLeftToRightRotated},
 	}
 
 	for _, tt := range tests {
@@ -54,12 +54,12 @@ func TestTextDirection_UnmarshalXMLAttr_ValidValues(t *testing.T) {
 		inputXML string
 		expected stypes.TextDirection
 	}{
-		{`<element direction="lrTb"></element>`, stypes.TextDirectionLrTb},
-		{`<element direction="tbRl"></element>`, stypes.TextDirectionTbRl},
-		{`<element direction="btLr"></element>`, stypes.TextDirectionBtLr},
-		{`<element direction="lrTbV"></element>`, stypes.TextDirectionLrTbV},
-		{`<element direction="tbRlV"></element>`, stypes.TextDirectionTbRlV},
-		{`<element direction="tbLrV"></element>`, stypes.TextDirectionTbLrV},
+		{`<element direction="lrTb"></element>`, stypes.TextDirectionLeftToRightTopToBottom},
+		{`<element direction="tbRl"></element>`, stypes.TextDirectionTopToBottomRightToLeft},
+		{`<element direction="btLr"></element>`, stypes.TextDirectionBottomToTopLeftToRight},
+		{`<element direction="lrTbV"></element>`, stypes.TextDirectionLeftToRightTopToBottomRotated},
+		{`<element direction="tbRlV"></element>`, stypes.TextDirectionTopToBottomRightToLeftRotated},
+		{`<element direction="tbLrV"></element>`, stypes.TextDirectionTopToBottomLeftToRightRotated},
 	}
 
 	for _, tt := range tests {

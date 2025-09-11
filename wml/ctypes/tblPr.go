@@ -52,52 +52,52 @@ type TableProp struct {
 	//   - "ColorfulList-Accent1"..."ColorfulList-Accent6"
 	//   - "ColorfulGrid"
 	//   - "ColorfulGrid-Accent1"..."ColorfulGrid-Accent6"
-	Style *CTString `xml:"tblStyle,omitempty"`
+	Style_v *CTString `xml:"tblStyle,omitempty"`
 
 	// 2. Floating Table Positioning
-	FloatPos *FloatPos `xml:"tblpPr,omitempty"`
+	FloatPos_v *FloatPos `xml:"tblpPr,omitempty"`
 
 	// 3.Floating Table Allows Other Tables to Overlap
-	Overlap *GenSingleStrVal[stypes.TblOverlap] `xml:"tblOverlap,omitempty"`
+	Overlap_v *GenSingleStrVal[stypes.TblOverlap] `xml:"tblOverlap,omitempty"`
 
 	// 4. Visually Right to Left Table
-	BidiVisual *OnOff `xml:"bidiVisual,omitempty"`
+	BidiVisual_v *OnOff `xml:"bidiVisual,omitempty"`
 
 	// 5. Number of Rows in Row Band
-	RowCountInRowBand *DecimalNum `xml:"tblStyleRowBandSize,omitempty"`
+	RowCountInRowBand_v *DecimalNum `xml:"tblStyleRowBandSize,omitempty"`
 
 	// 6. Number of Columns in Column Band
-	RowCountInColBand *DecimalNum `xml:"tblStyleColBandSize,omitempty"`
+	RowCountInColBand_v *DecimalNum `xml:"tblStyleColBandSize,omitempty"`
 
 	// 7. Preferred Table Width
-	Width *TableWidth `xml:"tblW,omitempty"`
+	Width_v *TableWidth `xml:"tblW,omitempty"`
 
 	// 8.Table Alignment
-	Justification *GenSingleStrVal[stypes.Justification] `xml:"jc,omitempty"`
+	Justification_v *GenSingleStrVal[stypes.Justification] `xml:"jc,omitempty"`
 
 	// 9.Table Cell Spacing Default
-	CellSpacing *TableWidth `xml:"blCellSpacing,omitempty"`
+	CellSpacing_v *TableWidth `xml:"blCellSpacing,omitempty"`
 
 	// 10. Table Indent from Leading Margin
-	Indent *TableWidth `xml:"tblInd,omitempty"`
+	Indent_v *TableWidth `xml:"tblInd,omitempty"`
 
 	// 11. Table Indent from Leading Margin
-	Borders *TableBorders `xml:"tblBorders,omitempty"`
+	Borders_v *TableBorders `xml:"tblBorders,omitempty"`
 
 	// 12. Table Shading
-	Shading *Shading `xml:"shd,omitempty"`
+	Shading_v *Shading `xml:"shd,omitempty"`
 
 	// 13. Table Layout
-	Layout *TableLayout `xml:"tblLayout,omitempty"`
+	Layout_v *TableLayout `xml:"tblLayout,omitempty"`
 
 	// 14. Table Cell Margin Defaults
-	CellMargin *CellMargins `xml:"tblCellMar,omitempty"`
+	CellMargin_v *CellMargins `xml:"tblCellMar,omitempty"`
 
 	// 15. Table Style Conditional Formatting Settings
-	Look *TableLook `xml:"tblLook,omitempty"`
+	Look_v *TableLook `xml:"tblLook,omitempty"`
 
 	//16. Revision Information for Table Properties
-	PrChange *TblPrChange `xml:"tblPrChange,omitempty"`
+	PrChange_v *TblPrChange `xml:"tblPrChange,omitempty"`
 }
 
 func DefaultTableProp() *TableProp {
@@ -113,8 +113,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 1. tblStyle
-	if t.Style != nil {
-		if err = t.Style.MarshalXML(e, xml.StartElement{
+	if t.Style_v != nil {
+		if err = t.Style_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblStyle"},
 		}); err != nil {
 			return err
@@ -122,8 +122,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 2. tblpPr
-	if t.FloatPos != nil {
-		if err = t.FloatPos.MarshalXML(e, xml.StartElement{
+	if t.FloatPos_v != nil {
+		if err = t.FloatPos_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblpPr"},
 		}); err != nil {
 			return err
@@ -131,8 +131,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 3. tblOverlap
-	if t.Overlap != nil {
-		if err = t.Overlap.MarshalXML(e, xml.StartElement{
+	if t.Overlap_v != nil {
+		if err = t.Overlap_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblOverlap"},
 		}); err != nil {
 			return err
@@ -140,8 +140,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 4. tblOverlap
-	if t.BidiVisual != nil {
-		if err = t.BidiVisual.MarshalXML(e, xml.StartElement{
+	if t.BidiVisual_v != nil {
+		if err = t.BidiVisual_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:bidiVisual"},
 		}); err != nil {
 			return err
@@ -149,8 +149,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 5. tblStyleRowBandSize
-	if t.RowCountInRowBand != nil {
-		if err = t.RowCountInRowBand.MarshalXML(e, xml.StartElement{
+	if t.RowCountInRowBand_v != nil {
+		if err = t.RowCountInRowBand_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblStyleRowBandSize"},
 		}); err != nil {
 			return err
@@ -158,17 +158,17 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 6. tblStyleColBandSize
-	if t.RowCountInColBand != nil {
-		if err = t.RowCountInColBand.MarshalXML(e, xml.StartElement{
+	if t.RowCountInColBand_v != nil {
+		if err = t.RowCountInColBand_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblStyleColBandSize"},
 		}); err != nil {
 			return err
 		}
 	}
 
-	// 7. tblStyleColBandSize
-	if t.Width != nil {
-		if err = t.Width.MarshalXML(e, xml.StartElement{
+	// 7. Width
+	if t.Width_v != nil {
+		if err = t.Width_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblW"},
 		}); err != nil {
 			return err
@@ -176,8 +176,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 8. jc
-	if t.Justification != nil {
-		if err = t.Justification.MarshalXML(e, xml.StartElement{
+	if t.Justification_v != nil {
+		if err = t.Justification_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:jc"},
 		}); err != nil {
 			return err
@@ -185,8 +185,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 9. blCellSpacing
-	if t.CellSpacing != nil {
-		if err = t.CellSpacing.MarshalXML(e, xml.StartElement{
+	if t.CellSpacing_v != nil {
+		if err = t.CellSpacing_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:blCellSpacing"},
 		}); err != nil {
 			return err
@@ -194,8 +194,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 10. tblInd
-	if t.Indent != nil {
-		if err = t.Indent.MarshalXML(e, xml.StartElement{
+	if t.Indent_v != nil {
+		if err = t.Indent_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblInd"},
 		}); err != nil {
 			return err
@@ -203,8 +203,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 11. tblBorders
-	if t.Borders != nil {
-		if err = t.Borders.MarshalXML(e, xml.StartElement{
+	if t.Borders_v != nil {
+		if err = t.Borders_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblBorders"},
 		}); err != nil {
 			return err
@@ -212,8 +212,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 12. shd
-	if t.Shading != nil {
-		if err = t.Shading.MarshalXML(e, xml.StartElement{
+	if t.Shading_v != nil {
+		if err = t.Shading_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:shd"},
 		}); err != nil {
 			return err
@@ -221,8 +221,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 13. tblLayout
-	if t.Layout != nil {
-		if err = t.Layout.MarshalXML(e, xml.StartElement{
+	if t.Layout_v != nil {
+		if err = t.Layout_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblLayout"},
 		}); err != nil {
 			return err
@@ -230,8 +230,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 14. CellMargin
-	if t.CellMargin != nil {
-		if err = t.CellMargin.MarshalXML(e, xml.StartElement{
+	if t.CellMargin_v != nil {
+		if err = t.CellMargin_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblCellMar"},
 		}); err != nil {
 			return err
@@ -239,8 +239,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 15. TableLook
-	if t.Look != nil {
-		if err = t.Look.MarshalXML(e, xml.StartElement{
+	if t.Look_v != nil {
+		if err = t.Look_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblLook"},
 		}); err != nil {
 			return err
@@ -248,8 +248,8 @@ func (t TableProp) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error
 	}
 
 	// 16. tblPrChange
-	if t.PrChange != nil {
-		if err = t.PrChange.MarshalXML(e, xml.StartElement{
+	if t.PrChange_v != nil {
+		if err = t.PrChange_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:tblPrChange"},
 		}); err != nil {
 			return err
@@ -289,93 +289,145 @@ func (t TblPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
 }
 
-func (c *TableProp) SetStyle(id string) *TableProp {
-	c.Style = NewCTString(id)
+// Style set the style of the table
+//
+// Parameters:
+// - id: style id
+// Returns:
+// - the TableProperty
+func (c *TableProp) Style(id string) *TableProp {
+	c.Style_v = NewCTString(id)
 	return c
 }
 
-// 2. Floating Table Positioning
-func (c *TableProp) SetFloatPos(floatpos *FloatPos) *TableProp {
-	c.FloatPos = floatpos
+// FloatPos set the Floating Table Positioning
+//
+// Parameters:
+// - value: Floating Table Position
+// Returns:
+// - the TableProperty
+func (c *TableProp) FloatPos(value *FloatPos) *TableProp {
+	c.FloatPos_v = value
 	return c
 }
 
-// 3.Floating Table Allows Other Tables to Overlap
-func (c *TableProp) SetOverlap(value string) *TableProp {
+// Overlap set the table overlap
+//
+// Parameters:
+// - value: overlap
+// Returns:
+// - the TableProperty
+func (c *TableProp) Overlap(value string) *TableProp {
 	v, err := stypes.TblOverlapFromStr(value)
 	if err == nil {
-		c.Overlap = NewGenSingleStrVal(v)
+		c.Overlap_v = NewGenSingleStrVal(v)
 	}
 	return c
 }
 
-// 4. Visually Right to Left Table
-func (c *TableProp) SetBidiVisual(value ...bool) *TableProp {
+// BidiVisual set/unset Visual bidirectional
+//
+// Parameters:
+// - value: true/empty to activate or false otherwise
+// Returns:
+// - the TableProperty
+func (c *TableProp) BidiVisual(value ...bool) *TableProp {
 	if len(value) == 0 || value[0] {
-		c.BidiVisual = &OnOff{}
+		c.BidiVisual_v = &OnOff{}
 	} else {
-		c.BidiVisual = nil
+		c.BidiVisual_v = nil
 	}
 	return c
 }
 
-// 5. Number of Rows in Row Band
-func (c *TableProp) SetRowCountInRowBand(n int) *TableProp {
+// RowCountInColBand set the number of rows of the band (for table styles)
+//
+// Parameters:
+// - n: number of rows
+// Returns:
+// - the TableProperty
+func (c *TableProp) RowCountInRowBand(n int) *TableProp {
 	if n > 0 {
-		c.RowCountInRowBand = NewDecimalNum(n)
+		c.RowCountInRowBand_v = NewDecimalNum(n)
 	} else {
-		c.RowCountInRowBand = nil
+		c.RowCountInRowBand_v = nil
 	}
 	return c
 }
 
-// 6. Number of Columns in Column Band
-func (c *TableProp) SetRowCountInColBand(n int) *TableProp {
+// RowCountInColBand set the number of columns of the band (for table styles)
+//
+// Parameters:
+// - n: number of columns
+// Returns:
+// - the TableProperty
+func (c *TableProp) RowCountInColBand(n int) *TableProp {
 	if n > 0 {
-		c.RowCountInColBand = NewDecimalNum(n)
+		c.RowCountInColBand_v = NewDecimalNum(n)
 	} else {
-		c.RowCountInColBand = nil
+		c.RowCountInColBand_v = nil
 	}
 	return c
 }
 
-// 7. Preferred Table Width
-func (c *TableProp) SetWidth(width int, widthType stypes.TableWidth) *TableProp {
+// Width set the width of the table
+//
+// Parameters:
+// - width: value of the width
+// - widthType:  widthType
+// Returns:
+// - the TableProperty
+func (c *TableProp) Width(width int, widthType stypes.TableWidth) *TableProp {
 	if width > 0 {
-		c.Width = NewTableWidth(width, widthType)
+		c.Width_v = NewTableWidth(width, widthType)
 	} else {
-		c.Width = nil
+		c.Width_v = nil
 	}
 	return c
 }
 
-// 8.Table Alignment
-func (c *TableProp) SetJustification(jc stypes.Justification) *TableProp {
-	c.Justification = NewGenSingleStrVal(jc)
+// Justification set the alignment of the table
+//
+// Parameters:
+// - value: the alignement
+// Returns:
+// - the TableProperty
+func (c *TableProp) Justification(value stypes.Justification) *TableProp {
+	c.Justification_v = NewGenSingleStrVal(value)
 	return c
 }
 
-// 9.Table Cell Spacing Default
-func (c *TableProp) SetCellSpacing(width int, widthType stypes.TableWidth) *TableProp {
+// CellSpacing set the spacing of the cell
+//
+// Parameters:
+// - width: value of the spacing
+// - widthType:  width type
+// Returns:
+// - the TableProperty
+func (c *TableProp) CellSpacing(width int, widthType stypes.TableWidth) *TableProp {
 	if width > 0 {
-		c.CellSpacing = NewTableWidth(width, widthType)
+		c.CellSpacing_v = NewTableWidth(width, widthType)
 	} else {
-		c.CellSpacing = nil
+		c.CellSpacing_v = nil
 	}
 	return c
 }
 
-// 10. Table Indent from Leading Margin
-func (c *TableProp) SetIndent(width int, widthType stypes.TableWidth) *TableProp {
+// Indent set the indentation of the cell
+//
+// Parameters:
+// - width: value of the indentation
+// - widthType:  width type
+// Returns:
+// - the TableProp
+func (c *TableProp) Indent(width int, widthType stypes.TableWidth) *TableProp {
 	if width > 0 {
-		c.Indent = NewTableWidth(width, widthType)
+		c.Indent_v = NewTableWidth(width, widthType)
 	} else {
-		c.Indent = nil
+		c.Indent_v = nil
 	}
 	return c
 }
-
-// 11. Table Indent from Leading Margin
 
 // Borders set the Borders
 //
@@ -387,8 +439,8 @@ func (c *TableProp) SetIndent(width int, widthType stypes.TableWidth) *TableProp
 // - size:  border size
 // Returns:
 // - the CellProperty
-func (c *TableProp) SetBorders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *TableProp {
-	g := c.Borders
+func (c *TableProp) Borders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *TableProp {
+	g := c.Borders_v
 	b := NewBorder(border, color, space, size)
 	for _, f := range v_border_list {
 		switch which & f {
@@ -409,21 +461,31 @@ func (c *TableProp) SetBorders(which constants.BORDER, border stypes.BorderStyle
 	return c
 }
 
-// 12. Table Shading
-func (c *TableProp) SetShading(shading *Shading) *TableProp {
-	c.Shading = shading
+// Shading set the shading of the table
+//
+// Parameters:
+// - value: the shading
+// Returns:
+// - the TableProperty
+func (c *TableProp) Shading(value *Shading) *TableProp {
+	c.Shading_v = value
 	return c
 }
 
-// 13. Table Layout
-func (c *TableProp) SetLayout(layout *TableLayout) *TableProp {
-	c.Layout = layout
+// Layout set the layout of the table
+//
+// Parameters:
+// - value: the layout
+// Returns:
+// - the TableProperty
+func (c *TableProp) Layout(value stypes.TableLayout) *TableProp {
+	c.Layout_v = NewTableLayout(value)
 	return c
 }
 
 // 14. Table Cell Margin Defaults
-func (c *TableProp) SetCellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *TableProp {
-	g := c.CellMargin
+func (c *TableProp) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *TableProp {
+	g := c.CellMargin_v
 	b := NewTableWidth(width, widthType)
 	for _, f := range v_margin_list {
 		switch which & f {
@@ -441,7 +503,7 @@ func (c *TableProp) SetCellMargin(which constants.MARGIN, width int, widthType s
 }
 
 // 15. Table Style Conditional Formatting Settings
-func (c *TableProp) SetLook(look *TableLook) *TableProp {
-	c.Look = look
+func (c *TableProp) Look(look *TableLook) *TableProp {
+	c.Look_v = look
 	return c
 }

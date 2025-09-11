@@ -22,11 +22,7 @@ func (t *Table) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 }
 
 func (t *Table) Width(v int, u stypes.TableWidth) *Table {
-	w := ctypes.TableWidth{
-		Width:     &v,
-		WidthType: &u,
-	}
-	t.ct.TableProp.Width = &w
+	t.ct.TableProp.Width(v, u)
 	return t
 }
 
@@ -44,21 +40,34 @@ func (t *Table) Grid(widths ...uint64) *Table {
 	return t
 }
 
-func (t *Table) CellMargin(top *ctypes.TableWidth, left *ctypes.TableWidth, bottom *ctypes.TableWidth, right *ctypes.TableWidth) *Table {
-	t.ct.TableProp.CellMargin = &ctypes.CellMargins{
-		Top:    top,
-		Left:   left,
-		Bottom: bottom,
-		Right:  right,
-	}
+func (t *Table) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *Table {
+	t.ct.TableProp.CellMargin(which, width, widthType)
 	return t
 }
 
-func (t *Table) Layout(layout stypes.TableLayout) *Table {
-	t.ct.TableProp.Layout = &ctypes.TableLayout{
-		LayoutType: &layout,
-	}
+// Borders set the Borders
+//
+// Parameters:
+// - which: defines the list of borders to set
+// - style: border style
+// - color: border color; @see github.com/pduveau/godocx/wml/color
+// - space: the gap between the border and the cell content
+// - size:  border size
+// Returns:
+// - the Table
+func (t *Table) Borders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *Table {
+	t.ct.TableProp.Borders(which, border, color, space, size)
+	return t
+}
 
+// Layout set the layout of the table
+//
+// Parameters:
+// - value: the layout
+// Returns:
+// - the Table
+func (t *Table) Layout(layout stypes.TableLayout) *Table {
+	t.ct.TableProp.Layout(layout)
 	return t
 }
 
@@ -126,12 +135,12 @@ func (t *Table) AddRow() *Row {
 	return &row
 }
 
-// Indent sets the indent width for the table.
+// Indent sets the indentation width for the table.
 //
 // Parameters:
-//   - indent: An integer specifying the indent width
+//   - indent: An integer specifying the indentation width
 func (t *Table) Indent(indent int) *Table {
-	t.ct.TableProp.Indent = ctypes.NewTableWidth(indent, stypes.TableWidthAuto)
+	t.ct.TableProp.Indent(indent, stypes.TableWidthAuto)
 	return t
 }
 
@@ -197,7 +206,7 @@ var v_TABLE_STYLE_OPT []t_TABLE_STYLE_OPTION = []t_TABLE_STYLE_OPTION{
 }
 
 func (t *Table) Style(value string, option t_TABLE_STYLE_OPTION) *Table {
-	t.ct.TableProp.Style = ctypes.NewCTString(value)
+	t.ct.TableProp.Style(value)
 	b := option ^ (TABLE_STYLE_OPTION_HORIZONTAL_BAND | TABLE_STYLE_OPTION_VERTICAL_BAND)
 
 	look := ctypes.DefaultTableLook()
@@ -219,26 +228,8 @@ func (t *Table) Style(value string, option t_TABLE_STYLE_OPTION) *Table {
 		}
 	}
 
-	t.ct.TableProp.Look = look
+	t.ct.TableProp.Look(look)
 	t.ct.SetConfStyle()
-	return t
-}
-
-// Borders set the Borders
-//
-// Parameters:
-// - which: defines the list of borders to set
-// - style: border style
-// - color: border color; @see github.com/pduveau/godocx/wml/color
-// - space: the gap between the border and the cell content
-// - size:  border size
-// Returns:
-// - the Table
-func (t *Table) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *Table {
-	if t.ct.TableProp.Borders == nil {
-		t.ct.TableProp.Borders = &ctypes.TableBorders{}
-	}
-	t.ct.TableProp.SetBorders(which, style, color, space, size)
 	return t
 }
 
@@ -301,45 +292,57 @@ func (c *Cell) AddParagraph() *Paragraph {
 
 // ColSpan sets the number of columns a cell should span across in a table.
 func (c *Cell) ColSpan(cols int) *Cell {
-	if c.ct.Property != nil {
-		c.ct.Property.GridSpan = &ctypes.DecimalNum{Val: cols}
-	}
+	c.ct.Property.GridSpan_v = &ctypes.DecimalNum{Val: cols}
 	return c
 }
 
 // RowSpan sets the cell to span vertically in a table, indicating it is part of a vertically merged group of cells.
 func (c *Cell) RowSpan() *Cell {
-	if c.ct.Property != nil {
-		vMerge := stypes.VMergeRest
-		c.ct.Property.CellMerge = &ctypes.CellMerge{
-			VMerge: &vMerge,
-		}
+	vMerge := stypes.VMergeRest
+	c.ct.Property.CellMerge_v = &ctypes.CellMerge{
+		VMerge: &vMerge,
 	}
 	return c
 }
 
 // VerticalAlign sets the vertical alignment of a cell based on the provided string: "top", "center", "middle", or "bottom".
 func (c *Cell) VerticalAlign(valign string) *Cell {
-	if c.ct.Property != nil {
-		switch valign {
-		case "top":
-			c.ct.Property.VAlign = ctypes.NewGenSingleStrVal(stypes.VerticalJcTop)
-		case "center", "middle":
-			c.ct.Property.VAlign = ctypes.NewGenSingleStrVal(stypes.VerticalJcCenter)
-		case "bottom":
-			c.ct.Property.VAlign = ctypes.NewGenSingleStrVal(stypes.VerticalJcBottom)
-		}
+	switch valign {
+	case "top":
+		c.ct.Property.VAlign(stypes.VerticalJcTop)
+	case "center", "middle":
+		c.ct.Property.VAlign(stypes.VerticalJcCenter)
+	case "bottom":
+		c.ct.Property.VAlign(stypes.VerticalJcBottom)
 	}
 	return c
 }
 
 func (c *Cell) BackgroundColor(color string) *Cell {
-	c.ct.Property.Shading.Fill = &color
+	c.ct.Property.Shading_v.Fill = &color
 	return c
 }
 
+// Width set the width of the cell
+//
+// Parameters:
+// - width: value of the width
+// - widthType:  widthType
+// Returns:
+// - the Cell
 func (c *Cell) Width(width int, widthType stypes.TableWidth) *Cell {
-	c.ct.Property.Width = ctypes.NewTableWidth(width, widthType)
+	c.ct.Property.Width(width, widthType)
+	return c
+}
+
+// TextDirection set the text direction in the cell
+//
+// Parameters:
+// - value: text direction
+// Returns:
+// - the Cell
+func (c *Cell) TextDirection(value stypes.TextDirection) *Cell {
+	c.ct.Property.TextDirection(value)
 	return c
 }
 
@@ -354,9 +357,6 @@ func (c *Cell) Width(width int, widthType stypes.TableWidth) *Cell {
 // Returns:
 // - the Cell
 func (c *Cell) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *Cell {
-	if c.ct.Property.Borders == nil {
-		c.ct.Property.Borders = &ctypes.CellBorders{}
-	}
-	c.ct.Property.SetBorders(which, style, color, space, size)
+	c.ct.Property.Borders(which, style, color, space, size)
 	return c
 }

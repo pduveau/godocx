@@ -49,7 +49,7 @@ func TestParagraph_Style(t *testing.T) {
 
 		assert.NotNil(t, p.GetCTTest().Property)
 		assert.NotNil(t, p.GetCTTest().Property.Style)
-		assert.Equal(t, p.GetCTTest().Property.Style.Val, expectedStyleValue)
+		assert.Equal(t, p.GetCTTest().Property.Style_v.Val, expectedStyleValue)
 	}
 
 	f("Heading1", "Heading1")
@@ -65,7 +65,7 @@ func TestParagraph_Justification(t *testing.T) {
 
 		assert.NotNil(t, p.GetCTTest().Property, "Expected ct.Property to be non-nil")
 		assert.NotNil(t, p.GetCTTest().Property.Justification, "Expected ct.Property.Justification to be non-nil")
-		assert.Equal(t, p.GetCTTest().Property.Justification.Val, expectedJustificationValue, "Paragraph.Justification() value mismatch")
+		assert.Equal(t, p.GetCTTest().Property.Justification_v.Val, expectedJustificationValue, "Paragraph.Justification() value mismatch")
 	}
 
 	f(stypes.JustificationCenter, stypes.JustificationCenter)
@@ -83,9 +83,9 @@ func TestParagraph_Numbering(t *testing.T) {
 		p.Numbering(id, level)
 
 		assert.NotNil(t, p.GetCTTest().Property, "Expected ct.Property to be non-nil")
-		assert.NotNil(t, p.GetCTTest().Property.NumProp, "Expected ct.Property.NumProp to be non-nil")
-		assert.Equal(t, expectedNumID, p.GetCTTest().Property.NumProp.NumID.Val, "Paragraph.Numbering() NumID value mismatch")
-		assert.Equal(t, expectedILvl, p.GetCTTest().Property.NumProp.ILvl.Val, "Paragraph.Numbering() ILvl value mismatch")
+		assert.NotNil(t, p.GetCTTest().Property.NumProp_v, "Expected ct.Property.NumProp to be non-nil")
+		assert.Equal(t, expectedNumID, p.GetCTTest().Property.NumProp_v.NumID.Val, "Paragraph.Numbering() NumID value mismatch")
+		assert.Equal(t, expectedILvl, p.GetCTTest().Property.NumProp_v.ILvl.Val, "Paragraph.Numbering() ILvl value mismatch")
 	}
 
 	f(1, 0, 1, 0)
@@ -95,28 +95,24 @@ func TestParagraph_Numbering(t *testing.T) {
 }
 
 func TestParagraph_Indent(t *testing.T) {
-	f := func(indentValue, expectedIndentValue ctypes.Indent) {
+	f := func(indentValue, expectedIndentValue *ctypes.Indent) {
 		t.Helper()
 
 		p := docx.NewParagraphTest(nil)
 
-		p.Indent(&indentValue)
+		p.Indent(indentValue)
 
 		assert.NotNil(t, p.GetCTTest().Property, "Expected ct.Property to be non-nil")
 		assert.NotNil(t, p.GetCTTest().Property.Indent, "Expected ct.Property.Indent to be non-nil")
 		assert.Equal(t, p.GetCTTest().Property.Indent, &expectedIndentValue, "Paragraph.Indent() value mismatch")
 	}
 
-	var size6 int = 6
-	var size360 int = 360
-	var sizeu420 uint64 = 420
-
-	indentLeft := ctypes.Indent{Left: &size360, Hanging: &sizeu420}
-	indentRight := ctypes.Indent{Right: &size360, Hanging: &sizeu420}
-	indentFirst := ctypes.Indent{FirstLine: &sizeu420}
-	indentLeftChars := ctypes.Indent{LeftChars: &size6}
-	indentRightChars := ctypes.Indent{RightChars: &size6}
-	indentFirstChars := ctypes.Indent{FirstLineChars: &size6}
+	indentLeft := ctypes.NewIndent().Left(360).Hanging(420)
+	indentRight := ctypes.NewIndent().Right(360).Hanging(420)
+	indentFirst := ctypes.NewIndent().FirstLine(420)
+	indentLeftChars := ctypes.NewIndent().LeftChars(6)
+	indentRightChars := ctypes.NewIndent().RightChars(6)
+	indentFirstChars := ctypes.NewIndent().FirstLineChars(6)
 
 	f(indentLeft, indentLeft)
 	f(indentRight, indentRight)

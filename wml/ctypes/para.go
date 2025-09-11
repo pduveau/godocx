@@ -188,7 +188,7 @@ func (p *Paragraph) Match(re *regexp.Regexp) (bool, []string) {
 }
 
 func (p *Paragraph) SetLangCheck(check ...any) *Paragraph {
-	p.Property.SetLangCheck(check)
+	p.Property.LangCheck(check)
 
 	for _, child := range p.Children {
 		if child.Run != nil {

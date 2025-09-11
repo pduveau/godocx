@@ -23,7 +23,7 @@ func TestCell_MarshalXML(t *testing.T) {
 			name: "Cell with Property and Paragraph Content",
 			input: Cell{
 				Property: &CellProperty{
-					NoWrap: &OnOff{Val: stypes.NewOnOff(stypes.OnOffTrue)},
+					NoWrap_v: &OnOff{Val: stypes.NewOnOff(stypes.OnOffTrue)},
 				},
 				Contents: []TCBlockContent{
 					{
@@ -103,10 +103,10 @@ func TestCellUnmarshalXML(t *testing.T) {
 	if cell.Property == nil {
 		t.Fatal("cell.Property should not be nil")
 	}
-	if cell.Property.ConfStyle == nil {
+	if cell.Property.ConfStyle_v == nil {
 		t.Fatal("cell.Property.CnfStyle should not be nil")
 	}
-	if cell.Property.Width == nil {
+	if cell.Property.Width_v == nil {
 		t.Fatal("cell.Property.Width should not be nil")
 	}
 

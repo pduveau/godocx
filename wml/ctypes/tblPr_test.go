@@ -24,39 +24,39 @@ func TestTableProp_MarshalXML(t *testing.T) {
 		{
 			name: "With Style",
 			input: ctypes.TableProp{
-				Style: ctypes.NewCTString("TestStyle"),
+				Style_v: ctypes.NewCTString("TestStyle"),
 			},
 			expected: `<w:tblPr><w:tblStyle w:val="TestStyle"></w:tblStyle></w:tblPr>`,
 		},
 		{
 			name: "With Justification",
 			input: ctypes.TableProp{
-				Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				Justification_v: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
 			},
 			expected: `<w:tblPr><w:jc w:val="center"></w:jc></w:tblPr>`,
 		},
 		{
 			name: "With All Fields",
 			input: ctypes.TableProp{
-				Style: ctypes.NewCTString("TestStyle"),
-				FloatPos: &ctypes.FloatPos{
+				Style_v: ctypes.NewCTString("TestStyle"),
+				FloatPos_v: &ctypes.FloatPos{
 					LeftFromText: stypes.NewUint64(10),
 				},
-				Overlap:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
-				BidiVisual:        ctypes.NewOnOffStruct(stypes.OnOffOne),
-				RowCountInRowBand: ctypes.NewDecimalNum(1),
-				RowCountInColBand: ctypes.NewDecimalNum(2),
-				Width:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
-				Justification:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
-				CellSpacing:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
-				Indent:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
-				Borders: &ctypes.TableBorders{
+				Overlap_v:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
+				BidiVisual_v:        ctypes.NewOnOffStruct(stypes.OnOffOne),
+				RowCountInRowBand_v: ctypes.NewDecimalNum(1),
+				RowCountInColBand_v: ctypes.NewDecimalNum(2),
+				Width_v:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
+				Justification_v:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				CellSpacing_v:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
+				Indent_v:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
+				Borders_v: &ctypes.TableBorders{
 					Top: &ctypes.Border{Val: stypes.BorderStyleApples},
 				},
-				Shading:    &ctypes.Shading{Val: "clear"},
-				Layout:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
-				CellMargin: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
-				Look:       ctypes.DefaultTableLook(),
+				Shading_v:    &ctypes.Shading{Val: "clear"},
+				Layout_v:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
+				CellMargin_v: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
+				Look_v:       ctypes.DefaultTableLook(),
 			},
 			expected: `<w:tblPr>` +
 				`<w:tblStyle w:val="TestStyle"></w:tblStyle>` +
@@ -116,7 +116,7 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 						<w:tblStyle w:val="TestStyle"></w:tblStyle>
 						</w:tblPr>`,
 			expected: ctypes.TableProp{
-				Style: ctypes.NewCTString("TestStyle"),
+				Style_v: ctypes.NewCTString("TestStyle"),
 			},
 		},
 		{
@@ -125,7 +125,7 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 						<w:jc w:val="center"></w:jc>
 						</w:tblPr>`,
 			expected: ctypes.TableProp{
-				Justification: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				Justification_v: ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
 			},
 		},
 		{
@@ -148,25 +148,25 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 				`<w:tblLook w:val="001"></w:tblLook>` +
 				`</w:tblPr>`,
 			expected: ctypes.TableProp{
-				Style: ctypes.NewCTString("TestStyle"),
-				FloatPos: &ctypes.FloatPos{
+				Style_v: ctypes.NewCTString("TestStyle"),
+				FloatPos_v: &ctypes.FloatPos{
 					LeftFromText: stypes.NewUint64(10),
 				},
-				Overlap:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
-				BidiVisual:        ctypes.NewOnOffStruct(stypes.OnOffOne),
-				RowCountInRowBand: ctypes.NewDecimalNum(1),
-				RowCountInColBand: ctypes.NewDecimalNum(2),
-				Width:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
-				Justification:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
-				CellSpacing:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
-				Indent:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
-				Borders: &ctypes.TableBorders{
+				Overlap_v:           ctypes.NewGenSingleStrVal(stypes.TblOverlapNever),
+				BidiVisual_v:        ctypes.NewOnOffStruct(stypes.OnOffOne),
+				RowCountInRowBand_v: ctypes.NewDecimalNum(1),
+				RowCountInColBand_v: ctypes.NewDecimalNum(2),
+				Width_v:             ctypes.NewTableWidth(10, stypes.TableWidthAuto),
+				Justification_v:     ctypes.NewGenSingleStrVal(stypes.JustificationCenter),
+				CellSpacing_v:       ctypes.NewTableWidth(20, stypes.TableWidthDxa),
+				Indent_v:            ctypes.NewTableWidth(30, stypes.TableWidthPct),
+				Borders_v: &ctypes.TableBorders{
 					Top: &ctypes.Border{Val: stypes.BorderStyleApples},
 				},
-				Shading:    &ctypes.Shading{Val: "clear"},
-				Layout:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
-				CellMargin: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
-				Look:       &ctypes.TableLook{Val: "001"},
+				Shading_v:    &ctypes.Shading{Val: "clear"},
+				Layout_v:     &ctypes.TableLayout{LayoutType: stypes.NewTableLayout(stypes.TableLayoutAutoFit)},
+				CellMargin_v: &ctypes.CellMargins{Top: ctypes.NewTableWidth(40, stypes.TableWidthDxa)},
+				Look_v:       &ctypes.TableLook{Val: "001"},
 			},
 		},
 	}

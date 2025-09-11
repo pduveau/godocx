@@ -115,11 +115,11 @@ func (p *Paragraph) AddRun() *Run {
 //   - *ctypes.Style: The style information of the Paragraph.
 //   - error: An error if the style information is not found.
 func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
-	if p.ct.Property.Style == nil {
+	if p.ct.Property.Style_v == nil {
 		return nil, errors.New("no property for the style")
 	}
 
-	style := p.root.GetStyleByID(p.ct.Property.Style.Val, stypes.StyleTypeParagraph)
+	style := p.root.GetStyleByID(p.ct.Property.Style_v.Val, stypes.StyleTypeParagraph)
 	if style == nil {
 		return nil, errors.New("no style found for the paragraph")
 	}
@@ -212,6 +212,16 @@ func fileToByte(fileName string) ([]byte, error) {
 	return fileBytes, err
 }
 
+// Spacing set the paragraph Spacing
+//
+// Parameters:
+// - path: path to the file to add
+//   - width: The width of the image in inches.
+//   - height: The height of the image in inches.
+//
+// Returns:
+// - Reference to PicMeta
+// - error
 func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch) (*PicMeta, error) {
 
 	imgBytes, err := fileToByte(path)
@@ -263,7 +273,7 @@ func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch)
 //
 // Returns: ref to paragraph for subsequent call
 func (p *Paragraph) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *Paragraph {
-	p.ct.Property.SetSpacing(before, after, line, lineRule)
+	p.ct.Property.Spacing(before, after, line, lineRule)
 	return p
 }
 
@@ -277,7 +287,7 @@ func (p *Paragraph) Spacing(before, after int64, line int, lineRule stypes.LineS
 //	p1 := document.AddParagraph()
 //	p1.Style("List Number")
 func (p *Paragraph) Style(value string) *Paragraph {
-	p.ct.Property.SetStyle(value)
+	p.ct.Property.Style(value)
 	return p
 }
 
@@ -292,7 +302,7 @@ func (p *Paragraph) Style(value string) *Paragraph {
 //	p1 := document.AddParagraph("Example justified para")
 //	p1.Justification(stypes.JustificationCenter) // Center justification
 func (p *Paragraph) Justification(value stypes.Justification) *Paragraph {
-	p.ct.Property.SetJustification(value)
+	p.ct.Property.Justification(value)
 	return p
 }
 
@@ -313,7 +323,7 @@ func (p *Paragraph) Justification(value stypes.Justification) *Paragraph {
 // In this example, the paragraph p1 is assigned the numbering properties
 // defined by numbering definition ID 1 and level 0.
 func (p *Paragraph) Numbering(id int, level int) *Paragraph {
-	p.ct.Property.SetNumbering(id, level)
+	p.ct.Property.Numbering(id, level)
 	return p
 }
 
@@ -328,14 +338,10 @@ func (p *Paragraph) Numbering(id int, level int) *Paragraph {
 //
 // Example:
 //
-//	var size360 int = 360
-//	var sizeu420 uint64 = 420
-//	indent360 := Indent{Left: &size360, Hanging: &sizeu420}
-//
 //	p1 := document.AddParagraph("Example indented para")
-//	p1.Indent(&indent360)
+//	p1.Indent(ctypes.NewIndent().Left(360).Hanging(420))
 func (p *Paragraph) Indent(indentProp *ctypes.Indent) *Paragraph {
-	p.ct.Property.SetIndent(indentProp)
+	p.ct.Property.Indent(indentProp)
 	return p
 }
 
@@ -357,7 +363,7 @@ func (p *Paragraph) LangCheck(check ...any) *Paragraph {
 // - val: none or true Set
 // - val: false Unset
 func (p *Paragraph) KeepLines(val ...bool) *Paragraph {
-	p.ct.Property.SetKeepLines(val...)
+	p.ct.Property.KeepLines(val...)
 	return p
 }
 
@@ -367,7 +373,7 @@ func (p *Paragraph) KeepLines(val ...bool) *Paragraph {
 // - val: none or true Set
 // - val: false Unset
 func (p *Paragraph) KeepNext(val ...bool) *Paragraph {
-	p.ct.Property.SetKeepNext(val...)
+	p.ct.Property.KeepNext(val...)
 	return p
 }
 
@@ -377,7 +383,7 @@ func (p *Paragraph) KeepNext(val ...bool) *Paragraph {
 // - val: none or true Set
 // - val: false Unset
 func (p *Paragraph) PageBreakBefore(val ...bool) *Paragraph {
-	p.ct.Property.SetPageBreakBefore(val...)
+	p.ct.Property.PageBreakBefore(val...)
 	return p
 }
 
@@ -387,7 +393,7 @@ func (p *Paragraph) PageBreakBefore(val ...bool) *Paragraph {
 // - val: none or true Set
 // - val: false Unset
 func (p *Paragraph) SuppressAutoHyphens(val ...bool) *Paragraph {
-	p.ct.Property.SetSuppressAutoHyphens(val...)
+	p.ct.Property.SuppressAutoHyphens(val...)
 	return p
 }
 

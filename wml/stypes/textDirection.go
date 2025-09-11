@@ -8,28 +8,28 @@ import (
 type TextDirection string
 
 const (
-	TextDirectionLrTb  TextDirection = "lrTb"  // Left to Right, Top to Bottom
-	TextDirectionTbRl  TextDirection = "tbRl"  // Top to Bottom, Right to Left
-	TextDirectionBtLr  TextDirection = "btLr"  // Bottom to Top, Left to Right
-	TextDirectionLrTbV TextDirection = "lrTbV" // Left to Right, Top to Bottom Rotated
-	TextDirectionTbRlV TextDirection = "tbRlV" // Top to Bottom, Right to Left Rotated
-	TextDirectionTbLrV TextDirection = "tbLrV" // Top to Bottom, Left to Right Rotated
+	TextDirectionLeftToRightTopToBottom        TextDirection = "lrTb"  // Left to Right, Top to Bottom
+	TextDirectionTopToBottomRightToLeft        TextDirection = "tbRl"  // Top to Bottom, Right to Left
+	TextDirectionBottomToTopLeftToRight        TextDirection = "btLr"  // Bottom to Top, Left to Right
+	TextDirectionLeftToRightTopToBottomRotated TextDirection = "lrTbV" // Left to Right, Top to Bottom Rotated
+	TextDirectionTopToBottomRightToLeftRotated TextDirection = "tbRlV" // Top to Bottom, Right to Left Rotated
+	TextDirectionTopToBottomLeftToRightRotated TextDirection = "tbLrV" // Top to Bottom, Left to Right Rotated
 )
 
 func TextDirectionFromStr(value string) (TextDirection, error) {
 	switch value {
 	case "lrTb":
-		return TextDirectionLrTb, nil
+		return TextDirectionLeftToRightTopToBottom, nil
 	case "tbRl":
-		return TextDirectionTbRl, nil
+		return TextDirectionTopToBottomRightToLeft, nil
 	case "btLr":
-		return TextDirectionBtLr, nil
+		return TextDirectionBottomToTopLeftToRight, nil
 	case "lrTbV":
-		return TextDirectionLrTbV, nil
+		return TextDirectionLeftToRightTopToBottomRotated, nil
 	case "tbRlV":
-		return TextDirectionTbRlV, nil
+		return TextDirectionTopToBottomRightToLeftRotated, nil
 	case "tbLrV":
-		return TextDirectionTbLrV, nil
+		return TextDirectionTopToBottomLeftToRightRotated, nil
 	default:
 		return "", errors.New("invalid Text Direction")
 	}

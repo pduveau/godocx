@@ -25,8 +25,8 @@ func (t *FreeTable) Grid(widths ...uint64) *FreeTable {
 	return t
 }
 
-func (t *FreeTable) CellMargin(top *ctypes.TableWidth, left *ctypes.TableWidth, bottom *ctypes.TableWidth, right *ctypes.TableWidth) *FreeTable {
-	t._table.CellMargin(top, left, bottom, right)
+func (t *FreeTable) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *FreeTable {
+	t._table.CellMargin(which, width, widthType)
 	return t
 }
 
