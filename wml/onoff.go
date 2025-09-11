@@ -77,8 +77,11 @@ func OnOffFromStr(value string) (*OnOff, error) {
 	}, nil
 }
 
-func NewOnOffStruct(v OnOffAttr) *OnOff {
-	return &OnOff{Val: NewOnOff(v)}
+func NewOnOffStruct(v ...OnOffAttr) *OnOff {
+	if len(v) > 0 {
+		return &OnOff{Val: NewOnOff(v[0])}
+	}
+	return &OnOff{}
 }
 
 // Disable sets the value to false and valexists true

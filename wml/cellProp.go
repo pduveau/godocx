@@ -31,7 +31,7 @@ type CellProperty struct {
 	Borders_v *CellBorders `xml:"tcBorders,omitempty"`
 
 	//7.Table Cell Shading
-	Shading_v *Shading `xml:"shd,omitempty"`
+	Shading_v *ShadingStruct `xml:"shd,omitempty"`
 
 	//8.Don't Wrap Cell Content
 	NoWrap_v *OnOff `xml:"noWrap,omitempty"`
@@ -253,7 +253,7 @@ func (t TCPrChange) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // - value: defines the shading to set
 // Returns:
 // - the CellProperty
-func (c *CellProperty) Shading(value *Shading) *CellProperty {
+func (c *CellProperty) Shading(value *ShadingStruct) *CellProperty {
 	c.Shading_v = value
 	return c
 }

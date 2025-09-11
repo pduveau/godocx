@@ -89,7 +89,7 @@ func TestParagraphProp_MarshalUnmarshal(t *testing.T) {
 		CtxlSpacing_v:         &wml.OnOff{},
 		MirrorIndents_v:       &wml.OnOff{},
 		SuppressOverlap_v:     &wml.OnOff{},
-		Shading_v: &wml.Shading{
+		Shading_v: &wml.ShadingStruct{
 			Val: wml.ShdDiagStripe,
 		},
 		TextDirection_v:    wml.NewGenSingleStrVal(wml.TextDirectionBottomToTopLeftToRight),
@@ -112,7 +112,7 @@ func TestParagraphProp_MarshalUnmarshal(t *testing.T) {
 			Val: "cnftest",
 		},
 		RunProperty: &wml.RunProperty{
-			Shading: wml.DefaultShading(),
+			Shading_v: wml.DefaultShading(),
 		},
 		Justification_v: wml.NewGenSingleStrVal(wml.JustificationCenter),
 		PPrChange_v: &wml.PPrChange{

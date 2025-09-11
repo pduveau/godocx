@@ -193,8 +193,8 @@ func (p *Paragraph) SetLangCheck(check ...any) *Paragraph {
 			if child.Run.Property == nil {
 				child.Run.Property = &RunProperty{}
 			}
-			child.Run.Property.NoGrammar = p.Property.RunProperty.NoGrammar
-			child.Run.Property.Lang = p.Property.RunProperty.Lang
+			child.Run.Property.NoGrammar_v = p.Property.RunProperty.NoGrammar_v
+			child.Run.Property.Lang_v = p.Property.RunProperty.Lang_v
 		}
 	}
 	return p

@@ -136,7 +136,7 @@ func (p *Paragraph) AddLink(text string, link string) *Hyperlink {
 	run := &wml.Run{
 		Children: runChildren,
 		Property: &wml.RunProperty{
-			Style: &wml.CTString{
+			Style_v: &wml.CTString{
 				Val: constants.HyperLinkStyle,
 			},
 		},

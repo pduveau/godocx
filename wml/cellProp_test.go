@@ -30,7 +30,7 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 		{
 			name: "With Shading",
 			input: wml.CellProperty{
-				Shading_v: &wml.Shading{Val: "clear"},
+				Shading_v: &wml.ShadingStruct{Val: "clear"},
 			},
 			expected: `<w:tcPr><w:shd w:val="clear"></w:shd></w:tcPr>`,
 		},
@@ -43,7 +43,7 @@ func TestCellProperty_MarshalXML(t *testing.T) {
 				HMerge_v:        wml.NewGenOptStrVal(wml.MergeCellContinue),
 				VMerge_v:        wml.NewGenOptStrVal(wml.MergeCellRestart),
 				Borders_v:       &wml.CellBorders{},
-				Shading_v:       &wml.Shading{Val: "clear"},
+				Shading_v:       &wml.ShadingStruct{Val: "clear"},
 				NoWrap_v:        &wml.OnOff{Val: wml.NewOnOff(wml.OnOffTrue)},
 				Margins_v:       &wml.CellMargins{},
 				TextDirection_v: wml.NewGenSingleStrVal(wml.TextDirectionBottomToTopLeftToRight),
@@ -118,7 +118,7 @@ func TestCellProperty_UnmarshalXML(t *testing.T) {
 						<w:shd w:val="clear"></w:shd>
 						</w:tcPr>`,
 			expected: wml.CellProperty{
-				Shading_v: &wml.Shading{Val: "clear"},
+				Shading_v: &wml.ShadingStruct{Val: "clear"},
 			},
 		},
 		{
@@ -147,7 +147,7 @@ func TestCellProperty_UnmarshalXML(t *testing.T) {
 				HMerge_v:        wml.NewGenOptStrVal(wml.MergeCellContinue),
 				VMerge_v:        wml.NewGenOptStrVal(wml.MergeCellRestart),
 				Borders_v:       &wml.CellBorders{},
-				Shading_v:       &wml.Shading{Val: "clear"},
+				Shading_v:       &wml.ShadingStruct{Val: "clear"},
 				NoWrap_v:        &wml.OnOff{Val: wml.NewOnOff(wml.OnOffOne)},
 				Margins_v:       &wml.CellMargins{},
 				TextDirection_v: wml.NewGenSingleStrVal(wml.TextDirectionBottomToTopLeftToRight),

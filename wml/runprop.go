@@ -8,121 +8,121 @@ import (
 // RunProperty represents the properties of a run of text within a paragraph.
 type RunProperty struct {
 	//1. Referenced Character Style
-	Style *CTString `xml:"rStyle,omitempty"`
+	Style_v *CTString `xml:"rStyle,omitempty"`
 
 	//2. Run Fonts
-	Fonts *RunFonts `xml:"rFonts,omitempty"`
+	Fonts_v *RunFonts `xml:"rFonts,omitempty"`
 
 	//3. Bold
-	Bold *OnOff `xml:"b,omitempty"`
+	Bold_v *OnOff `xml:"b,omitempty"`
 
 	//4.Complex Script Bold
-	BoldCS *OnOff `xml:"bCs,omitempty"`
+	BoldCS_v *OnOff `xml:"bCs,omitempty"`
 
 	// 5.Italics
-	Italic *OnOff `xml:"i,omitempty"`
+	Italic_v *OnOff `xml:"i,omitempty"`
 
 	//6.Complex Script Italics
-	ItalicCS *OnOff `xml:"iCs,omitempty"`
+	ItalicCS_v *OnOff `xml:"iCs,omitempty"`
 
 	//7.Display All Characters As Capital Letters
-	Caps *OnOff `xml:"caps,omitempty"`
+	Caps_v *OnOff `xml:"caps,omitempty"`
 
 	//8.Small Caps
-	SmallCaps *OnOff `xml:"smallCaps,omitempty"`
+	SmallCaps_v *OnOff `xml:"smallCaps,omitempty"`
 
 	//9.Single Strikethrough
-	Strike *OnOff `xml:"strike,omitempty"`
+	Strike_v *OnOff `xml:"strike,omitempty"`
 
 	//10.Double Strikethrough
-	DoubleStrike *OnOff `xml:"dstrike,omitempty"`
+	DoubleStrike_v *OnOff `xml:"dstrike,omitempty"`
 
 	//11.Display Character Outline
-	Outline *OnOff `xml:"outline,omitempty"`
+	Outline_v *OnOff `xml:"outline,omitempty"`
 
 	//12.Shadow
-	Shadow *OnOff `xml:"shadow,omitempty"`
+	Shadow_v *OnOff `xml:"shadow,omitempty"`
 
 	//13.Embossing
-	Emboss *OnOff `xml:"emboss,omitempty"`
+	Emboss_v *OnOff `xml:"emboss,omitempty"`
 
 	//14.Imprinting
-	Imprint *OnOff `xml:"imprint,omitempty"`
+	Imprint_v *OnOff `xml:"imprint,omitempty"`
 
 	//15.Do Not Check Spelling or Grammar
-	NoGrammar *OnOff `xml:"noProof,omitempty"`
+	NoGrammar_v *OnOff `xml:"noProof,omitempty"`
 
 	//16.Use Document Grid Settings For Inter-Character Spacing
-	SnapToGrid *OnOff `xml:"snapToGrid,omitempty"`
+	SnapToGrid_v *OnOff `xml:"snapToGrid,omitempty"`
 
 	//17.Hidden Text
-	Vanish *OnOff `xml:"vanish,omitempty"`
+	Vanish_v *OnOff `xml:"vanish,omitempty"`
 
 	//18.Web Hidden Text
-	WebHidden *OnOff `xml:"webHidden,omitempty"`
+	WebHidden_v *OnOff `xml:"webHidden,omitempty"`
 
 	//19.Run Content Color
-	Color *Color `xml:"color,omitempty"`
+	Color_v *Color `xml:"color,omitempty"`
 
 	//20. Character Spacing Adjustment
-	Spacing *DecimalNum `xml:"spacing,omitempty"`
+	Spacing_v *DecimalNum `xml:"spacing,omitempty"`
 
 	//21.Expanded/Compressed Text
-	ExpaComp *ExpaComp `xml:"w,omitempty"`
+	ExpaComp_v *ExpaComp `xml:"w,omitempty"`
 
 	//22.Font Kerning
-	Kern *Uint64Elem `xml:"kern,omitempty"`
+	Kern_v *Uint64Elem `xml:"kern,omitempty"`
 
 	//23. Vertically Raised or Lowered Text
-	Position *DecimalNum `xml:"position,omitempty"`
+	Position_v *DecimalNum `xml:"position,omitempty"`
 
 	//24.Font Size
-	Size *FontSize `xml:"sz,omitempty"`
+	Size_v *FontSize `xml:"sz,omitempty"`
 
 	//25.Complex Script Font Size
-	SizeCs *FontSizeCS `xml:"szCs,omitempty"`
+	SizeCs_v *FontSizeCS `xml:"szCs,omitempty"`
 
 	//26.Text Highlighting
-	Highlight *CTString `xml:"highlight,omitempty"`
+	Highlight_v *CTString `xml:"highlight,omitempty"`
 
 	//27.Underline
-	Underline *GenSingleStrVal[Underline] `xml:"u,omitempty"`
+	Underline_v *GenSingleStrVal[Underline] `xml:"u,omitempty"`
 
 	//28.Animated Text Effect
-	Effect *Effect `xml:"effect,omitempty"`
+	Effect_v *Effect `xml:"effect,omitempty"`
 
 	//29.Text Border
-	Border *Border `xml:"bdr,omitempty"`
+	Border_v *Border `xml:"bdr,omitempty"`
 
 	//30.Run Shading
-	Shading *Shading `xml:"shd,omitempty"`
+	Shading_v *ShadingStruct `xml:"shd,omitempty"`
 
 	//31.Manual Run Width
-	FitText *FitText `xml:"fitText,omitempty"`
+	FitText_v *FitText `xml:"fitText,omitempty"`
 
 	//32.Subscript/Superscript Text
-	VertAlign *GenSingleStrVal[VerticalAlignRun] `xml:"vertAlign,omitempty"`
+	VertAlign_v *GenSingleStrVal[VerticalAlignRun] `xml:"vertAlign,omitempty"`
 
 	//33.Right To Left Text
-	RightToLeft *OnOff `xml:"rtl,omitempty"`
+	RightToLeft_v *OnOff `xml:"rtl,omitempty"`
 
 	//34.Use Complex Script Formatting on Run
-	CSFormat *OnOff `xml:"cs,omitempty"`
+	CSFormat_v *OnOff `xml:"cs,omitempty"`
 
 	//35.Emphasis Mark
-	Em *GenSingleStrVal[Em] `xml:"em,omitempty"`
+	Em_v *GenSingleStrVal[Em] `xml:"em,omitempty"`
 
 	//36.Languages for Run Content
-	Lang *Lang `xml:"lang,omitempty"`
+	Lang_v *Lang `xml:"lang,omitempty"`
 
 	//37.East Asian Typography Settings
-	EALayout *EALayout `xml:"eastAsianLayout,omitempty"`
+	EALayout_v *EALayout `xml:"eastAsianLayout,omitempty"`
 
 	//38.Paragraph Mark Is Always Hidden
-	SpecVanish *OnOff `xml:"specVanish,omitempty"`
+	SpecVanish_v *OnOff `xml:"specVanish,omitempty"`
 
 	//39.Office Open XML Math
-	OMath *OnOff `xml:"oMath,omitempty"`
+	OMath_v *OnOff `xml:"oMath,omitempty"`
 }
 
 // NewRunProperty creates a new RunProperty with default values.
@@ -148,8 +148,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	// 1. Referenced Character Style
-	if rp.Style != nil {
-		if err = rp.Style.MarshalXML(e, xml.StartElement{
+	if rp.Style_v != nil {
+		if err = rp.Style_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:rStyle"},
 		}); err != nil {
 			return fmt.Errorf("style: %w", err)
@@ -157,29 +157,29 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//2.Run Fonts
-	if rp.Fonts != nil {
-		if err = rp.Fonts.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.Fonts_v != nil {
+		if err = rp.Fonts_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("fonts: %w", err)
 		}
 	}
 
 	set1 := []optBoolElems{
-		{rp.Bold, "w:b"},                //3.Bold
-		{rp.BoldCS, "w:bCs"},            //4.Complex Script Bold
-		{rp.Italic, "w:i"},              //5.Italics
-		{rp.ItalicCS, "w:iCs"},          //6.Complex Script Italics
-		{rp.Caps, "w:caps"},             //7.Display All Characters As Capital Letters
-		{rp.SmallCaps, "w:smallCaps"},   //8.Small Caps
-		{rp.Strike, "w:strike"},         //9.Single Strikethrough
-		{rp.DoubleStrike, "w:dstrike"},  //10.Double Strikethrough
-		{rp.Outline, "w:outline"},       //11.Display Character Outline
-		{rp.Shadow, "w:shadow"},         //12.Shadow
-		{rp.Emboss, "w:emboss"},         //13.Embossing
-		{rp.Imprint, "w:imprint"},       //14.Imprinting
-		{rp.NoGrammar, "w:noProof"},     //15.Do Not Check Spelling or Grammar
-		{rp.SnapToGrid, "w:snapToGrid"}, //16.Use Document Grid Settings For Inter-Character Spacing
-		{rp.Vanish, "w:vanish"},         //17.Hidden Text
-		{rp.WebHidden, "w:webHidden"},   //18.Web Hidden Text
+		{rp.Bold_v, "w:b"},                //3.Bold
+		{rp.BoldCS_v, "w:bCs"},            //4.Complex Script Bold
+		{rp.Italic_v, "w:i"},              //5.Italics
+		{rp.ItalicCS_v, "w:iCs"},          //6.Complex Script Italics
+		{rp.Caps_v, "w:caps"},             //7.Display All Characters As Capital Letters
+		{rp.SmallCaps_v, "w:smallCaps"},   //8.Small Caps
+		{rp.Strike_v, "w:strike"},         //9.Single Strikethrough
+		{rp.DoubleStrike_v, "w:dstrike"},  //10.Double Strikethrough
+		{rp.Outline_v, "w:outline"},       //11.Display Character Outline
+		{rp.Shadow_v, "w:shadow"},         //12.Shadow
+		{rp.Emboss_v, "w:emboss"},         //13.Embossing
+		{rp.Imprint_v, "w:imprint"},       //14.Imprinting
+		{rp.NoGrammar_v, "w:noProof"},     //15.Do Not Check Spelling or Grammar
+		{rp.SnapToGrid_v, "w:snapToGrid"}, //16.Use Document Grid Settings For Inter-Character Spacing
+		{rp.Vanish_v, "w:vanish"},         //17.Hidden Text
+		{rp.WebHidden_v, "w:webHidden"},   //18.Web Hidden Text
 	}
 
 	for _, entry := range set1 {
@@ -194,15 +194,15 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//19.Run Content Color
-	if rp.Color != nil {
-		if err = rp.Color.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.Color_v != nil {
+		if err = rp.Color_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("color: %w", err)
 		}
 	}
 
 	//20. Character Spacing Adjustment
-	if rp.Spacing != nil {
-		if err = rp.Spacing.MarshalXML(e, xml.StartElement{
+	if rp.Spacing_v != nil {
+		if err = rp.Spacing_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:spacing"},
 		}); err != nil {
 			return fmt.Errorf("spacing: %w", err)
@@ -210,8 +210,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//21.Expanded/Compressed Text
-	if rp.ExpaComp != nil {
-		if err = rp.ExpaComp.MarshalXML(e, xml.StartElement{
+	if rp.ExpaComp_v != nil {
+		if err = rp.ExpaComp_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:w"},
 		}); err != nil {
 			return fmt.Errorf("expand/compression text: %w", err)
@@ -219,8 +219,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//22.Font Kerning
-	if rp.Kern != nil {
-		if err = rp.Kern.MarshalXML(e, xml.StartElement{
+	if rp.Kern_v != nil {
+		if err = rp.Kern_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:kern"},
 		}); err != nil {
 			return fmt.Errorf("kern: %w", err)
@@ -228,8 +228,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//23. Vertically Raised or Lowered Text
-	if rp.Position != nil {
-		if err = rp.Position.MarshalXML(e, xml.StartElement{
+	if rp.Position_v != nil {
+		if err = rp.Position_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:position"},
 		}); err != nil {
 			return fmt.Errorf("position: %w", err)
@@ -237,22 +237,22 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//24.Font Size
-	if rp.Size != nil {
-		if err = rp.Size.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.Size_v != nil {
+		if err = rp.Size_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("size: %w", err)
 		}
 	}
 
 	//25.Complex Script Font Size
-	if rp.SizeCs != nil {
-		if err = rp.SizeCs.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.SizeCs_v != nil {
+		if err = rp.SizeCs_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("size complex script: %w", err)
 		}
 	}
 
 	//26.Text Highlighting
-	if rp.Highlight != nil {
-		if err = rp.Highlight.MarshalXML(e, xml.StartElement{
+	if rp.Highlight_v != nil {
+		if err = rp.Highlight_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:highlight"},
 		}); err != nil {
 			return fmt.Errorf("highlight: %w", err)
@@ -260,8 +260,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//27.Underline
-	if rp.Underline != nil {
-		if err = rp.Underline.MarshalXML(e, xml.StartElement{
+	if rp.Underline_v != nil {
+		if err = rp.Underline_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:u"},
 		}); err != nil {
 			return fmt.Errorf("underline: %w", err)
@@ -269,8 +269,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//28.Animated Text Effect
-	if rp.Effect != nil {
-		if err = rp.Effect.MarshalXML(e, xml.StartElement{
+	if rp.Effect_v != nil {
+		if err = rp.Effect_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:effect"},
 		}); err != nil {
 			return fmt.Errorf("effect: %w", err)
@@ -278,8 +278,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//29.Text Border
-	if rp.Border != nil {
-		if err = rp.Border.MarshalXML(e, xml.StartElement{
+	if rp.Border_v != nil {
+		if err = rp.Border_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:bdr"},
 		}); err != nil {
 			return fmt.Errorf("border: %w", err)
@@ -287,22 +287,22 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//30.Run Shading
-	if rp.Shading != nil {
-		if err = rp.Shading.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.Shading_v != nil {
+		if err = rp.Shading_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("shading: %w", err)
 		}
 	}
 
 	//31.Manual Run Width
-	if rp.FitText != nil {
-		if err = rp.FitText.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.FitText_v != nil {
+		if err = rp.FitText_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("fit text: %w", err)
 		}
 	}
 
 	//32.Subscript/Superscript Text
-	if rp.VertAlign != nil {
-		if err = rp.VertAlign.MarshalXML(e, xml.StartElement{
+	if rp.VertAlign_v != nil {
+		if err = rp.VertAlign_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:vertAlign"},
 		}); err != nil {
 			return fmt.Errorf("vertical align: %w", err)
@@ -310,8 +310,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//33.Right To Left Text
-	if rp.RightToLeft != nil {
-		if err = rp.RightToLeft.MarshalXML(e, xml.StartElement{
+	if rp.RightToLeft_v != nil {
+		if err = rp.RightToLeft_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:rtl"},
 		}); err != nil {
 			return fmt.Errorf("error in marshaling run property `%s`: %w", "RightToLeft", err)
@@ -319,8 +319,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//34.Use Complex Script Formatting on Run
-	if rp.CSFormat != nil {
-		if err = rp.CSFormat.MarshalXML(e, xml.StartElement{
+	if rp.CSFormat_v != nil {
+		if err = rp.CSFormat_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:cs"},
 		}); err != nil {
 			return fmt.Errorf("error in marshaling run property `%s`: %w", "CSFormat", err)
@@ -328,8 +328,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//35.Emphasis Mark
-	if rp.Em != nil {
-		if err = rp.Em.MarshalXML(e, xml.StartElement{
+	if rp.Em_v != nil {
+		if err = rp.Em_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:em"},
 		}); err != nil {
 			return fmt.Errorf("emphasis mark: %w", err)
@@ -337,22 +337,22 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//36.Languages for Run Content
-	if rp.Lang != nil {
-		if err = rp.Lang.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.Lang_v != nil {
+		if err = rp.Lang_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("languages for Run Content: %w", err)
 		}
 	}
 
 	//37.East Asian Typography Settings
-	if rp.EALayout != nil {
-		if err = rp.EALayout.MarshalXML(e, xml.StartElement{}); err != nil {
+	if rp.EALayout_v != nil {
+		if err = rp.EALayout_v.MarshalXML(e, xml.StartElement{}); err != nil {
 			return fmt.Errorf("east Asian Typography Settings: %w", err)
 		}
 	}
 
 	//38.Paragraph Mark Is Always Hidden
-	if rp.SpecVanish != nil {
-		if err = rp.SpecVanish.MarshalXML(e, xml.StartElement{
+	if rp.SpecVanish_v != nil {
+		if err = rp.SpecVanish_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:specVanish"},
 		}); err != nil {
 			return fmt.Errorf("error in marshaling run property `%s`: %w", "specVanish", err)
@@ -360,8 +360,8 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	//39.Office Open XML Math
-	if rp.OMath != nil {
-		if err = rp.OMath.MarshalXML(e, xml.StartElement{
+	if rp.OMath_v != nil {
+		if err = rp.OMath_v.MarshalXML(e, xml.StartElement{
 			Name: xml.Name{Local: "w:oMath"},
 		}); err != nil {
 			return fmt.Errorf("error in marshaling run property `%s`: %w", "oMath", err)
@@ -374,12 +374,12 @@ func (rp RunProperty) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 // MarshalXML marshals RunProperty to XML.
 func (rp RunProperty) NoMarshalling() bool {
 
-	if rp.Style != nil || rp.Fonts != nil || rp.Bold != nil || rp.BoldCS != nil || rp.Italic != nil || rp.ItalicCS != nil || rp.Caps != nil || rp.SmallCaps != nil ||
-		rp.Strike != nil || rp.DoubleStrike != nil || rp.Outline != nil || rp.Shadow != nil || rp.Emboss != nil || rp.Imprint != nil || rp.NoGrammar != nil ||
-		rp.SnapToGrid != nil || rp.Vanish != nil || rp.WebHidden != nil || rp.Color != nil || rp.Spacing != nil || rp.ExpaComp != nil || rp.Kern != nil ||
-		rp.Position != nil || rp.Size != nil || rp.SizeCs != nil || rp.Highlight != nil || rp.Underline != nil || rp.Effect != nil || rp.Border != nil ||
-		rp.Shading != nil || rp.FitText != nil || rp.VertAlign != nil || rp.RightToLeft != nil || rp.CSFormat != nil || rp.Em != nil || rp.Lang != nil ||
-		rp.EALayout != nil || rp.SpecVanish != nil || rp.OMath != nil {
+	if rp.Style_v != nil || rp.Fonts_v != nil || rp.Bold_v != nil || rp.BoldCS_v != nil || rp.Italic_v != nil || rp.ItalicCS_v != nil || rp.Caps_v != nil || rp.SmallCaps_v != nil ||
+		rp.Strike_v != nil || rp.DoubleStrike_v != nil || rp.Outline_v != nil || rp.Shadow_v != nil || rp.Emboss_v != nil || rp.Imprint_v != nil || rp.NoGrammar_v != nil ||
+		rp.SnapToGrid_v != nil || rp.Vanish_v != nil || rp.WebHidden_v != nil || rp.Color_v != nil || rp.Spacing_v != nil || rp.ExpaComp_v != nil || rp.Kern_v != nil ||
+		rp.Position_v != nil || rp.Size_v != nil || rp.SizeCs_v != nil || rp.Highlight_v != nil || rp.Underline_v != nil || rp.Effect_v != nil || rp.Border_v != nil ||
+		rp.Shading_v != nil || rp.FitText_v != nil || rp.VertAlign_v != nil || rp.RightToLeft_v != nil || rp.CSFormat_v != nil || rp.Em_v != nil || rp.Lang_v != nil ||
+		rp.EALayout_v != nil || rp.SpecVanish_v != nil || rp.OMath_v != nil {
 		return false
 	}
 
@@ -394,11 +394,11 @@ func (rp RunProperty) NoMarshalling() bool {
 //   - *Run: The modified Run instance with the updated color.
 //
 // an empty string removes the parameter
-func (rp *RunProperty) SetColor(colorCode string) *RunProperty {
+func (rp *RunProperty) Color(colorCode string) *RunProperty {
 	if colorCode != "" {
-		rp.Color = NewColor(colorCode)
+		rp.Color_v = NewColor(colorCode)
 	} else {
-		rp.Color = nil
+		rp.Color_v = nil
 	}
 	return rp
 }
@@ -411,94 +411,94 @@ func (rp *RunProperty) SetColor(colorCode string) *RunProperty {
 //   - *Run: The modified Run instance with the updated size.
 //
 // a zero (0) removes the parameter
-func (rp *RunProperty) SetSize(size uint64) *RunProperty {
+func (rp *RunProperty) Size(size uint64) *RunProperty {
 	if size > 0 {
-		rp.Size = NewFontSize(size * 2)
+		rp.Size_v = NewFontSize(size)
 	} else {
-		rp.Size = nil
+		rp.Size_v = nil
 	}
 	return rp
 }
 
 // Font sets the font for the run.
 // an empty string removes the parameter
-func (rp *RunProperty) SetFont(font string) *RunProperty {
+func (rp *RunProperty) Font(font string) *RunProperty {
 	if font == "" {
-		rp.Fonts = nil
+		rp.Fonts_v = nil
 		return rp
 	}
 
-	if rp.Fonts == nil {
-		rp.Fonts = &RunFonts{}
+	if rp.Fonts_v == nil {
+		rp.Fonts_v = &RunFonts{}
 	}
 
-	rp.Fonts.Ascii = font
-	rp.Fonts.HAnsi = font
+	rp.Fonts_v.Ascii = font
+	rp.Fonts_v.HAnsi = font
 	return rp
 }
 
 // Shading sets the shading properties (type, color, fill) for the run
 // ShdRemove removes the parameter
-func (rp *RunProperty) SetShading(shdType ShadingType, color, fill string) *RunProperty {
+func (rp *RunProperty) Shading(shdType ShadingType, color, fill string) *RunProperty {
 	if shdType != ShdRemove {
-		rp.Shading = NewShading().SetShadingType(shdType).SetColor(color).SetFill(fill)
+		rp.Shading_v = NewShading().ShadingType(shdType).Color(color).Fill(fill)
 	} else {
-		rp.Shading = nil
+		rp.Shading_v = nil
 	}
 	return rp
 }
 
 // AddHighlight sets the highlight color for the run.
 // false removes the parameter
-func (rp *RunProperty) SetHighlight(color string) *RunProperty {
+func (rp *RunProperty) Highlight(color string) *RunProperty {
 	if color != "" {
-		rp.Highlight = NewCTString(color)
+		rp.Highlight_v = NewCTString(color)
 	} else {
-		rp.Highlight = nil
+		rp.Highlight_v = nil
 	}
 	return rp
 }
 
 // AddBold enables bold formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetBold(value ...bool) *RunProperty {
+func (rp *RunProperty) Bold(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Bold = NewOnOffStruct(OnOffTrue)
+		rp.Bold_v = NewOnOffStruct()
 	} else {
-		rp.Bold = nil
+		rp.Bold_v = nil
 	}
 	return rp
 }
 
 // Italic enables or disables italic formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetItalic(value ...bool) *RunProperty {
+func (rp *RunProperty) Italic(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Italic = NewOnOffStruct(OnOffTrue)
+		rp.Italic_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Italic = nil
+		rp.Italic_v = nil
 	}
 	return rp
 }
 
 // Specifies that the contents of this run shall be displayed with a single horizontal line through the center of the line.
 // false removes the parameter
-func (rp *RunProperty) SetStrike(value ...bool) *RunProperty {
+func (rp *RunProperty) Strike(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Strike = NewOnOffStruct(OnOffTrue)
+		rp.Strike_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Strike = nil
+		rp.Strike_v = nil
 	}
 	return rp
 }
 
 // Specifies that the contents of this run shall be displayed with two horizontal lines through each character displayed on the line
 // false removes the parameter
-func (rp *RunProperty) SetDoubleStrike(value ...bool) *RunProperty {
+func (rp *RunProperty) DoubleStrike(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.DoubleStrike = NewOnOffStruct(OnOffTrue)
+		rp.DoubleStrike_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.DoubleStrike = nil
+		rp.DoubleStrike_v = nil
 	}
 	return rp
 }
@@ -506,132 +506,132 @@ func (rp *RunProperty) SetDoubleStrike(value ...bool) *RunProperty {
 // Display All Characters As Capital Letters
 // Any lowercase characters in this text run shall be formatted for display only as their capital letter character equivalents
 // false removes the parameter
-func (rp *RunProperty) SetCaps(value ...bool) *RunProperty {
+func (rp *RunProperty) Caps(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Caps = NewOnOffStruct(OnOffTrue)
+		rp.Caps_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Caps = nil
+		rp.Caps_v = nil
 	}
 	return rp
 }
 
 // Specifies that all small letter characters in this text run shall be formatted for display only as their capital letter character equivalents
 // false removes the parameter
-func (rp *RunProperty) SetSmallCaps(value ...bool) *RunProperty {
+func (rp *RunProperty) SmallCaps(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.SmallCaps = NewOnOffStruct(OnOffTrue)
+		rp.SmallCaps_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.SmallCaps = nil
+		rp.SmallCaps_v = nil
 	}
 	return rp
 }
 
 // Outline enables or disables outline formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetOutline(value ...bool) *RunProperty {
+func (rp *RunProperty) Outline(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Outline = NewOnOffStruct(OnOffTrue)
+		rp.Outline_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Outline = nil
+		rp.Outline_v = nil
 	}
 	return rp
 }
 
 // Shadow enables or disables shadow formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetShadow(value ...bool) *RunProperty {
+func (rp *RunProperty) Shadow(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Shadow = NewOnOffStruct(OnOffTrue)
+		rp.Shadow_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Shadow = nil
+		rp.Shadow_v = nil
 	}
 	return rp
 }
 
 // Emboss enables or disables embossing formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetEmboss(value ...bool) *RunProperty {
+func (rp *RunProperty) Emboss(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Emboss = NewOnOffStruct(OnOffTrue)
+		rp.Emboss_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Emboss = nil
+		rp.Emboss_v = nil
 	}
 	return rp
 }
 
 // Imprint enables or disables imprint formatting for the run.
 // false removes the parameter
-func (rp *RunProperty) SetImprint(value ...bool) *RunProperty {
+func (rp *RunProperty) Imprint(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Imprint = NewOnOffStruct(OnOffTrue)
+		rp.Imprint_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Imprint = nil
+		rp.Imprint_v = nil
 	}
 	return rp
 }
 
 // Do Not Check Spelling or Grammar
 // false removes the parameter
-func (rp *RunProperty) SetNoGrammar(value ...bool) *RunProperty {
+func (rp *RunProperty) NoGrammar(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.NoGrammar = NewOnOffStruct(OnOffTrue)
+		rp.NoGrammar_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.NoGrammar = nil
+		rp.NoGrammar_v = nil
 	}
 	return rp
 }
 
 // Use Document Grid Settings For Inter-Character Spacing
 // false removes the parameter
-func (rp *RunProperty) SetSnapToGrid(value ...bool) *RunProperty {
+func (rp *RunProperty) SnapToGrid(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.SnapToGrid = NewOnOffStruct(OnOffTrue)
+		rp.SnapToGrid_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.SnapToGrid = nil
+		rp.SnapToGrid_v = nil
 	}
 	return rp
 }
 
 // Hidden Text
 // false removes the parameter
-func (rp *RunProperty) SetHideText(value ...bool) *RunProperty {
+func (rp *RunProperty) HideText(value ...bool) *RunProperty {
 	if len(value) == 0 || value[0] {
-		rp.Vanish = NewOnOffStruct(OnOffTrue)
+		rp.Vanish_v = NewOnOffStruct(OnOffTrue)
 	} else {
-		rp.Vanish = nil
+		rp.Vanish_v = nil
 	}
 	return rp
 }
 
 // Spacing sets the spacing between characters in the run.
 // a number less than 1 remove the parameter
-func (rp *RunProperty) SetSpacing(value int) *RunProperty {
+func (rp *RunProperty) Spacing(value int) *RunProperty {
 	if value > 0 {
-		rp.Spacing = NewDecimalNum(value)
+		rp.Spacing_v = NewDecimalNum(value)
 	} else {
-		rp.Spacing = nil
+		rp.Spacing_v = nil
 	}
 	return rp
 }
 
 // Underline sets the underline style for the run.
 // UndelineRemove removes the parameter
-func (rp *RunProperty) SetUnderline(value Underline) *RunProperty {
+func (rp *RunProperty) Underline(value Underline) *RunProperty {
 	if value == UnderlineRemove {
-		rp.Underline = nil
+		rp.Underline_v = nil
 	} else {
-		rp.Underline = NewGenSingleStrVal(value)
+		rp.Underline_v = NewGenSingleStrVal(value)
 	}
 	return rp
 }
 
 // Style sets the style of the run.
 // An empty string removes the parameter
-func (rp *RunProperty) SetStyle(value string) *RunProperty {
+func (rp *RunProperty) Style(value string) *RunProperty {
 	if value != "" {
-		rp.Style = NewRunStyle(value)
+		rp.Style_v = NewRunStyle(value)
 	} else {
-		rp.Style = nil
+		rp.Style_v = nil
 	}
 	return rp
 }
@@ -644,11 +644,11 @@ func (rp *RunProperty) SetStyle(value string) *RunProperty {
 //	 VerticalAlignRunRemove removes the parameter
 //
 // Returns: The modified Run instance with the updated vertical alignment.
-func (rp *RunProperty) SetVerticalAlign(value VerticalAlignRun) *RunProperty {
+func (rp *RunProperty) VerticalAlign(value VerticalAlignRun) *RunProperty {
 	if value == VerticalAlignRunRemove {
-		rp.VertAlign = nil
+		rp.VertAlign_v = nil
 	} else {
-		rp.VertAlign = NewGenSingleStrVal(value)
+		rp.VertAlign_v = NewGenSingleStrVal(value)
 	}
 	return rp
 }

@@ -3,7 +3,7 @@ package constants
 
 import "encoding/xml"
 
-var XMLHeader = []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
+var XMLHeader = []byte(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` + "\n")
 
 const (
 	OFFICE_DOC_TYPE    = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"

@@ -23,7 +23,7 @@ type toc struct {
 func (rd *RootDoc) AddTableOfContents(title, style, font, help string, fontsize uint64, maxLevel int) {
 	ct_toc := wml.NewTableOfContents(title, style, font, help, fontsize, maxLevel)
 
-	// Insert at the beginning
+	// append it
 	rd.document.Body.Children = append(rd.document.Body.Children, DocumentChild{
 		Toc: &toc{ct: ct_toc, root: rd},
 	})
@@ -41,19 +41,19 @@ func (rd *RootDoc) AddTableOfItems(itemSelector, styleName string) {
 	item := fmt.Sprintf(` TOC \h \z \c "%s" `, itemSelector)
 
 	paraStyle := &wml.Style{
-		Type:           wml.NewStyleType(wml.StyleTypeParagraph),
-		CustomStyle:    wml.NewOnOff(wml.OnOffOne),
-		ID:             wml.NewString(styleID),
-		Name:           wml.NewCTString(styleName),
-		BasedOn:        wml.NewCTString("Normal"),
-		UIPriority:     wml.NewDecimalNum(99),
-		UnhideWhenUsed: &wml.OnOff{},
+		Type:             wml.NewStyleType(wml.StyleTypeParagraph),
+		CustomStyle:      wml.NewOnOff(wml.OnOffOne),
+		ID:               wml.NewString(styleID),
+		Name:             wml.NewCTString(styleName),
+		BasedOn:          wml.NewCTString("Normal"),
+		UIPriority_v:     wml.NewDecimalNum(99),
+		UnhideWhenUsed_v: &wml.OnOff{},
 	}
 
 	rd.AddOrReplaceStyle(paraStyle)
 
 	p := rd.AddParagraph().Style(styleID).AddTab(wml.CustTabStopRight, 9736, wml.CustLeadCharDot)
-	p.GetCT().Property.RunProperty = &wml.RunProperty{NoGrammar: &wml.OnOff{}}
+	p.GetCT().Property.RunProperty = &wml.RunProperty{NoGrammar_v: &wml.OnOff{}}
 	r := p.AddRun()
 	r.ct.Children = append(r.ct.Children, wml.RunChild{
 		FldChar: &wml.FldChar{FldCharType: wml.FieldCharTypeBegin},

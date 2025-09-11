@@ -159,28 +159,28 @@ type Style struct {
 	Next *CTString `xml:"next,omitempty"`
 
 	//5. Linked Style Reference
-	Link *CTString `xml:"link,omitempty"`
+	Link_v *CTString `xml:"link,omitempty"`
 
 	//6.Automatically Merge User Formatting Into Style Definition
-	AutoRedefine *OnOff `xml:"autoRedefine,omitempty"`
+	AutoRedefine_v *OnOff `xml:"autoRedefine,omitempty"`
 
 	//7.Hide Style From User Interface
-	Hidden *OnOff `xml:"hidden,omitempty"`
+	Hidden_v *OnOff `xml:"hidden,omitempty"`
 
 	//8.Optional User Interface Sorting Order
-	UIPriority *DecimalNum `xml:"uiPriority,omitempty"`
+	UIPriority_v *DecimalNum `xml:"uiPriority,omitempty"`
 
 	// 9. Hide Style From Main User Interface
-	SemiHidden *OnOff `xml:"semiHidden,omitempty"`
+	SemiHidden_v *OnOff `xml:"semiHidden,omitempty"`
 
 	// 10. Remove Semi-Hidden Property When Style Is Used
-	UnhideWhenUsed *OnOff `xml:"unhideWhenUsed,omitempty"`
+	UnhideWhenUsed_v *OnOff `xml:"unhideWhenUsed,omitempty"`
 
 	// 11. Primary Style
-	QFormat *OnOff `xml:"qFormat,omitempty"`
+	QFormat_v *OnOff `xml:"qFormat,omitempty"`
 
 	// 12. Style Cannot Be Applied
-	Locked *OnOff `xml:"locked,omitempty"`
+	Locked_v *OnOff `xml:"locked,omitempty"`
 
 	// 13. E-Mail Message Text Style
 	Personal *OnOff `xml:"personal,omitempty"`
@@ -210,7 +210,7 @@ type Style struct {
 	TableCellProp *CellProperty `xml:"tcPr,omitempty"`
 
 	//22.Style Conditional Table Formatting Properties
-	TableStylePr []TableStyleProp `xml:",any"`
+	TableStylePr []*TableStyleProp `xml:",any"`
 
 	// Attributes
 
@@ -277,57 +277,57 @@ func (s *Style) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	}
 
 	// 5. Link: Linked Style Reference
-	if s.Link != nil {
-		if err := s.Link.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:link"}}); err != nil {
+	if s.Link_v != nil {
+		if err := s.Link_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:link"}}); err != nil {
 			return fmt.Errorf("Style Link: %w", err)
 		}
 	}
 
 	// 6. AutoRedefine: Automatically Merge User Formatting Into Style Definition
-	if s.AutoRedefine != nil {
-		if err := s.AutoRedefine.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:autoRedefine"}}); err != nil {
+	if s.AutoRedefine_v != nil {
+		if err := s.AutoRedefine_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:autoRedefine"}}); err != nil {
 			return fmt.Errorf("Style AutoRedefine: %w", err)
 		}
 	}
 
 	// 7. Hidden: Hide Style From User Interface
-	if s.Hidden != nil {
-		if err := s.Hidden.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hidden"}}); err != nil {
+	if s.Hidden_v != nil {
+		if err := s.Hidden_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:hidden"}}); err != nil {
 			return fmt.Errorf("Style Hidden: %w", err)
 		}
 	}
 
 	// 8. UIPriority: Optional User Interface Sorting Order
-	if s.UIPriority != nil {
-		if err := s.UIPriority.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:uiPriority"}}); err != nil {
+	if s.UIPriority_v != nil {
+		if err := s.UIPriority_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:uiPriority"}}); err != nil {
 			return fmt.Errorf("Style UIPriority: %w", err)
 		}
 	}
 
 	// 9. SemiHidden: Hide Style From Main User Interface
-	if s.SemiHidden != nil {
-		if err := s.SemiHidden.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:semiHidden"}}); err != nil {
+	if s.SemiHidden_v != nil {
+		if err := s.SemiHidden_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:semiHidden"}}); err != nil {
 			return fmt.Errorf("Style SemiHidden: %w", err)
 		}
 	}
 
 	// 10. UnhideWhenUsed: Remove Semi-Hidden Property When Style Is Used
-	if s.UnhideWhenUsed != nil {
-		if err := s.UnhideWhenUsed.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:unhideWhenUsed"}}); err != nil {
+	if s.UnhideWhenUsed_v != nil {
+		if err := s.UnhideWhenUsed_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:unhideWhenUsed"}}); err != nil {
 			return fmt.Errorf("Style UnhideWhenUsed: %w", err)
 		}
 	}
 
 	// 11. QFormat: Primary Style
-	if s.QFormat != nil {
-		if err := s.QFormat.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:qFormat"}}); err != nil {
+	if s.QFormat_v != nil {
+		if err := s.QFormat_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:qFormat"}}); err != nil {
 			return fmt.Errorf("Style QFormat: %w", err)
 		}
 	}
 
 	// 12. Locked: Style Cannot Be Applied
-	if s.Locked != nil {
-		if err := s.Locked.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:locked"}}); err != nil {
+	if s.Locked_v != nil {
+		if err := s.Locked_v.MarshalXML(e, xml.StartElement{Name: xml.Name{Local: "w:locked"}}); err != nil {
 			return fmt.Errorf("Style Locked: %w", err)
 		}
 	}
@@ -406,77 +406,77 @@ func (s *Style) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 }
 
 // 5. Linked Style Reference
-func (t *Style) SetLink(value string) *Style {
+func (t *Style) Link(value string) *Style {
 	if value != "" {
-		t.Link = NewCTString(value)
+		t.Link_v = NewCTString(value)
 	} else {
-		t.Link = nil
+		t.Link_v = nil
 	}
 	return t
 }
 
 // 6.Automatically Merge User Formatting Into Style Definition
-func (t *Style) SetAutoRedefine(value ...bool) *Style {
+func (t *Style) AutoRedefine(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.AutoRedefine = &OnOff{}
+		t.AutoRedefine_v = &OnOff{}
 	} else {
-		t.AutoRedefine = nil
+		t.AutoRedefine_v = nil
 	}
 	return t
 }
 
 // 7.Hide Style From User Interface
-func (t *Style) SetHidden(value ...bool) *Style {
+func (t *Style) Hidden(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.Hidden = &OnOff{}
+		t.Hidden_v = &OnOff{}
 	} else {
-		t.Hidden = nil
+		t.Hidden_v = nil
 	}
 	return t
 }
 
 // 8.Optional User Interface Sorting Order
-func (t *Style) SetUIPriority(value int) *Style {
-	t.UIPriority = NewDecimalNum(value)
+func (t *Style) UIPriority(value int) *Style {
+	t.UIPriority_v = NewDecimalNum(value)
 	return t
 }
 
 // 9. Hide Style From Main User Interface
-func (t *Style) SetSemiHidden(value ...bool) *Style {
+func (t *Style) SemiHidden(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.SemiHidden = &OnOff{}
+		t.SemiHidden_v = &OnOff{}
 	} else {
-		t.SemiHidden = nil
+		t.SemiHidden_v = nil
 	}
 	return t
 }
 
 // 10. Remove Semi-Hidden Property When Style Is Used
-func (t *Style) SetUnhideWhenUsed(value ...bool) *Style {
+func (t *Style) UnhideWhenUsed(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.UnhideWhenUsed = &OnOff{}
+		t.UnhideWhenUsed_v = &OnOff{}
 	} else {
-		t.UnhideWhenUsed = nil
+		t.UnhideWhenUsed_v = nil
 	}
 	return t
 }
 
 // 11. Primary Style
-func (t *Style) SetQFormat(value ...bool) *Style {
+func (t *Style) QFormat(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.QFormat = &OnOff{}
+		t.QFormat_v = &OnOff{}
 	} else {
-		t.QFormat = nil
+		t.QFormat_v = nil
 	}
 	return t
 }
 
 // 12. Style Cannot Be Applied
-func (t *Style) SetLocked(value ...bool) *Style {
+func (t *Style) Locked(value ...bool) *Style {
 	if len(value) == 0 || value[0] {
-		t.Locked = &OnOff{}
+		t.Locked_v = &OnOff{}
 	} else {
-		t.Locked = nil
+		t.Locked_v = nil
 	}
 	return t
 }
@@ -512,10 +512,10 @@ func (t *Style) InitCellProperty() *CellProperty {
 }
 
 func (t *Style) AddTableStyleProperty(typ TblStyleOverrideType) *TableStyleProp {
-	tsp := TableStyleProp{
+	tsp := &TableStyleProp{
 		Type: typ,
 	}
 	t.TableStylePr = append(t.TableStylePr, tsp)
 
-	return &tsp
+	return tsp
 }

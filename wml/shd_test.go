@@ -34,7 +34,7 @@ func TestShadingFromStr(t *testing.T) {
 	}
 }
 
-// TestUnmarshalXMLAttr tests the UnmarshalXMLAttr method for the Shading type.
+// TestUnmarshalXMLAttr tests the UnmarshalXMLAttr method for the ShadingStruct type.
 func TestUnmarshalXMLAttr(t *testing.T) {
 	tests := []struct {
 		input    xml.Attr
@@ -62,19 +62,19 @@ func TestShd_MarshalXML(t *testing.T) {
 	themeFill1 := wml.ThemeColorAccent1
 	tests := []struct {
 		name     string
-		shading  wml.Shading
+		shading  wml.ShadingStruct
 		expected string
 	}{
 		{
 			name: "Basic Shd with Val",
-			shading: wml.Shading{
+			shading: wml.ShadingStruct{
 				Val: wml.ShdClear,
 			},
 			expected: `<w:shd w:val="clear"></w:shd>`,
 		},
 		{
 			name: "Shd with all attributes",
-			shading: wml.Shading{
+			shading: wml.ShadingStruct{
 				Val:              wml.ShdSolid,
 				Color_v:          wml.NewString("FFFFFF"),
 				ThemeColor_v:     &themeColor1,
@@ -89,7 +89,7 @@ func TestShd_MarshalXML(t *testing.T) {
 		},
 		{
 			name: "Shd with some attributes nil",
-			shading: wml.Shading{
+			shading: wml.ShadingStruct{
 				Val:              wml.ShdDiagStripe,
 				ThemeColor_v:     &themeColor1,
 				ThemeFill_v:      &themeFill1,
@@ -127,19 +127,19 @@ func TestShd_UnmarshalXML(t *testing.T) {
 	tests := []struct {
 		name        string
 		inputXML    string
-		expectedShd wml.Shading
+		expectedShd wml.ShadingStruct
 	}{
 		{
 			name:     "Basic Shd with Val",
 			inputXML: `<w:shd w:val="clear"></w:shd>`,
-			expectedShd: wml.Shading{
+			expectedShd: wml.ShadingStruct{
 				Val: wml.ShdClear,
 			},
 		},
 		{
 			name:     "Shd with all attributes",
 			inputXML: `<w:shd w:val="solid" w:color="FFFFFF" w:themeColor="accent2" w:themeFill="accent1" w:themeTint="500" w:themeShade="200" w:fill="000000" w:themeFillTint="600" w:themeFillShade="300"></w:shd>`,
-			expectedShd: wml.Shading{
+			expectedShd: wml.ShadingStruct{
 				Val:              wml.ShdSolid,
 				Color_v:          wml.NewString("FFFFFF"),
 				ThemeColor_v:     &themeColor1,
@@ -154,7 +154,7 @@ func TestShd_UnmarshalXML(t *testing.T) {
 		{
 			name:     "Shd with some attributes missing",
 			inputXML: `<w:shd w:val="diagStripe" w:themeColor="accent2" w:themeFill="accent1" w:themeTint="500" w:themeFillTint="600" w:themeFillShade="300"></w:shd>`,
-			expectedShd: wml.Shading{
+			expectedShd: wml.ShadingStruct{
 				Val:              wml.ShdDiagStripe,
 				ThemeColor_v:     &themeColor1,
 				ThemeFill_v:      &themeFill1,
@@ -166,13 +166,13 @@ func TestShd_UnmarshalXML(t *testing.T) {
 		{
 			name:        "Invalid XML",
 			inputXML:    `<w:shd invalidattr="invalid"></w:shd>`,
-			expectedShd: wml.Shading{},
+			expectedShd: wml.ShadingStruct{},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var result wml.Shading
+			var result wml.ShadingStruct
 			err := xml.Unmarshal([]byte(tt.inputXML), &result)
 
 			if err != nil {

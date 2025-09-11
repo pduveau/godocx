@@ -74,17 +74,17 @@ func NewStyleParagraph(id, name string) *wml.Style {
 		CustomStyle: wml.NewOnOff(wml.OnOffOne),
 		ID:          wml.NewString(id),
 		Name:        wml.NewCTString(name),
-		QFormat:     &wml.OnOff{},
+		QFormat_v:   &wml.OnOff{},
 	}
 }
 
 func NewStyleTable(id, name string) *wml.Style {
 	return &wml.Style{
-		Type:        wml.NewStyleType(wml.StyleTypeTable),
-		CustomStyle: wml.NewOnOff(wml.OnOffOne),
-		ID:          wml.NewString(id),
-		Name:        wml.NewCTString(name),
-		BasedOn:     wml.NewCTString("TableauNormal"),
-		UIPriority:  wml.NewDecimalNum(99),
+		Type:         wml.NewStyleType(wml.StyleTypeTable),
+		CustomStyle:  wml.NewOnOff(wml.OnOffOne),
+		ID:           wml.NewString(id),
+		Name:         wml.NewCTString(name),
+		BasedOn:      wml.NewCTString("TableauNormal"),
+		UIPriority_v: wml.NewDecimalNum(99),
 	}
 }

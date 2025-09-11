@@ -33,7 +33,7 @@ func (r *Run) getProp() *wml.RunProperty {
 //
 // An empty string removes the parameter
 func (r *Run) Color(colorCode string) *Run {
-	r.getProp().SetColor(colorCode)
+	r.getProp().Color(colorCode)
 	return r
 }
 
@@ -46,56 +46,56 @@ func (r *Run) Color(colorCode string) *Run {
 //
 // a zero (0) removes the parameter
 func (r *Run) Size(size uint64) *Run {
-	r.getProp().SetSize(size * 2)
+	r.getProp().Size(size * 2)
 	return r
 }
 
 // Font sets the font for the run.
 // An empty string removes the parameter
 func (r *Run) Font(font string) *Run {
-	r.getProp().SetFont(font)
+	r.getProp().Font(font)
 	return r
 }
 
 // Shading sets the shading properties (type, color, fill) for the run
 // ShdRemove removes the parameter
 func (r *Run) Shading(shdType wml.ShadingType, color, fill string) *Run {
-	r.getProp().SetShading(shdType, color, fill)
+	r.getProp().Shading(shdType, color, fill)
 	return r
 }
 
 // AddHighlight sets the highlight color for the run.
 // An empty string removes the parameter
 func (r *Run) Highlight(color string) *Run {
-	r.getProp().SetHighlight(color)
+	r.getProp().Highlight(color)
 	return r
 }
 
 // AddBold enables bold formatting for the run.
 // false removes the parameter
 func (r *Run) Bold(value ...bool) *Run {
-	r.getProp().SetBold(value...)
+	r.getProp().Bold(value...)
 	return r
 }
 
 // Italic enables or disables italic formatting for the run.
 // false removes the parameter
 func (r *Run) Italic(value ...bool) *Run {
-	r.getProp().SetItalic(value...)
+	r.getProp().Italic(value...)
 	return r
 }
 
 // Specifies that the contents of this run shall be displayed with a single horizontal line through the center of the line.
 // false removes the parameter
 func (r *Run) Strike(value ...bool) *Run {
-	r.getProp().SetStrike(value...)
+	r.getProp().Strike(value...)
 	return r
 }
 
 // Specifies that the contents of this run shall be displayed with two horizontal lines through each character displayed on the line
 // false removes the parameter
 func (r *Run) DoubleStrike(value ...bool) *Run {
-	r.getProp().SetDoubleStrike(value...)
+	r.getProp().DoubleStrike(value...)
 	return r
 }
 
@@ -103,84 +103,84 @@ func (r *Run) DoubleStrike(value ...bool) *Run {
 // Any lowercase characters in this text run shall be formatted for display only as their capital letter character equivalents
 // false removes the parameter
 func (r *Run) Caps(value ...bool) *Run {
-	r.getProp().SetCaps(value...)
+	r.getProp().Caps(value...)
 	return r
 }
 
 // Specifies that all small letter characters in this text run shall be formatted for display only as their capital letter character equivalents
 // false removes the parameter
 func (r *Run) SmallCaps(value ...bool) *Run {
-	r.getProp().SetSmallCaps(value...)
+	r.getProp().SmallCaps(value...)
 	return r
 }
 
 // Outline enables or disables outline formatting for the run.
 // false removes the parameter
 func (r *Run) Outline(value ...bool) *Run {
-	r.getProp().SetOutline(value...)
+	r.getProp().Outline(value...)
 	return r
 }
 
 // Shadow enables or disables shadow formatting for the run.
 // false removes the parameter
 func (r *Run) Shadow(value ...bool) *Run {
-	r.getProp().SetShadow(value...)
+	r.getProp().Shadow(value...)
 	return r
 }
 
 // Emboss enables or disables embossing formatting for the run.
 // false removes the parameter
 func (r *Run) Emboss(value ...bool) *Run {
-	r.getProp().SetEmboss(value...)
+	r.getProp().Emboss(value...)
 	return r
 }
 
 // Imprint enables or disables imprint formatting for the run.
 // false removes the parameter
 func (r *Run) Imprint(value ...bool) *Run {
-	r.getProp().SetImprint(value...)
+	r.getProp().Imprint(value...)
 	return r
 }
 
 // Do Not Check Spelling or Grammar
 // false removes the parameter
 func (r *Run) NoGrammar(value ...bool) *Run {
-	r.getProp().SetNoGrammar(value...)
+	r.getProp().NoGrammar(value...)
 	return r
 }
 
 // Use Document Grid Settings For Inter-Character Spacing
 // false removes the parameter
 func (r *Run) SnapToGrid(value ...bool) *Run {
-	r.getProp().SetSnapToGrid(value...)
+	r.getProp().SnapToGrid(value...)
 	return r
 }
 
 // Hidden Text
 // false removes the parameter
 func (r *Run) HideText(value ...bool) *Run {
-	r.getProp().SetHideText(value...)
+	r.getProp().HideText(value...)
 	return r
 }
 
 // Spacing sets the spacing between characters in the run.
 // a number less than 1 remove the parameter
 func (r *Run) Spacing(value int) *Run {
-	r.getProp().SetSpacing(value)
+	r.getProp().Spacing(value)
 	return r
 }
 
 // Underline sets the underline style for the run.
 // UndelineRemove removes the parameter
 func (r *Run) Underline(value wml.Underline) *Run {
-	r.getProp().SetUnderline(value)
+	r.getProp().Underline(value)
 	return r
 }
 
 // Style sets the style of the run.
 // An empty string removes the parameter
 func (r *Run) Style(value string) *Run {
-	r.getProp().SetStyle(value)
+	r.getProp().Style(value)
 	return r
 }
 
@@ -193,7 +193,7 @@ func (r *Run) Style(value string) *Run {
 //
 // Returns: The modified Run instance with the updated vertical alignment.
 func (r *Run) VerticalAlign(value wml.VerticalAlignRun) *Run {
-	r.getProp().SetVerticalAlign(value)
+	r.getProp().VerticalAlign(value)
 	return r
 }
 

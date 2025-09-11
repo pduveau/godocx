@@ -51,6 +51,12 @@ func (b Body) MarshalXML(e *xml.Encoder, start xml.StartElement) (err error) {
 					return err
 				}
 			}
+
+			if child.Toc != nil {
+				if err = child.Toc.ct.MarshalXML(e, xml.StartElement{}); err != nil {
+					return err
+				}
+			}
 		}
 	}
 

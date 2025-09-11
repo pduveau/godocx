@@ -52,7 +52,7 @@ func TestTableProp_MarshalXML(t *testing.T) {
 				Borders_v: &wml.TableBorders{
 					Top: &wml.Border{Val: wml.BorderStyleApples},
 				},
-				Shading_v:    &wml.Shading{Val: "clear"},
+				Shading_v:    &wml.ShadingStruct{Val: "clear"},
 				Layout_v:     &wml.TableLayoutStruct{LayoutType: wml.NewTableLayoutType(wml.TableLayoutAutoFit)},
 				CellMargin_v: &wml.CellMargins{Top: wml.NewTableWidth(40, wml.TableWidthDxa)},
 				Look_v:       wml.DefaultTableLook(),
@@ -162,7 +162,7 @@ func TestTableProp_UnmarshalXML(t *testing.T) {
 				Borders_v: &wml.TableBorders{
 					Top: &wml.Border{Val: wml.BorderStyleApples},
 				},
-				Shading_v:    &wml.Shading{Val: "clear"},
+				Shading_v:    &wml.ShadingStruct{Val: "clear"},
 				Layout_v:     &wml.TableLayoutStruct{LayoutType: wml.NewTableLayoutType(wml.TableLayoutAutoFit)},
 				CellMargin_v: &wml.CellMargins{Top: wml.NewTableWidth(40, wml.TableWidthDxa)},
 				Look_v:       &wml.TableLook{Val: "001"},

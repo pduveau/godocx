@@ -147,8 +147,8 @@ func (s *ShadingType) UnmarshalXMLAttr(attr xml.Attr) error {
 	return nil
 }
 
-// Shading represents the shading properties for a run in a WordprocessingML document.
-type Shading struct {
+// ShadingStruct represents the shading properties for a run in a WordprocessingML document.
+type ShadingStruct struct {
 	Val              ShadingType `xml:"val,attr"`
 	Color_v          *string     `xml:"color,attr,omitempty"`
 	ThemeColor_v     *ThemeColor `xml:"themeColor,attr,omitempty"`
@@ -160,7 +160,7 @@ type Shading struct {
 	ThemeFillShade_v *string     `xml:"themeFillShade,attr,omitempty"`
 }
 
-func (s Shading) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+func (s ShadingStruct) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	start.Name.Local = "w:shd"
 	start.Attr = append(start.Attr, xml.Attr{Name: xml.Name{Local: "w:val"}, Value: string(s.Val)})
 
@@ -192,72 +192,72 @@ func (s Shading) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 	return e.EncodeElement("", start)
 }
 
-// DefaultShading creates a new Shading with default values.
-func DefaultShading() *Shading {
+// DefaultShading creates a new ShadingStruct with default values.
+func DefaultShading() *ShadingStruct {
 	color := "auto"
 	fill := "FFFFFF"
-	return &Shading{
+	return &ShadingStruct{
 		Val:     ShdClear,
 		Color_v: &color,
 		Fill_v:  &fill,
 	}
 }
 
-// NewShading creates a new Shading.
-func NewShading() *Shading {
+// NewShading creates a new ShadingStruct.
+func NewShading() *ShadingStruct {
 	return DefaultShading()
 }
 
 // Color sets the color for the shading.
-func (s *Shading) SetColor(color string) *Shading {
+func (s *ShadingStruct) Color(color string) *ShadingStruct {
 	s.Color_v = &color
 	return s
 }
 
 // Fill sets the fill for the shading.
-func (s *Shading) SetFill(fill string) *Shading {
+func (s *ShadingStruct) Fill(fill string) *ShadingStruct {
 	s.Fill_v = &fill
 	return s
 }
 
 // ShadingType sets the shading type for the shading.
-func (s *Shading) SetShadingType(shdType ShadingType) *Shading {
+func (s *ShadingStruct) ShadingType(shdType ShadingType) *ShadingStruct {
 	s.Val = shdType
 	return s
 }
 
 // ThemeColor sets the theme color for the shading.
-func (s *Shading) SetThemeColor(color ThemeColor) *Shading {
+func (s *ShadingStruct) ThemeColor(color ThemeColor) *ShadingStruct {
 	s.ThemeColor_v = &color
 	return s
 }
 
 // ThemeFill sets the theme fill for the shading.
-func (s *Shading) SetThemeFill(fill ThemeColor) *Shading {
+func (s *ShadingStruct) ThemeFill(fill ThemeColor) *ShadingStruct {
 	s.ThemeFill_v = &fill
 	return s
 }
 
 // ThemeTint sets the theme tint for the shading.
-func (s *Shading) SetThemeTint(value string) *Shading {
+func (s *ShadingStruct) ThemeTint(value string) *ShadingStruct {
 	s.ThemeTint_v = &value
 	return s
 }
 
 // ThemeShade sets the theme shade for the shading.
-func (s *Shading) SetThemeShade(value string) *Shading {
+func (s *ShadingStruct) ThemeShade(value string) *ShadingStruct {
 	s.ThemeShade_v = &value
 	return s
 }
 
 // ThemeTint sets the theme tint for the shading.
-func (s *Shading) SetThemeFillTint(value string) *Shading {
+func (s *ShadingStruct) ThemeFillTint(value string) *ShadingStruct {
 	s.ThemeFillTint_v = &value
 	return s
 }
 
 // ThemeShade sets the theme shade for the shading.
-func (s *Shading) SetThemeFillShade(value string) *Shading {
+func (s *ShadingStruct) ThemeFillShade(value string) *ShadingStruct {
 	s.ThemeFillShade_v = &value
 	return s
 }

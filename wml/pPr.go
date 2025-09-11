@@ -36,7 +36,7 @@ type ParagraphProp struct {
 	Border_v *ParaBorder `xml:"pBdr,omitempty"`
 
 	// 10. This element specifies the shading applied to the contents of the paragraph.
-	Shading_v *Shading `xml:"shd,omitempty"`
+	Shading_v *ShadingStruct `xml:"shd,omitempty"`
 
 	// 11. Set of Custom Tab Stops
 	Tabs_v Tabs `xml:"tabs,omitempty"`
@@ -510,9 +510,9 @@ func (pp *ParagraphProp) LangCheck(check ...any) *ParagraphProp {
 	}
 
 	if lang_set {
-		pp.RunProperty.Lang = lang
+		pp.RunProperty.Lang_v = lang
 	}
-	pp.RunProperty.NoGrammar = nogrammar
+	pp.RunProperty.NoGrammar_v = nogrammar
 
 	return pp
 }

@@ -29,22 +29,23 @@ type RootDoc struct {
 
 // NewRootDoc creates a new instance of the RootDoc structure.
 func newRootDoc() *RootDoc {
-	rd := &RootDoc{}
-	rd.document = &Document{
-		root: rd,
-		Body: NewBody(rd),
+	rd := &RootDoc{
+		rootRels:    Relationships{},
+		contentType: ContentTypes{},
+		styles:      styles{ct: &wml.Styles{}, filename: "word/styles.xml"},
 	}
-	rd.styles = styles{ct: &wml.Styles{}, filename: "word/styles.xml"}
-	rd.contentType = ContentTypes{}
-	rd.rootRels = Relationships{}
-	rd.document.docRels = Relationships{}
+	rd.document = &Document{
+		root:    rd,
+		docRels: Relationships{},
+		Body:    NewBody(rd),
+	}
 	return rd
 }
 
 // LoadRelationShips loads the relationships from the specified file.
-func (rd *RootDoc) loadRelationShips(fileName string, fileBytes []byte) error {
-	rd.rootRels = Relationships{Xmlns: constants.XMLNS_R, filename: fileName}
-	return xml.Unmarshal(fileBytes, &rd.rootRels)
+func loadRelationShips(fileName string, fileBytes []byte, rel *Relationships) (err error) {
+	*rel = Relationships{Xmlns: constants.XMLNS_R, filename: fileName}
+	return xml.Unmarshal(fileBytes, rel)
 }
 
 // LoadContentTypes loads the content type from the content types file

@@ -83,8 +83,8 @@ type TableProp struct {
 	// 11. Table Indent from Leading Margin
 	Borders_v *TableBorders `xml:"tblBorders,omitempty"`
 
-	// 12. Table Shading
-	Shading_v *Shading `xml:"shd,omitempty"`
+	// 12. Table ShadingStruct
+	Shading_v *ShadingStruct `xml:"shd,omitempty"`
 
 	// 13. Table Layout
 	Layout_v *TableLayoutStruct `xml:"tblLayout,omitempty"`
@@ -439,6 +439,7 @@ func (c *TableProp) Indent(width int, widthType TableWidthType) *TableProp {
 // Returns:
 // - the CellProperty
 func (c *TableProp) Borders(which constants.BORDER, border BorderStyle, color, space string, size int) *TableProp {
+	c.Borders_v = &TableBorders{}
 	g := c.Borders_v
 	b := NewBorder(border, color, space, size)
 	for _, f := range v_border_list {
@@ -466,7 +467,7 @@ func (c *TableProp) Borders(which constants.BORDER, border BorderStyle, color, s
 // - value: the shading
 // Returns:
 // - the TableProperty
-func (c *TableProp) Shading(value *Shading) *TableProp {
+func (c *TableProp) Shading(value *ShadingStruct) *TableProp {
 	c.Shading_v = value
 	return c
 }
@@ -484,6 +485,7 @@ func (c *TableProp) Layout(value TableLayoutType) *TableProp {
 
 // 14. Table Cell Margin Defaults
 func (c *TableProp) CellMargin(which constants.MARGIN, width int, widthType TableWidthType) *TableProp {
+	c.CellMargin_v = &CellMargins{}
 	g := c.CellMargin_v
 	b := NewTableWidth(width, widthType)
 	for _, f := range v_margin_list {

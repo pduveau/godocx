@@ -27,7 +27,11 @@ func (p *FreeParagraph) GetCT() *wml.Paragraph {
 //   As the paragraph is not linked to a document inserting relations (images, hyperlinks...) are implemented
 
 func NewFreeParagraphText(text string) *FreeParagraph {
-	p := &Paragraph{}
+	p := &Paragraph{
+		ct: wml.Paragraph{
+			Property: &wml.ParagraphProp{},
+		},
+	}
 	p.AddText(text)
 	return &FreeParagraph{
 		_paragraph: p,
@@ -47,7 +51,11 @@ func NewFreeParagraphText(text string) *FreeParagraph {
 //   As the paragraph is not linked to a document inserting relations (images, hyperlinks...) are implemented
 
 func NewFreeParagraph() *FreeParagraph {
-	p := &Paragraph{}
+	p := &Paragraph{
+		ct: wml.Paragraph{
+			Property: &wml.ParagraphProp{},
+		},
+	}
 	return &FreeParagraph{
 		_paragraph: p,
 	}

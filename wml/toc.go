@@ -156,11 +156,11 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 		},
 		SdtEndPr: &SdtEndProperties{
 			RPr: &RunProperty{
-				Fonts: &RunFonts{
+				Fonts_v: &RunFonts{
 					Ascii: font,
 					HAnsi: font,
 				},
-				Size: NewFontSize(fontsz),
+				Size_v: NewFontSize(fontsz),
 			},
 		},
 		SdtContent: &SdtContent{
@@ -212,8 +212,8 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 						{
 							Run: &Run{
 								Property: &RunProperty{
-									Bold:   &OnOff{},
-									BoldCS: &OnOff{},
+									Bold_v:   &OnOff{},
+									BoldCS_v: &OnOff{},
 								},
 								Children: []RunChild{
 									{
@@ -225,8 +225,8 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 						{
 							Run: &Run{
 								Property: &RunProperty{
-									Bold:   &OnOff{},
-									BoldCS: &OnOff{},
+									Bold_v:   &OnOff{},
+									BoldCS_v: &OnOff{},
 								},
 								Children: []RunChild{
 									{
@@ -241,7 +241,9 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 		},
 	}
 	if style != "" {
-		sdt.SdtContent.P[0].Children[0].Run.Property.Style = NewCTString(style)
+		sdt.SdtContent.P[0].Children[0].Run.Property = &RunProperty{
+			Style_v: NewCTString(style),
+		}
 	}
 
 	return &sdt
