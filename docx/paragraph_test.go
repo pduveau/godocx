@@ -103,8 +103,8 @@ func TestParagraph_Indent(t *testing.T) {
 		p.Indent(indentValue)
 
 		assert.NotNil(t, p.GetCTTest().Property, "Expected ct.Property to be non-nil")
-		assert.NotNil(t, p.GetCTTest().Property.Indent, "Expected ct.Property.Indent to be non-nil")
-		assert.Equal(t, p.GetCTTest().Property.Indent, &expectedIndentValue, "Paragraph.Indent() value mismatch")
+		assert.NotNil(t, p.GetCTTest().Property.Indent_v, "Expected ct.Property.Indent to be non-nil")
+		assert.Equal(t, p.GetCTTest().Property.Indent_v, expectedIndentValue, "Paragraph.Indent() value mismatch")
 	}
 
 	indentLeft := ctypes.NewIndent().Left(360).Hanging(420)

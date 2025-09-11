@@ -33,7 +33,7 @@ func TestInd_MarshalXML(t *testing.T) {
 		{
 			name:     "Without attributes",
 			input:    ctypes.Indent{},
-			expected: `<w:ind></w:ind>`,
+			expected: ``,
 		},
 	}
 
