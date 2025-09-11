@@ -5,8 +5,7 @@ import (
 	"fmt"
 
 	"github.com/pduveau/godocx/common/constants"
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 type Table struct {
@@ -14,14 +13,14 @@ type Table struct {
 	root *RootDoc
 
 	// Table Complex Type
-	ct ctypes.Table
+	ct wml.Table
 }
 
 func (t *Table) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 	return t.ct.UnmarshalXML(d, start)
 }
 
-func (t *Table) Width(v int, u stypes.TableWidth) *Table {
+func (t *Table) Width(v int, u wml.TableWidthType) *Table {
 	t.ct.TableProp.Width(v, u)
 	return t
 }
@@ -34,13 +33,13 @@ These grid column widths are then used to determine the size of the table based 
 func (t *Table) Grid(widths ...uint64) *Table {
 	for _, w := range widths {
 		tw := w
-		col := ctypes.Column{Width: &tw}
+		col := wml.Column{Width: &tw}
 		t.ct.Grid.Col = append(t.ct.Grid.Col, col)
 	}
 	return t
 }
 
-func (t *Table) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *Table {
+func (t *Table) CellMargin(which constants.MARGIN, width int, widthType wml.TableWidthType) *Table {
 	t.ct.TableProp.CellMargin(which, width, widthType)
 	return t
 }
@@ -55,7 +54,7 @@ func (t *Table) CellMargin(which constants.MARGIN, width int, widthType stypes.T
 // - size:  border size
 // Returns:
 // - the Table
-func (t *Table) Borders(which constants.BORDER, border stypes.BorderStyle, color, space string, size int) *Table {
+func (t *Table) Borders(which constants.BORDER, border wml.BorderStyle, color, space string, size int) *Table {
 	t.ct.TableProp.Borders(which, border, color, space, size)
 	return t
 }
@@ -66,13 +65,13 @@ func (t *Table) Borders(which constants.BORDER, border stypes.BorderStyle, color
 // - value: the layout
 // Returns:
 // - the Table
-func (t *Table) Layout(layout stypes.TableLayout) *Table {
+func (t *Table) Layout(layout wml.TableLayoutType) *Table {
 	t.ct.TableProp.Layout(layout)
 	return t
 }
 
 // GetCT returns a pointer to the underlying Table Complex Type.
-func (t *Table) GetCT() *ctypes.Table {
+func (t *Table) GetCT() *wml.Table {
 	return &t.ct
 }
 
@@ -104,7 +103,7 @@ func NewTable(root *RootDoc) *Table {
 func (rd *RootDoc) AddTable() *Table {
 	tbl := Table{
 		root: rd,
-		ct:   *ctypes.DefaultTable(),
+		ct:   *wml.DefaultTable(),
 	}
 
 	rd.document.Body.Children = append(rd.document.Body.Children, DocumentChild{
@@ -120,15 +119,15 @@ func (rd *RootDoc) AddTable() *Table {
 // of the table by sequentially adding rows and cells.
 //
 // Returns:
-//   - *ctypes.Row: A pointer to the newly added row.
+//   - *wml.Row: A pointer to the newly added row.
 
 func (t *Table) AddRow() *Row {
 	row := Row{
 		root: t.root,
-		ct:   *ctypes.DefaultRow(),
+		ct:   *wml.DefaultRow(),
 	}
 
-	t.ct.RowContents = append(t.ct.RowContents, ctypes.RowContent{
+	t.ct.RowContents = append(t.ct.RowContents, wml.RowContent{
 		Row: &row.ct,
 	})
 
@@ -140,7 +139,7 @@ func (t *Table) AddRow() *Row {
 // Parameters:
 //   - indent: An integer specifying the indentation width
 func (t *Table) Indent(indent int) *Table {
-	t.ct.TableProp.Indent(indent, stypes.TableWidthAuto)
+	t.ct.TableProp.Indent(indent, wml.TableWidthAuto)
 	return t
 }
 
@@ -209,7 +208,7 @@ func (t *Table) Style(value string, option t_TABLE_STYLE_OPTION) *Table {
 	t.ct.TableProp.Style(value)
 	b := option ^ (TABLE_STYLE_OPTION_HORIZONTAL_BAND | TABLE_STYLE_OPTION_VERTICAL_BAND)
 
-	look := ctypes.DefaultTableLook()
+	look := wml.DefaultTableLook()
 	look.Val = fmt.Sprintf("%04X", b)
 	for _, opt := range v_TABLE_STYLE_OPT {
 		switch option & opt {
@@ -239,17 +238,17 @@ type Row struct {
 	root *RootDoc
 
 	// Row Complex Type
-	ct ctypes.Row
+	ct wml.Row
 }
 
 // Add Cell to row and returns Cell
 func (r *Row) AddCell() *Cell {
 	cell := Cell{
 		root: r.root,
-		ct:   *ctypes.DefaultCell(),
+		ct:   *wml.DefaultCell(),
 	}
 
-	r.ct.Contents = append(r.ct.Contents, ctypes.TRCellContent{
+	r.ct.Contents = append(r.ct.Contents, wml.TRCellContent{
 		Cell: &cell.ct,
 	})
 
@@ -262,14 +261,14 @@ type Cell struct {
 	root *RootDoc
 
 	// Cell Complex Type
-	ct ctypes.Cell
+	ct wml.Cell
 }
 
 // Adds paragraph with text and returns Paragraph
 func (c *Cell) AddParagraphText(text string) *Paragraph {
 	p := newParagraph(c.root)
 	p.AddText(text)
-	tblContent := ctypes.TCBlockContent{
+	tblContent := wml.TCBlockContent{
 		Paragraph: &p.ct,
 	}
 
@@ -281,7 +280,7 @@ func (c *Cell) AddParagraphText(text string) *Paragraph {
 // Add empty paragraph without any text and returns Paragraph
 func (c *Cell) AddParagraph() *Paragraph {
 	p := newParagraph(c.root)
-	tblContent := ctypes.TCBlockContent{
+	tblContent := wml.TCBlockContent{
 		Paragraph: &p.ct,
 	}
 
@@ -292,14 +291,14 @@ func (c *Cell) AddParagraph() *Paragraph {
 
 // ColSpan sets the number of columns a cell should span across in a table.
 func (c *Cell) ColSpan(cols int) *Cell {
-	c.ct.Property.GridSpan_v = &ctypes.DecimalNum{Val: cols}
+	c.ct.Property.GridSpan_v = &wml.DecimalNum{Val: cols}
 	return c
 }
 
 // RowSpan sets the cell to span vertically in a table, indicating it is part of a vertically merged group of cells.
 func (c *Cell) RowSpan() *Cell {
-	vMerge := stypes.VMergeRest
-	c.ct.Property.CellMerge_v = &ctypes.CellMerge{
+	vMerge := wml.VMergeRest
+	c.ct.Property.CellMerge_v = &wml.CellMerge{
 		VMerge: &vMerge,
 	}
 	return c
@@ -309,17 +308,17 @@ func (c *Cell) RowSpan() *Cell {
 func (c *Cell) VerticalAlign(valign string) *Cell {
 	switch valign {
 	case "top":
-		c.ct.Property.VAlign(stypes.VerticalJcTop)
+		c.ct.Property.VAlign(wml.VerticalJcTop)
 	case "center", "middle":
-		c.ct.Property.VAlign(stypes.VerticalJcCenter)
+		c.ct.Property.VAlign(wml.VerticalJcCenter)
 	case "bottom":
-		c.ct.Property.VAlign(stypes.VerticalJcBottom)
+		c.ct.Property.VAlign(wml.VerticalJcBottom)
 	}
 	return c
 }
 
 func (c *Cell) BackgroundColor(color string) *Cell {
-	c.ct.Property.Shading_v.Fill = &color
+	c.ct.Property.Shading_v.Fill_v = &color
 	return c
 }
 
@@ -330,7 +329,7 @@ func (c *Cell) BackgroundColor(color string) *Cell {
 // - widthType:  widthType
 // Returns:
 // - the Cell
-func (c *Cell) Width(width int, widthType stypes.TableWidth) *Cell {
+func (c *Cell) Width(width int, widthType wml.TableWidthType) *Cell {
 	c.ct.Property.Width(width, widthType)
 	return c
 }
@@ -341,7 +340,7 @@ func (c *Cell) Width(width int, widthType stypes.TableWidth) *Cell {
 // - value: text direction
 // Returns:
 // - the Cell
-func (c *Cell) TextDirection(value stypes.TextDirection) *Cell {
+func (c *Cell) TextDirection(value wml.TextDirection) *Cell {
 	c.ct.Property.TextDirection(value)
 	return c
 }
@@ -356,7 +355,7 @@ func (c *Cell) TextDirection(value stypes.TextDirection) *Cell {
 // - size:  border size
 // Returns:
 // - the Cell
-func (c *Cell) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *Cell {
+func (c *Cell) Borders(which constants.BORDER, style wml.BorderStyle, color, space string, size int) *Cell {
 	c.ct.Property.Borders(which, style, color, space, size)
 	return c
 }

@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/pduveau/godocx/docx"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestHeaderFooter_MarshalXML(t *testing.T) {
@@ -68,7 +68,7 @@ func TestRootDoc_AddHeader(t *testing.T) {
 	rd := docx.SetupRootDoc()
 
 	// Test adding a default header
-	header := rd.AddHeader(stypes.HdrFtrDefault)
+	header := rd.AddHeader(wml.HdrFtrDefault)
 
 	if header == nil {
 		t.Fatal("AddHeader returned nil")
@@ -94,14 +94,14 @@ func TestRootDoc_AddHeader(t *testing.T) {
 		t.Error("Header reference was not added to section properties")
 	}
 
-	if rd.GetDocTest().Body.SectPr.HeaderReference[0].Type != stypes.HdrFtrDefault {
+	if rd.GetDocTest().Body.SectPr.HeaderReference[0].Type != wml.HdrFtrDefault {
 		t.Error("Header reference type is incorrect")
 	}
 }
 
 func TestHeader_AddParagraphText(t *testing.T) {
 	rd := docx.SetupRootDoc()
-	header := rd.AddHeader(stypes.HdrFtrDefault)
+	header := rd.AddHeader(wml.HdrFtrDefault)
 
 	para := header.AddParagraphText("Test Header Text")
 
@@ -122,7 +122,7 @@ func TestHeader_AddParagraphText(t *testing.T) {
 
 func TestHeader_AddParagraph(t *testing.T) {
 	rd := docx.SetupRootDoc()
-	header := rd.AddHeader(stypes.HdrFtrDefault)
+	header := rd.AddHeader(wml.HdrFtrDefault)
 
 	para := header.AddParagraph()
 
@@ -143,7 +143,7 @@ func TestHeader_AddParagraph(t *testing.T) {
 
 func TestRootDoc_SaveHeader(t *testing.T) {
 	rd := docx.SetupRootDoc()
-	header := rd.AddHeader(stypes.HdrFtrDefault)
+	header := rd.AddHeader(wml.HdrFtrDefault)
 	header.AddParagraphText("Test Header")
 
 	err := rd.SaveHeader(header)

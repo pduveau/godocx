@@ -5,7 +5,7 @@ import (
 	"log"
 
 	"github.com/pduveau/godocx"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func main() {
@@ -32,27 +32,27 @@ func main() {
 	doc.AddParagraphText("The header and footer should appear here too.")
 
 	// Add a first page header (no manual save needed!)
-	firstHeader := doc.AddHeader(stypes.HdrFtrFirst)
+	firstHeader := doc.AddHeader(wml.HdrFtrFirst)
 	firstHeader.AddParagraphText("FIRST PAGE HEADER - Only on page 1")
 
 	// Add a default header (no manual save needed!)
-	defaultHeader := doc.AddHeader(stypes.HdrFtrDefault)
+	defaultHeader := doc.AddHeader(wml.HdrFtrDefault)
 	defaultHeader.AddParagraphText("DEFAULT HEADER - Appears on all other pages")
 
 	// Add an even page header (no manual save needed!)
-	evenHeader := doc.AddHeader(stypes.HdrFtrEven)
+	evenHeader := doc.AddHeader(wml.HdrFtrEven)
 	evenHeader.AddParagraphText("EVEN PAGE HEADER - Only on even pages")
 
 	// Add a first page footer (no manual save needed!)
-	firstFooter := doc.AddFooter(stypes.HdrFtrFirst)
+	firstFooter := doc.AddFooter(wml.HdrFtrFirst)
 	firstFooter.AddParagraphText("FIRST PAGE FOOTER - Only on page 1")
 
 	// Add a default footer (no manual save needed!)
-	defaultFooter := doc.AddFooter(stypes.HdrFtrDefault)
+	defaultFooter := doc.AddFooter(wml.HdrFtrDefault)
 	defaultFooter.AddParagraphText("DEFAULT FOOTER - Appears on all other pages")
 
 	// Add an even page footer (no manual save needed!)
-	evenFooter := doc.AddFooter(stypes.HdrFtrEven)
+	evenFooter := doc.AddFooter(wml.HdrFtrEven)
 	evenFooter.AddParagraphText("EVEN PAGE FOOTER - Only on even pages")
 
 	// Save the document (all headers and footers are automatically included)

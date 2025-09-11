@@ -1,12 +1,11 @@
 package docx
 
 import (
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 type styles struct {
-	ct       *ctypes.Styles
+	ct       *wml.Styles
 	filename string
 }
 
@@ -14,14 +13,14 @@ type styles struct {
 //
 // Parameters:
 //   - styleID: A string representing the ID of the style to retrieve.
-//   - styleType: An stypes.StyleType indicating the type of style (e.g., paragraph, character, table).
+//   - styleType: An wml.StyleType indicating the type of style (e.g., paragraph, character, table).
 //
 // Returns:
-//   - *ctypes.Style: A pointer to the style matching the provided ID and type, if found; otherwise, nil.
+//   - *wml.Style: A pointer to the style matching the provided ID and type, if found; otherwise, nil.
 //
 // This method searches through the document's style list to find a style with the specified ID and type.
 // If no matching style is found or if the document styles collection is nil, it returns nil.
-func (rd *RootDoc) GetStyleByID(styleID string, styleType stypes.StyleType) *ctypes.Style {
+func (rd *RootDoc) GetStyleByID(styleID string, styleType wml.StyleType) *wml.Style {
 	if rd.styles.ct == nil {
 		return nil
 	}
@@ -52,7 +51,7 @@ func (rd *RootDoc) GetStyleByID(styleID string, styleType stypes.StyleType) *cty
 // ErrorDifferentTypeStyleAlreadyExists error is return otherwise it is replaced.
 // If no matching style is found then the provided style is append to the list of styles.
 
-func (d *RootDoc) AddOrReplaceStyle(style *ctypes.Style) error {
+func (d *RootDoc) AddOrReplaceStyle(style *wml.Style) error {
 	if *style.ID == "" {
 		return &ErrorInvalidStyleDefinition{}
 	}
@@ -69,23 +68,23 @@ func (d *RootDoc) AddOrReplaceStyle(style *ctypes.Style) error {
 	return nil
 }
 
-func NewStyleParagraph(id, name string) *ctypes.Style {
-	return &ctypes.Style{
-		Type:        stypes.NewStyleType(stypes.StyleTypeParagraph),
-		CustomStyle: stypes.NewOnOff(stypes.OnOffOne),
-		ID:          stypes.NewString(id),
-		Name:        ctypes.NewCTString(name),
-		QFormat:     &ctypes.OnOff{},
+func NewStyleParagraph(id, name string) *wml.Style {
+	return &wml.Style{
+		Type:        wml.NewStyleType(wml.StyleTypeParagraph),
+		CustomStyle: wml.NewOnOff(wml.OnOffOne),
+		ID:          wml.NewString(id),
+		Name:        wml.NewCTString(name),
+		QFormat:     &wml.OnOff{},
 	}
 }
 
-func NewStyleTable(id, name string) *ctypes.Style {
-	return &ctypes.Style{
-		Type:        stypes.NewStyleType(stypes.StyleTypeTable),
-		CustomStyle: stypes.NewOnOff(stypes.OnOffOne),
-		ID:          stypes.NewString(id),
-		Name:        ctypes.NewCTString(name),
-		BasedOn:     ctypes.NewCTString("TableauNormal"),
-		UIPriority:  ctypes.NewDecimalNum(99),
+func NewStyleTable(id, name string) *wml.Style {
+	return &wml.Style{
+		Type:        wml.NewStyleType(wml.StyleTypeTable),
+		CustomStyle: wml.NewOnOff(wml.OnOffOne),
+		ID:          wml.NewString(id),
+		Name:        wml.NewCTString(name),
+		BasedOn:     wml.NewCTString("TableauNormal"),
+		UIPriority:  wml.NewDecimalNum(99),
 	}
 }

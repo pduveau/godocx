@@ -5,7 +5,7 @@ import (
 	"sync"
 
 	"github.com/pduveau/godocx/common/constants"
-	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // RootDoc represents the root document of an Office Open XML (OOXML) document.
@@ -34,7 +34,7 @@ func newRootDoc() *RootDoc {
 		root: rd,
 		Body: NewBody(rd),
 	}
-	rd.styles = styles{ct: &ctypes.Styles{}, filename: "word/styles.xml"}
+	rd.styles = styles{ct: &wml.Styles{}, filename: "word/styles.xml"}
 	rd.contentType = ContentTypes{}
 	rd.rootRels = Relationships{}
 	rd.document.docRels = Relationships{}
@@ -73,7 +73,7 @@ func (rd *RootDoc) loadDocXml(fileName string, fileBytes []byte) error {
 
 // Load styles.xml into Styles struct
 func (rd *RootDoc) loadStyles(fileName string, fileBytes []byte) error {
-	rd.styles = styles{ct: &ctypes.Styles{}, filename: fileName}
+	rd.styles = styles{ct: &wml.Styles{}, filename: fileName}
 	return xml.Unmarshal(fileBytes, rd.styles.ct)
 }
 

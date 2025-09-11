@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // Return a heading paragraph newly added to the end of the document.
@@ -18,14 +18,14 @@ func (rd *RootDoc) AddHeading(text string, level uint) (*Paragraph, error) {
 	}
 
 	p := newParagraph(rd)
-	p.ct.Property = &ctypes.ParagraphProp{}
+	p.ct.Property = &wml.ParagraphProp{}
 
 	style := "Title"
 	if level != 0 {
 		style = fmt.Sprintf("Heading%d", level)
 	}
 
-	p.ct.Property.Style_v = ctypes.NewCTString(style)
+	p.ct.Property.Style_v = wml.NewCTString(style)
 
 	bodyElem := DocumentChild{
 		Para: p,

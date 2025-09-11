@@ -7,7 +7,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/dml/dmlst"
 	"github.com/pduveau/godocx/dml/shapes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestTile_MarshalXML(t *testing.T) {
@@ -16,17 +16,17 @@ func TestTile_MarshalXML(t *testing.T) {
 		expected string
 	}{
 		{shapes.Tile{}, `<a:tile></a:tile>`},                                                                   // Empty Tile should produce empty element
-		{shapes.Tile{Tx: stypes.NewInt64(100)}, `<a:tile tx="100"></a:tile>`},                                  // Only Tx attribute
-		{shapes.Tile{Ty: stypes.NewInt64(200)}, `<a:tile ty="200"></a:tile>`},                                  // Only Ty attribute
-		{shapes.Tile{Sx: stypes.NewInt(50)}, `<a:tile sx="50"></a:tile>`},                                      // Only Sx attribute
-		{shapes.Tile{Sy: stypes.NewInt(75)}, `<a:tile sy="75"></a:tile>`},                                      // Only Sy attribute
+		{shapes.Tile{Tx: wml.NewInt64(100)}, `<a:tile tx="100"></a:tile>`},                                     // Only Tx attribute
+		{shapes.Tile{Ty: wml.NewInt64(200)}, `<a:tile ty="200"></a:tile>`},                                     // Only Ty attribute
+		{shapes.Tile{Sx: wml.NewInt(50)}, `<a:tile sx="50"></a:tile>`},                                         // Only Sx attribute
+		{shapes.Tile{Sy: wml.NewInt(75)}, `<a:tile sy="75"></a:tile>`},                                         // Only Sy attribute
 		{shapes.Tile{Flip: dmlst.NewTileFlipMode(dmlst.TileFlipModeHorizontal)}, `<a:tile flip="x"></a:tile>`}, // Only Flip attribute
 		{shapes.Tile{Algn: dmlst.NewRectAlignment(dmlst.RectAlignmentCenter)}, `<a:tile algn="ctr"></a:tile>`}, // Only Algn attribute
 		{shapes.Tile{
-			Tx:   stypes.NewInt64(100),
-			Ty:   stypes.NewInt64(200),
-			Sx:   stypes.NewInt(50),
-			Sy:   stypes.NewInt(75),
+			Tx:   wml.NewInt64(100),
+			Ty:   wml.NewInt64(200),
+			Sx:   wml.NewInt(50),
+			Sy:   wml.NewInt(75),
 			Flip: dmlst.NewTileFlipMode(dmlst.TileFlipModeBoth),
 			Algn: dmlst.NewRectAlignment(dmlst.RectAlignmentBottomRight),
 		}, `<a:tile tx="100" ty="200" sx="50" sy="75" flip="xy" algn="br"></a:tile>`}, // All attributes
@@ -53,17 +53,17 @@ func TestTile_UnmarshalXML(t *testing.T) {
 		expectError bool
 	}{
 		{`<a:tile></a:tile>`, shapes.Tile{}, false},
-		{`<a:tile tx="100"></a:tile>`, shapes.Tile{Tx: stypes.NewInt64(100)}, false},
-		{`<a:tile ty="200"></a:tile>`, shapes.Tile{Ty: stypes.NewInt64(200)}, false},
-		{`<a:tile sx="50"></a:tile>`, shapes.Tile{Sx: stypes.NewInt(50)}, false},
-		{`<a:tile sy="75"></a:tile>`, shapes.Tile{Sy: stypes.NewInt(75)}, false},
+		{`<a:tile tx="100"></a:tile>`, shapes.Tile{Tx: wml.NewInt64(100)}, false},
+		{`<a:tile ty="200"></a:tile>`, shapes.Tile{Ty: wml.NewInt64(200)}, false},
+		{`<a:tile sx="50"></a:tile>`, shapes.Tile{Sx: wml.NewInt(50)}, false},
+		{`<a:tile sy="75"></a:tile>`, shapes.Tile{Sy: wml.NewInt(75)}, false},
 		{`<a:tile flip="x"></a:tile>`, shapes.Tile{Flip: dmlst.NewTileFlipMode(dmlst.TileFlipModeHorizontal)}, false},
 		{`<a:tile algn="ctr"></a:tile>`, shapes.Tile{Algn: dmlst.NewRectAlignment(dmlst.RectAlignmentCenter)}, false},
 		{`<a:tile tx="100" ty="200" sx="50" sy="75" flip="xy" algn="br"></a:tile>`, shapes.Tile{
-			Tx:   stypes.NewInt64(100),
-			Ty:   stypes.NewInt64(200),
-			Sx:   stypes.NewInt(50),
-			Sy:   stypes.NewInt(75),
+			Tx:   wml.NewInt64(100),
+			Ty:   wml.NewInt64(200),
+			Sx:   wml.NewInt(50),
+			Sy:   wml.NewInt(75),
 			Flip: dmlst.NewTileFlipMode(dmlst.TileFlipModeBoth),
 			Algn: dmlst.NewRectAlignment(dmlst.RectAlignmentBottomRight),
 		}, false},

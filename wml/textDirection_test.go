@@ -1,0 +1,106 @@
+package wml_test
+
+import (
+	"encoding/xml"
+	"testing"
+
+	"github.com/pduveau/godocx/wml"
+)
+
+func TestTextDirectionFromStr_ValidValues(t *testing.T) {
+	tests := []struct {
+		input    string
+		expected wml.TextDirection
+	}{
+		{"lrTb", wml.TextDirectionLeftToRightTopToBottom},
+		{"tbRl", wml.TextDirectionTopToBottomRightToLeft},
+		{"btLr", wml.TextDirectionBottomToTopLeftToRight},
+		{"lrTbV", wml.TextDirectionLeftToRightTopToBottomRotated},
+		{"tbRlV", wml.TextDirectionTopToBottomRightToLeftRotated},
+		{"tbLrV", wml.TextDirectionTopToBottomLeftToRightRotated},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.input, func(t *testing.T) {
+			result, err := wml.TextDirectionFromStr(tt.input)
+			if err != nil {
+				t.Fatalf("Unexpected error: %v", err)
+			}
+
+			if result != tt.expected {
+				t.Errorf("Expected %s but got %s", tt.expected, result)
+			}
+		})
+	}
+}
+
+func TestTextDirectionFromStr_InvalidValue(t *testing.T) {
+	input := "invalidValue"
+
+	result, err := wml.TextDirectionFromStr(input)
+
+	if err == nil {
+		t.Fatalf("Expected error for invalid value %s, but got none. Result: %s", input, result)
+	}
+
+	expectedError := "invalid Text Direction"
+	if err.Error() != expectedError {
+		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
+	}
+}
+
+func TestTextDirection_UnmarshalXMLAttr_ValidValues(t *testing.T) {
+	tests := []struct {
+		inputXML string
+		expected wml.TextDirection
+	}{
+		{`<element direction="lrTb"></element>`, wml.TextDirectionLeftToRightTopToBottom},
+		{`<element direction="tbRl"></element>`, wml.TextDirectionTopToBottomRightToLeft},
+		{`<element direction="btLr"></element>`, wml.TextDirectionBottomToTopLeftToRight},
+		{`<element direction="lrTbV"></element>`, wml.TextDirectionLeftToRightTopToBottomRotated},
+		{`<element direction="tbRlV"></element>`, wml.TextDirectionTopToBottomRightToLeftRotated},
+		{`<element direction="tbLrV"></element>`, wml.TextDirectionTopToBottomLeftToRightRotated},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.inputXML, func(t *testing.T) {
+			type Element struct {
+				XMLName   xml.Name          `xml:"element"`
+				Direction wml.TextDirection `xml:"direction,attr"`
+			}
+
+			var elem Element
+
+			err := xml.Unmarshal([]byte(tt.inputXML), &elem)
+			if err != nil {
+				t.Fatalf("Error unmarshaling XML: %v", err)
+			}
+
+			if elem.Direction != tt.expected {
+				t.Errorf("Expected %s but got %s", tt.expected, elem.Direction)
+			}
+		})
+	}
+}
+
+func TestTextDirection_UnmarshalXMLAttr_InvalidValue(t *testing.T) {
+	inputXML := `<element direction="invalidValue"></element>`
+
+	type Element struct {
+		XMLName   xml.Name          `xml:"element"`
+		Direction wml.TextDirection `xml:"direction,attr"`
+	}
+
+	var elem Element
+
+	err := xml.Unmarshal([]byte(inputXML), &elem)
+
+	if err == nil {
+		t.Fatalf("Expected error for invalid value, but got none")
+	}
+
+	expectedError := "invalid Text Direction"
+	if err.Error() != expectedError {
+		t.Errorf("Expected error message '%s' but got '%s'", expectedError, err.Error())
+	}
+}

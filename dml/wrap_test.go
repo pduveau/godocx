@@ -9,7 +9,7 @@ import (
 	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlst"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestWrapSquare_MarshalXML(t *testing.T) {
@@ -22,10 +22,10 @@ func TestWrapSquare_MarshalXML(t *testing.T) {
 			name: "With all attributes and EffectExtent",
 			input: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
-				DistT:    stypes.NewUint(10),
-				DistB:    stypes.NewUint(15),
-				DistL:    stypes.NewUint(5),
-				DistR:    stypes.NewUint(8),
+				DistT:    wml.NewUint(10),
+				DistB:    wml.NewUint(15),
+				DistL:    wml.NewUint(5),
+				DistR:    wml.NewUint(8),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -46,8 +46,8 @@ func TestWrapSquare_MarshalXML(t *testing.T) {
 			name: "With DistT and DistR attributes",
 			input: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
-				DistT:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(8),
+				DistT:    wml.NewUint(10),
+				DistR:    wml.NewUint(8),
 			},
 			expected: `<wp:wrapSquare wrapText="left" distT="10" distR="8"></wp:wrapSquare>`,
 		},
@@ -84,10 +84,10 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 			inputXML: `<wp:wrapSquare wrapText="left" distT="10" distB="15" distL="5" distR="8"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapSquare>`,
 			expected: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
-				DistT:    stypes.NewUint(10),
-				DistB:    stypes.NewUint(15),
-				DistL:    stypes.NewUint(5),
-				DistR:    stypes.NewUint(8),
+				DistT:    wml.NewUint(10),
+				DistB:    wml.NewUint(15),
+				DistL:    wml.NewUint(5),
+				DistR:    wml.NewUint(8),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -108,8 +108,8 @@ func TestWrapSquare_UnmarshalXML(t *testing.T) {
 			inputXML: `<wp:wrapSquare wrapText="left" distT="10" distR="8"></wp:wrapSquare>`,
 			expected: dml.WrapSquare{
 				WrapText: dmlst.WrapTextLeft,
-				DistT:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(8),
+				DistT:    wml.NewUint(10),
+				DistR:    wml.NewUint(8),
 			},
 		},
 	}
@@ -146,7 +146,7 @@ func TestWrapPolygon_MarshalXML(t *testing.T) {
 			input: dml.WrapPolygon{
 				Start:  dmlct.NewPoint2D(1, 2),
 				LineTo: []dmlct.Point2D{dmlct.NewPoint2D(3, 4), dmlct.NewPoint2D(5, 6)},
-				Edited: stypes.NewBool(true),
+				Edited: wml.NewBool(true),
 			},
 			expected: `<wp:wrapPolygon xmlns="wp" edited="true"><wp:start x="1" y="2"></wp:start><wp:lineTo x="3" y="4"></wp:lineTo><wp:lineTo x="5" y="6"></wp:lineTo></wp:wrapPolygon>`,
 		},
@@ -193,7 +193,7 @@ func TestWrapPolygon_UnmarshalXML(t *testing.T) {
 			expected: dml.WrapPolygon{
 				Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 				LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-				Edited: stypes.NewBool(true),
+				Edited: wml.NewBool(true),
 			},
 		},
 		{
@@ -247,11 +247,11 @@ func TestWrapTight_MarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(true),
+					Edited: wml.NewBool(true),
 				},
 				WrapText: dmlst.WrapTextRight,
-				DistL:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(5),
+				DistL:    wml.NewUint(10),
+				DistR:    wml.NewUint(5),
 			},
 			expected: `<wp:wrapTight wrapText="right" distL="10" distR="5"><wp:wrapPolygon edited="true"><wp:start x="1" y="2"></wp:start><wp:lineTo x="3" y="4"></wp:lineTo><wp:lineTo x="5" y="6"></wp:lineTo></wp:wrapPolygon></wp:wrapTight>`,
 		},
@@ -261,7 +261,7 @@ func TestWrapTight_MarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(false),
+					Edited: wml.NewBool(false),
 				},
 				WrapText: dmlst.WrapTextRight,
 				DistL:    nil,
@@ -325,11 +325,11 @@ func TestWrapTight_UnmarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(true),
+					Edited: wml.NewBool(true),
 				},
 				WrapText: dmlst.WrapTextRight,
-				DistL:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(5),
+				DistL:    wml.NewUint(10),
+				DistR:    wml.NewUint(5),
 			},
 			expectedErr: false,
 		},
@@ -397,11 +397,11 @@ func TestWrapThrough_MarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(true),
+					Edited: wml.NewBool(true),
 				},
 				WrapText: dmlst.WrapTextRight,
-				DistL:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(5),
+				DistL:    wml.NewUint(10),
+				DistR:    wml.NewUint(5),
 			},
 			expected: `<wp:wrapThrough wrapText="right" distL="10" distR="5"><wp:wrapPolygon edited="true"><wp:start x="1" y="2"></wp:start><wp:lineTo x="3" y="4"></wp:lineTo><wp:lineTo x="5" y="6"></wp:lineTo></wp:wrapPolygon></wp:wrapThrough>`,
 		},
@@ -411,7 +411,7 @@ func TestWrapThrough_MarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(false),
+					Edited: wml.NewBool(false),
 				},
 				WrapText: dmlst.WrapTextRight,
 				DistL:    nil,
@@ -475,11 +475,11 @@ func TestWrapThrough_UnmarshalXML(t *testing.T) {
 				WrapPolygon: dml.WrapPolygon{
 					Start:  dmlct.Point2D{XAxis: 1, YAxis: 2},
 					LineTo: []dmlct.Point2D{{XAxis: 3, YAxis: 4}, {XAxis: 5, YAxis: 6}},
-					Edited: stypes.NewBool(true),
+					Edited: wml.NewBool(true),
 				},
 				WrapText: dmlst.WrapTextRight,
-				DistL:    stypes.NewUint(10),
-				DistR:    stypes.NewUint(5),
+				DistL:    wml.NewUint(10),
+				DistR:    wml.NewUint(5),
 			},
 			expectedErr: false,
 		},
@@ -544,8 +544,8 @@ func TestWrapTopBtm_MarshalXML(t *testing.T) {
 		{
 			name: "With all attributes and EffectExtent",
 			input: dml.WrapTopBtm{
-				DistT: stypes.NewUint(10),
-				DistB: stypes.NewUint(15),
+				DistT: wml.NewUint(10),
+				DistB: wml.NewUint(15),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -558,7 +558,7 @@ func TestWrapTopBtm_MarshalXML(t *testing.T) {
 		{
 			name: "With DistT and EffectExtent",
 			input: dml.WrapTopBtm{
-				DistT: stypes.NewUint(10),
+				DistT: wml.NewUint(10),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -571,7 +571,7 @@ func TestWrapTopBtm_MarshalXML(t *testing.T) {
 		{
 			name: "With DistB only",
 			input: dml.WrapTopBtm{
-				DistB: stypes.NewUint(15),
+				DistB: wml.NewUint(15),
 			},
 			expected: `<wp:wrapTopAndBottom distB="15"></wp:wrapTopAndBottom>`,
 		},
@@ -612,8 +612,8 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 			name:     "With all attributes and EffectExtent",
 			xmlInput: `<wp:wrapTopAndBottom distT="10" distB="15"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapTopAndBottom>`,
 			expected: dml.WrapTopBtm{
-				DistT: stypes.NewUint(10),
-				DistB: stypes.NewUint(15),
+				DistT: wml.NewUint(10),
+				DistB: wml.NewUint(15),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -626,7 +626,7 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 			name:     "With DistT and EffectExtent",
 			xmlInput: `<wp:wrapTopAndBottom distT="10"><wp:effectExtent l="1" t="2" r="3" b="4"></wp:effectExtent></wp:wrapTopAndBottom>`,
 			expected: dml.WrapTopBtm{
-				DistT: stypes.NewUint(10),
+				DistT: wml.NewUint(10),
 				EffectExtent: &dml.EffectExtent{
 					LeftEdge:   1,
 					TopEdge:    2,
@@ -639,7 +639,7 @@ func TestWrapTopBtm_UnmarshalXML(t *testing.T) {
 			name:     "With DistB only",
 			xmlInput: `<wp:wrapTopAndBottom distB="15"></wp:wrapTopAndBottom>`,
 			expected: dml.WrapTopBtm{
-				DistB: stypes.NewUint(15),
+				DistB: wml.NewUint(15),
 			},
 		},
 		{

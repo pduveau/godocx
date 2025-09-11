@@ -2,15 +2,14 @@ package docx
 
 import (
 	"github.com/pduveau/godocx/common/constants"
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 type FreeTable struct {
 	_table *Table
 }
 
-func (t *FreeTable) Width(v int, u stypes.TableWidth) *FreeTable {
+func (t *FreeTable) Width(v int, u wml.TableWidthType) *FreeTable {
 	t._table.Width(v, u)
 	return t
 }
@@ -25,18 +24,18 @@ func (t *FreeTable) Grid(widths ...uint64) *FreeTable {
 	return t
 }
 
-func (t *FreeTable) CellMargin(which constants.MARGIN, width int, widthType stypes.TableWidth) *FreeTable {
+func (t *FreeTable) CellMargin(which constants.MARGIN, width int, widthType wml.TableWidthType) *FreeTable {
 	t._table.CellMargin(which, width, widthType)
 	return t
 }
 
-func (t *FreeTable) Layout(layout stypes.TableLayout) *FreeTable {
+func (t *FreeTable) Layout(layout wml.TableLayoutType) *FreeTable {
 	t._table.Layout(layout)
 	return t
 }
 
 // GetCT returns a pointer to the underlying Table Complex Type.
-func (t *FreeTable) GetCT() *ctypes.Table {
+func (t *FreeTable) GetCT() *wml.Table {
 	return &t._table.ct
 }
 
@@ -69,7 +68,7 @@ func (t *FreeTable) GetCT() *ctypes.Table {
 func NewFreeTable() *FreeTable {
 	tbl := FreeTable{
 		_table: &Table{
-			ct: *ctypes.DefaultTable(),
+			ct: *wml.DefaultTable(),
 		},
 	}
 	return &tbl
@@ -108,16 +107,16 @@ func (rd *RootDoc) AppendFreeTable(tbl *FreeTable) *Table {
 // of the table by sequentially adding rows and cells.
 //
 // Returns:
-//   - *ctypes.Row: A pointer to the newly added row.
+//   - *wml.Row: A pointer to the newly added row.
 
 func (t *FreeTable) AddRow() *FreeRow {
 	row := FreeRow{
 		_row: &Row{
-			ct: *ctypes.DefaultRow(),
+			ct: *wml.DefaultRow(),
 		},
 	}
 
-	t._table.ct.RowContents = append(t._table.ct.RowContents, ctypes.RowContent{
+	t._table.ct.RowContents = append(t._table.ct.RowContents, wml.RowContent{
 		Row: &row._row.ct,
 	})
 
@@ -197,11 +196,11 @@ type FreeRow struct {
 func (r *FreeRow) AddCell() *FreeCell {
 	cell := FreeCell{
 		_cell: &Cell{
-			ct: *ctypes.DefaultCell(),
+			ct: *wml.DefaultCell(),
 		},
 	}
 
-	r._row.ct.Contents = append(r._row.ct.Contents, ctypes.TRCellContent{
+	r._row.ct.Contents = append(r._row.ct.Contents, wml.TRCellContent{
 		Cell: &cell._cell.ct,
 	})
 
@@ -217,7 +216,7 @@ type FreeCell struct {
 // Adds paragraph with text and returns Paragraph
 func (c *FreeCell) AddParagraphText(text string) *FreeParagraph {
 	p := NewFreeParagraphText(text)
-	tblContent := ctypes.TCBlockContent{
+	tblContent := wml.TCBlockContent{
 		Paragraph: &p._paragraph.ct,
 	}
 
@@ -229,7 +228,7 @@ func (c *FreeCell) AddParagraphText(text string) *FreeParagraph {
 // Add empty paragraph without any text and returns Paragraph
 func (c *FreeCell) AddParagraph() *FreeParagraph {
 	p := NewFreeParagraph()
-	tblContent := ctypes.TCBlockContent{
+	tblContent := wml.TCBlockContent{
 		Paragraph: &p._paragraph.ct,
 	}
 
@@ -261,7 +260,7 @@ func (c *FreeCell) BackgroundColor(color string) *FreeCell {
 	return c
 }
 
-func (c *FreeCell) Width(width int, widthType stypes.TableWidth) *FreeCell {
+func (c *FreeCell) Width(width int, widthType wml.TableWidthType) *FreeCell {
 	c._cell.Width(width, widthType)
 	return c
 }
@@ -276,7 +275,7 @@ func (c *FreeCell) Width(width int, widthType stypes.TableWidth) *FreeCell {
 // - size:  border size
 // Returns:
 // - the Cell
-func (c *FreeCell) Borders(which constants.BORDER, style stypes.BorderStyle, color, space string, size int) *FreeCell {
+func (c *FreeCell) Borders(which constants.BORDER, style wml.BorderStyle, color, space string, size int) *FreeCell {
 	c._cell.Borders(which, style, color, space, size)
 	return c
 }

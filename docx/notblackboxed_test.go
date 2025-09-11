@@ -4,7 +4,7 @@ package docx
 // As this file is a "_test.go" suffix, the exported methods cannot be used by standard programs
 
 import (
-	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func SetupRootDoc() *RootDoc {
@@ -13,7 +13,7 @@ func SetupRootDoc() *RootDoc {
 		rootRels:    Relationships{},
 		contentType: ContentTypes{},
 		document:    &Document{},
-		styles:      styles{ct: &ctypes.Styles{}},
+		styles:      styles{ct: &wml.Styles{}},
 		rID:         1,
 		imageCount:  1,
 	}
@@ -25,11 +25,11 @@ func NewParagraphTest(rd *RootDoc) *Paragraph {
 	return newParagraph(rd)
 }
 
-func (p *Paragraph) GetCTTest() *ctypes.Paragraph {
+func (p *Paragraph) GetCTTest() *wml.Paragraph {
 	return &p.ct
 }
 
-func (r *Run) GetCTTest() *ctypes.Run {
+func (r *Run) GetCTTest() *wml.Run {
 	return r.ct
 }
 

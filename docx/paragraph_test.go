@@ -4,8 +4,7 @@ import (
 	"testing"
 
 	"github.com/pduveau/godocx/docx"
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -56,7 +55,7 @@ func TestParagraph_Style(t *testing.T) {
 	f("Normal", "Normal")
 }
 func TestParagraph_Justification(t *testing.T) {
-	f := func(justificationValue, expectedJustificationValue stypes.Justification) {
+	f := func(justificationValue, expectedJustificationValue wml.Justification) {
 		t.Helper()
 
 		p := docx.NewParagraphTest(nil)
@@ -68,10 +67,10 @@ func TestParagraph_Justification(t *testing.T) {
 		assert.Equal(t, p.GetCTTest().Property.Justification_v.Val, expectedJustificationValue, "Paragraph.Justification() value mismatch")
 	}
 
-	f(stypes.JustificationCenter, stypes.JustificationCenter)
-	f(stypes.JustificationLeft, stypes.JustificationLeft)
-	f(stypes.JustificationRight, stypes.JustificationRight)
-	f(stypes.JustificationBoth, stypes.JustificationBoth)
+	f(wml.JustificationCenter, wml.JustificationCenter)
+	f(wml.JustificationLeft, wml.JustificationLeft)
+	f(wml.JustificationRight, wml.JustificationRight)
+	f(wml.JustificationBoth, wml.JustificationBoth)
 }
 
 func TestParagraph_Numbering(t *testing.T) {
@@ -95,7 +94,7 @@ func TestParagraph_Numbering(t *testing.T) {
 }
 
 func TestParagraph_Indent(t *testing.T) {
-	f := func(indentValue, expectedIndentValue *ctypes.Indent) {
+	f := func(indentValue, expectedIndentValue *wml.Indent) {
 		t.Helper()
 
 		p := docx.NewParagraphTest(nil)
@@ -107,12 +106,12 @@ func TestParagraph_Indent(t *testing.T) {
 		assert.Equal(t, p.GetCTTest().Property.Indent_v, expectedIndentValue, "Paragraph.Indent() value mismatch")
 	}
 
-	indentLeft := ctypes.NewIndent().Left(360).Hanging(420)
-	indentRight := ctypes.NewIndent().Right(360).Hanging(420)
-	indentFirst := ctypes.NewIndent().FirstLine(420)
-	indentLeftChars := ctypes.NewIndent().LeftChars(6)
-	indentRightChars := ctypes.NewIndent().RightChars(6)
-	indentFirstChars := ctypes.NewIndent().FirstLineChars(6)
+	indentLeft := wml.NewIndent().Left(360).Hanging(420)
+	indentRight := wml.NewIndent().Right(360).Hanging(420)
+	indentFirst := wml.NewIndent().FirstLine(420)
+	indentLeftChars := wml.NewIndent().LeftChars(6)
+	indentRightChars := wml.NewIndent().RightChars(6)
+	indentFirstChars := wml.NewIndent().FirstLineChars(6)
 
 	f(indentLeft, indentLeft)
 	f(indentRight, indentRight)
@@ -127,7 +126,7 @@ func TestParagraph_AddText(t *testing.T) {
 		t.Helper()
 
 		p := docx.NewParagraphTest(nil)
-		//p.GetTestCT().Children = []ctypes.ParagraphChild{}
+		//p.GetTestCT().Children = []wml.ParagraphChild{}
 
 		run := p.AddText(text)
 

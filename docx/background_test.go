@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/pduveau/godocx/docx"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestBackground_MarshalXML(t *testing.T) {
@@ -18,17 +18,17 @@ func TestBackground_MarshalXML(t *testing.T) {
 		{
 			name: "With all attributes",
 			input: docx.Background{
-				Color:      stypes.NewString("FFFFFF"),
-				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
-				ThemeTint:  stypes.NewString("500"),
-				ThemeShade: stypes.NewString("200"),
+				Color:      wml.NewString("FFFFFF"),
+				ThemeColor: wml.NewThemeColor(wml.ThemeColorAccent1),
+				ThemeTint:  wml.NewString("500"),
+				ThemeShade: wml.NewString("200"),
 			},
 			expected: `<w:background w:color="FFFFFF" w:themeColor="accent1" w:themeTint="500" w:themeShade="200"></w:background>`,
 		},
 		{
 			name: "Without optional attributes",
 			input: docx.Background{
-				Color: stypes.NewString("000000"),
+				Color: wml.NewString("000000"),
 			},
 			expected: `<w:background w:color="000000"></w:background>`,
 		},
@@ -64,17 +64,17 @@ func TestBackground_UnmarshalXML(t *testing.T) {
 			name:     "With all attributes",
 			inputXML: `<w:background w:color="FFFFFF" w:themeColor="accent1" w:themeTint="500" w:themeShade="200"></w:background>`,
 			expected: docx.Background{
-				Color:      stypes.NewString("FFFFFF"),
-				ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
-				ThemeTint:  stypes.NewString("500"),
-				ThemeShade: stypes.NewString("200"),
+				Color:      wml.NewString("FFFFFF"),
+				ThemeColor: wml.NewThemeColor(wml.ThemeColorAccent1),
+				ThemeTint:  wml.NewString("500"),
+				ThemeShade: wml.NewString("200"),
 			},
 		},
 		{
 			name:     "Without optional attributes",
 			inputXML: `<w:background w:color="000000"></w:background>`,
 			expected: docx.Background{
-				Color: stypes.NewString("000000"),
+				Color: wml.NewString("000000"),
 			},
 		},
 	}

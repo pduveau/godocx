@@ -3,17 +3,17 @@ package docx
 import (
 	"encoding/xml"
 
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // Specifies the background information for this document
 //
 // This background shall be displayed on all pages of the document, behind all other document content.
 type Background struct {
-	Color      *string            `xml:"color,attr,omitempty"`
-	ThemeColor *stypes.ThemeColor `xml:"themeColor,attr,omitempty"`
-	ThemeTint  *string            `xml:"themeTint,attr,omitempty"`
-	ThemeShade *string            `xml:"themeShade,attr,omitempty"`
+	Color      *string         `xml:"color,attr,omitempty"`
+	ThemeColor *wml.ThemeColor `xml:"themeColor,attr,omitempty"`
+	ThemeTint  *string         `xml:"themeTint,attr,omitempty"`
+	ThemeShade *string         `xml:"themeShade,attr,omitempty"`
 }
 
 func NewBackground() *Background {

@@ -3,13 +3,12 @@ package docx
 import (
 	"fmt"
 
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // TOC represents a Table of Contents in a document
 type toc struct {
-	ct   *ctypes.Sdt
+	ct   *wml.Sdt
 	root *RootDoc
 }
 
@@ -22,7 +21,7 @@ type toc struct {
 // - help is the text of the paragraph within the doc to propose to update
 
 func (rd *RootDoc) AddTableOfContents(title, style, font, help string, fontsize uint64, maxLevel int) {
-	ct_toc := ctypes.NewTableOfContents(title, style, font, help, fontsize, maxLevel)
+	ct_toc := wml.NewTableOfContents(title, style, font, help, fontsize, maxLevel)
 
 	// Insert at the beginning
 	rd.document.Body.Children = append(rd.document.Body.Children, DocumentChild{
@@ -41,34 +40,34 @@ func (rd *RootDoc) AddTableOfItems(itemSelector, styleName string) {
 
 	item := fmt.Sprintf(` TOC \h \z \c "%s" `, itemSelector)
 
-	paraStyle := &ctypes.Style{
-		Type:           stypes.NewStyleType(stypes.StyleTypeParagraph),
-		CustomStyle:    stypes.NewOnOff(stypes.OnOffOne),
-		ID:             stypes.NewString(styleID),
-		Name:           ctypes.NewCTString(styleName),
-		BasedOn:        ctypes.NewCTString("Normal"),
-		UIPriority:     ctypes.NewDecimalNum(99),
-		UnhideWhenUsed: &ctypes.OnOff{},
+	paraStyle := &wml.Style{
+		Type:           wml.NewStyleType(wml.StyleTypeParagraph),
+		CustomStyle:    wml.NewOnOff(wml.OnOffOne),
+		ID:             wml.NewString(styleID),
+		Name:           wml.NewCTString(styleName),
+		BasedOn:        wml.NewCTString("Normal"),
+		UIPriority:     wml.NewDecimalNum(99),
+		UnhideWhenUsed: &wml.OnOff{},
 	}
 
 	rd.AddOrReplaceStyle(paraStyle)
 
-	p := rd.AddParagraph().Style(styleID).AddTab(stypes.CustTabStopRight, 9736, stypes.CustLeadCharDot)
-	p.GetCT().Property.RunProperty = &ctypes.RunProperty{NoGrammar: &ctypes.OnOff{}}
+	p := rd.AddParagraph().Style(styleID).AddTab(wml.CustTabStopRight, 9736, wml.CustLeadCharDot)
+	p.GetCT().Property.RunProperty = &wml.RunProperty{NoGrammar: &wml.OnOff{}}
 	r := p.AddRun()
-	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
-		FldChar: &ctypes.FldChar{FldCharType: stypes.FieldCharTypeBegin},
+	r.ct.Children = append(r.ct.Children, wml.RunChild{
+		FldChar: &wml.FldChar{FldCharType: wml.FieldCharTypeBegin},
 	})
 	r = p.AddRun()
-	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
-		InstrText: &ctypes.RawText{Text: item},
+	r.ct.Children = append(r.ct.Children, wml.RunChild{
+		InstrText: &wml.RawText{Text: item},
 	})
 	r = p.AddRun()
-	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
-		FldChar: &ctypes.FldChar{FldCharType: stypes.FieldCharTypeSeparate},
+	r.ct.Children = append(r.ct.Children, wml.RunChild{
+		FldChar: &wml.FldChar{FldCharType: wml.FieldCharTypeSeparate},
 	})
 	r = rd.AddParagraph().AddRun()
-	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
-		FldChar: &ctypes.FldChar{FldCharType: stypes.FieldCharTypeEnd},
+	r.ct.Children = append(r.ct.Children, wml.RunChild{
+		FldChar: &wml.FldChar{FldCharType: wml.FieldCharTypeEnd},
 	})
 }

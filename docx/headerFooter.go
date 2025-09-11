@@ -6,8 +6,7 @@ import (
 	"strconv"
 
 	"github.com/pduveau/godocx/common/constants"
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 var headerFooterAttrs = map[string]string{
@@ -141,7 +140,7 @@ loop:
 }
 
 // AddHeader adds a header to the document
-func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *HeaderFooter {
+func (rd *RootDoc) AddHeader(hdrType wml.HdrFtrType) *HeaderFooter {
 	// Generate unique filename for header
 	headerCount := rd.getHeaderCount() + 1
 	filename := fmt.Sprintf("word/header%d.xml", headerCount)
@@ -158,7 +157,7 @@ func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *HeaderFooter {
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.document.Body.SectPr.HeaderReference = append(rd.document.Body.SectPr.HeaderReference, ctypes.HeaderReference{
+	rd.document.Body.SectPr.HeaderReference = append(rd.document.Body.SectPr.HeaderReference, wml.HeaderReference{
 		Type: hdrType,
 		ID:   rID,
 	})
@@ -170,7 +169,7 @@ func (rd *RootDoc) AddHeader(hdrType stypes.HdrFtrType) *HeaderFooter {
 }
 
 // AddFooter adds a footer to the document
-func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *HeaderFooter {
+func (rd *RootDoc) AddFooter(ftrType wml.HdrFtrType) *HeaderFooter {
 	// Generate unique filename for footer
 	footerCount := rd.getFooterCount() + 1
 	filename := fmt.Sprintf("word/footer%d.xml", footerCount)
@@ -187,7 +186,7 @@ func (rd *RootDoc) AddFooter(ftrType stypes.HdrFtrType) *HeaderFooter {
 
 	// Update section properties
 	rd.ensureSectionProperties()
-	rd.document.Body.SectPr.FooterReference = append(rd.document.Body.SectPr.FooterReference, ctypes.FooterReference{
+	rd.document.Body.SectPr.FooterReference = append(rd.document.Body.SectPr.FooterReference, wml.FooterReference{
 		Type: ftrType,
 		ID:   rID,
 	})
@@ -227,7 +226,7 @@ func (rd *RootDoc) getFooterCount() int {
 // ensureSectionProperties ensures the document has section properties
 func (rd *RootDoc) ensureSectionProperties() {
 	if rd.document.Body.SectPr == nil {
-		rd.document.Body.SectPr = ctypes.NewSectionProper()
+		rd.document.Body.SectPr = wml.NewSectionProper()
 	}
 }
 

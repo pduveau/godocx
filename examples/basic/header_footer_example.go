@@ -5,7 +5,7 @@ import (
 	"log"
 
 	"github.com/pduveau/godocx"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func main() {
@@ -20,11 +20,11 @@ func main() {
 	doc.AddParagraphText("Headers and footers will appear on every page.")
 
 	// Add a default header (no manual save needed!)
-	header := doc.AddHeader(stypes.HdrFtrDefault)
+	header := doc.AddHeader(wml.HdrFtrDefault)
 	header.AddParagraphText("This is the default header - appears on all pages")
 
 	// Add a default footer (no manual save needed!)
-	footer := doc.AddFooter(stypes.HdrFtrDefault)
+	footer := doc.AddFooter(wml.HdrFtrDefault)
 	footer.AddParagraphText("This is the default footer - appears on all pages")
 
 	// Save the document (headers and footers are automatically included)

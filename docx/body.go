@@ -3,7 +3,7 @@ package docx
 import (
 	"encoding/xml"
 
-	"github.com/pduveau/godocx/wml/ctypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // This element specifies the contents of the body of the document – the main document editing surface.
@@ -11,7 +11,7 @@ type Body struct {
 	root     *RootDoc
 	XMLName  xml.Name `xml:"http://schemas.openxmlformats.org/wordprocessingml/2006/main body"`
 	Children []DocumentChild
-	SectPr   *ctypes.SectionProp
+	SectPr   *wml.SectionProp
 }
 
 // DocumentChild represents a child element within a Word document, which can be a Paragraph or a Table.
@@ -89,7 +89,7 @@ func (body *Body) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err erro
 				}
 				body.Children = append(body.Children, DocumentChild{Table: tbl})
 			case "sectPr":
-				body.SectPr = ctypes.NewSectionProper()
+				body.SectPr = wml.NewSectionProper()
 				if err := d.DecodeElement(body.SectPr, &elem); err != nil {
 					return err
 				}

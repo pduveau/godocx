@@ -1,0 +1,109 @@
+package wml
+
+import (
+	"encoding/xml"
+)
+
+// Document Final Section Properties : w:sectPr
+type SectionProp struct {
+	HeaderReference []HeaderReference               `xml:"headerReference,omitempty"`
+	FooterReference []FooterReference               `xml:"footerReference,omitempty"`
+	PageSize        *PageSize                       `xml:"pgSz,omitempty"`
+	Type            *GenSingleStrVal[SectionMark]   `xml:"type,omitempty"`
+	PageMargin      *PageMargin                     `xml:"pgMar,omitempty"`
+	PageNum         *PageNumbering                  `xml:"pgNumType,omitempty"`
+	FormProt        *GenSingleStrVal[OnOffAttr]     `xml:"formProt,omitempty"`
+	TitlePg         *GenSingleStrVal[OnOffAttr]     `xml:"titlePg,omitempty"`
+	TextDir         *GenSingleStrVal[TextDirection] `xml:"textDirection,omitempty"`
+	Cols            *Cols                           `xml:"cols,omitempty"`
+	DocGrid         *DocGrid                        `xml:"docGrid,omitempty"`
+}
+
+func NewSectionProper() *SectionProp {
+	return &SectionProp{}
+}
+
+func (s SectionProp) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	start.Name.Local = "w:sectPr"
+
+	err := e.EncodeToken(start)
+	if err != nil {
+		return err
+	}
+
+	for _, v := range s.HeaderReference {
+		if err := v.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	for _, v := range s.FooterReference {
+		if err := v.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	if s.Type != nil {
+		if err := s.Type.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:type"},
+		}); err != nil {
+			return err
+		}
+	}
+
+	if s.PageSize != nil {
+		if err := s.PageSize.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	if s.PageMargin != nil {
+		if err = s.PageMargin.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	if s.PageNum != nil {
+		if err = s.PageNum.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	if s.FormProt != nil {
+		if err = s.FormProt.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:formProt"},
+		}); err != nil {
+			return err
+		}
+	}
+
+	if s.TitlePg != nil {
+		if err = s.TitlePg.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:titlePg"},
+		}); err != nil {
+			return err
+		}
+	}
+
+	if s.TextDir != nil {
+		if s.TextDir.MarshalXML(e, xml.StartElement{
+			Name: xml.Name{Local: "w:textDirection"},
+		}); err != nil {
+			return err
+		}
+	}
+
+	if s.Cols != nil {
+		if s.Cols.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	if s.DocGrid != nil {
+		if s.DocGrid.MarshalXML(e, xml.StartElement{}); err != nil {
+			return err
+		}
+	}
+
+	return e.EncodeToken(xml.EndElement{Name: start.Name})
+}

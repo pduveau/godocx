@@ -13,14 +13,13 @@ import (
 	"github.com/pduveau/godocx/dml"
 	"github.com/pduveau/godocx/dml/dmlct"
 	"github.com/pduveau/godocx/dml/dmlpic"
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // Paragraph represents a paragraph in a DOCX document.
 type Paragraph struct {
-	root *RootDoc         // root is a reference to the root document.
-	ct   ctypes.Paragraph // ct holds the underlying Paragraph Complex Type.
+	root *RootDoc      // root is a reference to the root document.
+	ct   wml.Paragraph // ct holds the underlying Paragraph Complex Type.
 }
 
 func (p *Paragraph) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
@@ -31,15 +30,15 @@ func (p *Paragraph) unmarshalXML(d *xml.Decoder, start xml.StartElement) error {
 func newParagraph(root *RootDoc) *Paragraph {
 	p := &Paragraph{
 		root: root,
-		ct: ctypes.Paragraph{
-			Property: &ctypes.ParagraphProp{},
+		ct: wml.Paragraph{
+			Property: &wml.ParagraphProp{},
 		},
 	}
 	return p
 }
 
 // GetCT returns a pointer to the underlying Paragraph Complex Type.
-func (p *Paragraph) GetCT() *ctypes.Paragraph {
+func (p *Paragraph) GetCT() *wml.Paragraph {
 	return &p.ct
 }
 
@@ -85,26 +84,26 @@ func (rd *RootDoc) AddParagraph() *Paragraph {
 // Returns:
 //   - *Run: The newly created Run instance added to the Paragraph.
 func (p *Paragraph) AddText(text string) *Run {
-	t := ctypes.TextFromString(text)
+	t := wml.TextFromString(text)
 
-	runChildren := []ctypes.RunChild{}
-	runChildren = append(runChildren, ctypes.RunChild{
+	runChildren := []wml.RunChild{}
+	runChildren = append(runChildren, wml.RunChild{
 		Text: t,
 	})
-	run := &ctypes.Run{
+	run := &wml.Run{
 		Children: runChildren,
 	}
 
-	p.ct.Children = append(p.ct.Children, ctypes.ParagraphChild{Run: run})
+	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Run: run})
 
 	return newRun(p.root, run)
 }
 
 func (p *Paragraph) AddRun() *Run {
 
-	run := &ctypes.Run{}
+	run := &wml.Run{}
 
-	p.ct.Children = append(p.ct.Children, ctypes.ParagraphChild{Run: run})
+	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Run: run})
 
 	return newRun(p.root, run)
 }
@@ -112,14 +111,14 @@ func (p *Paragraph) AddRun() *Run {
 // GetStyle retrieves the style information applied to the Paragraph.
 //
 // Returns:
-//   - *ctypes.Style: The style information of the Paragraph.
+//   - *wml.Style: The style information of the Paragraph.
 //   - error: An error if the style information is not found.
-func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
+func (p *Paragraph) GetStyle() (*wml.Style, error) {
 	if p.ct.Property.Style_v == nil {
 		return nil, errors.New("no property for the style")
 	}
 
-	style := p.root.GetStyleByID(p.ct.Property.Style_v.Val, stypes.StyleTypeParagraph)
+	style := p.root.GetStyleByID(p.ct.Property.Style_v.Val, wml.StyleTypeParagraph)
 	if style == nil {
 		return nil, errors.New("no style found for the paragraph")
 	}
@@ -130,25 +129,25 @@ func (p *Paragraph) GetStyle() (*ctypes.Style, error) {
 func (p *Paragraph) AddLink(text string, link string) *Hyperlink {
 	rId := p.root.document.addLinkRelation(link)
 
-	runChildren := []ctypes.RunChild{}
-	runChildren = append(runChildren, ctypes.RunChild{
-		Text: ctypes.TextFromString(text),
+	runChildren := []wml.RunChild{}
+	runChildren = append(runChildren, wml.RunChild{
+		Text: wml.TextFromString(text),
 	})
-	run := &ctypes.Run{
+	run := &wml.Run{
 		Children: runChildren,
-		Property: &ctypes.RunProperty{
-			Style: &ctypes.CTString{
+		Property: &wml.RunProperty{
+			Style: &wml.CTString{
 				Val: constants.HyperLinkStyle,
 			},
 		},
 	}
 
-	hyperLink := &ctypes.Hyperlink{
+	hyperLink := &wml.Hyperlink{
 		ID:  rId,
 		Run: run,
 	}
 
-	p.ct.Children = append(p.ct.Children, ctypes.ParagraphChild{Link: hyperLink})
+	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Link: hyperLink})
 
 	return newHyperlink(p.root, hyperLink)
 }
@@ -176,20 +175,20 @@ func (p *Paragraph) addDrawing(rID string, imgCount uint, width units.Inch, heig
 		*dml.NewPicGraphic(dmlpic.NewPic(rID, imgCount, eWidth, eHeight)),
 	)
 
-	runChildren := []ctypes.RunChild{}
+	runChildren := []wml.RunChild{}
 	drawing := &dml.Drawing{}
 
 	drawing.Inline = append(drawing.Inline, inline)
 
-	runChildren = append(runChildren, ctypes.RunChild{
+	runChildren = append(runChildren, wml.RunChild{
 		Drawing: drawing,
 	})
 
-	run := &ctypes.Run{
+	run := &wml.Run{
 		Children: runChildren,
 	}
 
-	p.ct.Children = append(p.ct.Children, ctypes.ParagraphChild{Run: run})
+	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Run: run})
 
 	return &inline
 }
@@ -272,7 +271,7 @@ func (p *Paragraph) AddPicture(path string, width units.Inch, height units.Inch)
 // - after: Spacing Below Paragraph in twips
 //
 // Returns: ref to paragraph for subsequent call
-func (p *Paragraph) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *Paragraph {
+func (p *Paragraph) Spacing(before, after int64, line int, lineRule wml.LineSpacingRule) *Paragraph {
 	p.ct.Property.Spacing(before, after, line, lineRule)
 	return p
 }
@@ -294,14 +293,14 @@ func (p *Paragraph) Style(value string) *Paragraph {
 // Justification sets the paragraph justification type.
 //
 // Parameters:
-//   - value: A value of type stypes.Justification representing the justification type.
+//   - value: A value of type wml.Justification representing the justification type.
 //     It can be one of the Justification type values defined in the stypes package.
 //
 // Example:
 //
 //	p1 := document.AddParagraph("Example justified para")
-//	p1.Justification(stypes.JustificationCenter) // Center justification
-func (p *Paragraph) Justification(value stypes.Justification) *Paragraph {
+//	p1.Justification(wml.JustificationCenter) // Center justification
+func (p *Paragraph) Justification(value wml.Justification) *Paragraph {
 	p.ct.Property.Justification(value)
 	return p
 }
@@ -339,8 +338,8 @@ func (p *Paragraph) Numbering(id int, level int) *Paragraph {
 // Example:
 //
 //	p1 := document.AddParagraph("Example indented para")
-//	p1.Indent(ctypes.NewIndent().Left(360).Hanging(420))
-func (p *Paragraph) Indent(indentProp *ctypes.Indent) *Paragraph {
+//	p1.Indent(wml.NewIndent().Left(360).Hanging(420))
+func (p *Paragraph) Indent(indentProp *wml.Indent) *Paragraph {
 	p.ct.Property.Indent(indentProp)
 	return p
 }
@@ -404,7 +403,7 @@ func (p *Paragraph) SuppressAutoHyphens(val ...bool) *Paragraph {
 //
 // Returns:
 // - pointer to the paragraph
-func (p *Paragraph) AddTab(val stypes.CustTabStop, position int, leaderChar stypes.CustLeadChar) *Paragraph {
+func (p *Paragraph) AddTab(val wml.CustTabStop, position int, leaderChar wml.CustLeadChar) *Paragraph {
 	p.ct.Property.AddTab(val, position, leaderChar)
 	return p
 }

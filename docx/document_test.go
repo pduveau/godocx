@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/pduveau/godocx/docx"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestDocument_MarshalXML(t *testing.T) {
@@ -19,10 +19,10 @@ func TestDocument_MarshalXML(t *testing.T) {
 			name: "With Background and Body",
 			input: docx.Document{
 				Background: &docx.Background{
-					Color:      stypes.NewString("FF0000"),
-					ThemeColor: stypes.NewThemeColor(stypes.ThemeColorAccent1),
-					ThemeTint:  stypes.NewString("500"),
-					ThemeShade: stypes.NewString("200"),
+					Color:      wml.NewString("FF0000"),
+					ThemeColor: wml.NewThemeColor(wml.ThemeColorAccent1),
+					ThemeTint:  wml.NewString("500"),
+					ThemeShade: wml.NewString("200"),
 				},
 				Body: &docx.Body{},
 			},

@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/pduveau/godocx/dml/dmlct"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 func TestRelativeRect_MarshalXML(t *testing.T) {
@@ -19,18 +19,18 @@ func TestRelativeRect_MarshalXML(t *testing.T) {
 		{
 			name: "All fields set",
 			input: dmlct.RelativeRect{
-				Left:   stypes.NewInt(10),
-				Right:  stypes.NewInt(20),
-				Top:    stypes.NewInt(30),
-				Bottom: stypes.NewInt(40),
+				Left:   wml.NewInt(10),
+				Right:  wml.NewInt(20),
+				Top:    wml.NewInt(30),
+				Bottom: wml.NewInt(40),
 			},
 			expected: `<RelativeRect t="30" l="10" b="40" r="20"></RelativeRect>`,
 		},
 		{
 			name: "Some fields set",
 			input: dmlct.RelativeRect{
-				Top:    stypes.NewInt(30),
-				Bottom: stypes.NewInt(40),
+				Top:    wml.NewInt(30),
+				Bottom: wml.NewInt(40),
 			},
 			expected: `<RelativeRect t="30" b="40"></RelativeRect>`,
 		},
@@ -71,18 +71,18 @@ func TestRelativeRect_UnmarshalXML(t *testing.T) {
 			name:     "All fields set",
 			inputXML: `<RelativeRect l="10" r="20" t="30" b="40"></RelativeRect>`,
 			expected: dmlct.RelativeRect{
-				Left:   stypes.NewInt(10),
-				Right:  stypes.NewInt(20),
-				Top:    stypes.NewInt(30),
-				Bottom: stypes.NewInt(40),
+				Left:   wml.NewInt(10),
+				Right:  wml.NewInt(20),
+				Top:    wml.NewInt(30),
+				Bottom: wml.NewInt(40),
 			},
 		},
 		{
 			name:     "Some fields set",
 			inputXML: `<RelativeRect t="30" b="40"></RelativeRect>`,
 			expected: dmlct.RelativeRect{
-				Top:    stypes.NewInt(30),
-				Bottom: stypes.NewInt(40),
+				Top:    wml.NewInt(30),
+				Bottom: wml.NewInt(40),
 			},
 		},
 		{

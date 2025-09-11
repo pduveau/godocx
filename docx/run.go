@@ -1,16 +1,15 @@
 package docx
 
 import (
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 type Run struct {
 	//root *RootDoc    // root is the root document to which this run belongs.
-	ct *ctypes.Run // ct is the underlying run element from the wml/ctypes package.
+	ct *wml.Run // ct is the underlying run element from the wml/ctypes package.
 }
 
-func newRun(_ *RootDoc, ct *ctypes.Run) *Run {
+func newRun(_ *RootDoc, ct *wml.Run) *Run {
 	return &Run{
 		//root: root,
 		ct: ct,
@@ -18,9 +17,9 @@ func newRun(_ *RootDoc, ct *ctypes.Run) *Run {
 }
 
 // getProp returns the run properties. If not initialized, it creates and returns a new instance.
-func (r *Run) getProp() *ctypes.RunProperty {
+func (r *Run) getProp() *wml.RunProperty {
 	if r.ct.Property == nil {
-		r.ct.Property = &ctypes.RunProperty{}
+		r.ct.Property = &wml.RunProperty{}
 	}
 	return r.ct.Property
 }
@@ -60,7 +59,7 @@ func (r *Run) Font(font string) *Run {
 
 // Shading sets the shading properties (type, color, fill) for the run
 // ShdRemove removes the parameter
-func (r *Run) Shading(shdType stypes.Shading, color, fill string) *Run {
+func (r *Run) Shading(shdType wml.ShadingType, color, fill string) *Run {
 	r.getProp().SetShading(shdType, color, fill)
 	return r
 }
@@ -173,7 +172,7 @@ func (r *Run) Spacing(value int) *Run {
 
 // Underline sets the underline style for the run.
 // UndelineRemove removes the parameter
-func (r *Run) Underline(value stypes.Underline) *Run {
+func (r *Run) Underline(value wml.Underline) *Run {
 	r.getProp().SetUnderline(value)
 	return r
 }
@@ -187,31 +186,31 @@ func (r *Run) Style(value string) *Run {
 
 // VerticalAlign sets the vertical alignment for the run text.
 //
-// Parameter: A value from the stypes.VerticalAlignRun type indicating the desired vertical alignment. One of:
+// Parameter: A value from the wml.VerticalAlignRun type indicating the desired vertical alignment. One of:
 //
 //		VerticalAlignRunBaseline, VerticalAlignRunSuperscript, VerticalAlignRunSubscript
 //	 VerticalAlignRunRemove removes the parameter
 //
 // Returns: The modified Run instance with the updated vertical alignment.
-func (r *Run) VerticalAlign(value stypes.VerticalAlignRun) *Run {
+func (r *Run) VerticalAlign(value wml.VerticalAlignRun) *Run {
 	r.getProp().SetVerticalAlign(value)
 	return r
 }
 
-// Add a break element of `stypes.BreakType` to this run.
-func (r *Run) AddBreak(breakType *stypes.BreakType) {
-	// clear := stypes.BreakClearNone
+// Add a break element of `wml.BreakType` to this run.
+func (r *Run) AddBreak(breakType *wml.BreakType) {
+	// clear := wml.BreakClearNone
 	// switch breakType{
-	// case stypes.BreakType:
+	// case wml.BreakType:
 
 	// }
-	br := ctypes.Break{}
+	br := wml.Break{}
 
 	if breakType != nil {
 		br.BreakType = breakType
 	}
 
-	r.ct.Children = append(r.ct.Children, ctypes.RunChild{
+	r.ct.Children = append(r.ct.Children, wml.RunChild{
 		Break: &br,
 	})
 }

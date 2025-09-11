@@ -1,8 +1,7 @@
 package docx
 
 import (
-	"github.com/pduveau/godocx/wml/ctypes"
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 // FreeParagraph represents a paragraph in a DOCX document.
@@ -11,7 +10,7 @@ type FreeParagraph struct {
 }
 
 // GetCT returns a pointer to the underlying Paragraph Complex Type.
-func (p *FreeParagraph) GetCT() *ctypes.Paragraph {
+func (p *FreeParagraph) GetCT() *wml.Paragraph {
 	return p._paragraph.GetCT()
 }
 
@@ -58,7 +57,7 @@ func NewFreeParagraph() *FreeParagraph {
 @param before: Spacing Above Paragraph in twips
 @param after: Spacing Below Paragraph in twips
 */
-func (p *FreeParagraph) Spacing(before, after int64, line int, lineRule stypes.LineSpacingRule) *FreeParagraph {
+func (p *FreeParagraph) Spacing(before, after int64, line int, lineRule wml.LineSpacingRule) *FreeParagraph {
 	p._paragraph.Spacing(before, after, line, lineRule)
 	return p
 }
@@ -80,14 +79,14 @@ func (p *FreeParagraph) Style(value string) *FreeParagraph {
 // Justification sets the paragraph justification type.
 //
 // Parameters:
-//   - value: A value of type stypes.Justification representing the justification type.
+//   - value: A value of type wml.Justification representing the justification type.
 //     It can be one of the Justification type values defined in the stypes package.
 //
 // Example:
 //
 //	p1 := document.AddParagraph("Example justified para")
-//	p1.Justification(stypes.JustificationCenter) // Center justification
-func (p *FreeParagraph) Justification(value stypes.Justification) *FreeParagraph {
+//	p1.Justification(wml.JustificationCenter) // Center justification
+func (p *FreeParagraph) Justification(value wml.Justification) *FreeParagraph {
 	p._paragraph.Justification(value)
 	return p
 }
@@ -119,18 +118,18 @@ func (p *FreeParagraph) Numbering(id int, level int) *FreeParagraph {
 // which affects how exactly the paragraph is going to be indented.
 //
 // Parameters:
-//   - indentProp: A ctypes.Indent instance pointer representing exact indentation
+//   - indentProp: A wml.Indent instance pointer representing exact indentation
 //     measurements to use.
 //
 // Example:
 //
 //	var size360 int = 360
 //	var sizeu420 uint64 = 420
-//	indent360 := ctypes.Indent{Left: &size360, Hanging: &sizeu420}
+//	indent360 := wml.Indent{Left: &size360, Hanging: &sizeu420}
 //
 //	p1 := document.AddParagraph("Example indented para")
 //	p1.Indent(&indent360)
-func (p *FreeParagraph) Indent(indentProp *ctypes.Indent) *FreeParagraph {
+func (p *FreeParagraph) Indent(indentProp *wml.Indent) *FreeParagraph {
 	p._paragraph.Indent(indentProp)
 	return p
 }
@@ -213,9 +212,9 @@ func (p *FreeParagraph) AddRun() *Run {
 // GetStyle retrieves the style information applied to the FreeParagraph.
 //
 // Returns:
-//   - *ctypes.Style: The style information of the FreeParagraph.
+//   - *wml.Style: The style information of the FreeParagraph.
 //   - error: An error if the style information is not found.
-func (p *FreeParagraph) GetStyle() (*ctypes.Style, error) {
+func (p *FreeParagraph) GetStyle() (*wml.Style, error) {
 	return p._paragraph.GetStyle()
 }
 

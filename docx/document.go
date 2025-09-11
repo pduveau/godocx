@@ -4,7 +4,7 @@ import (
 	"encoding/xml"
 	"regexp"
 
-	"github.com/pduveau/godocx/wml/stypes"
+	"github.com/pduveau/godocx/wml"
 )
 
 var docAttrsOrder = []string{
@@ -150,7 +150,7 @@ func (d *Document) UnmarshalXML(decoder *xml.Decoder, start xml.StartElement) (e
 //	para := document.AddPageBreak()
 func (rd *RootDoc) AddPageBreak() *Paragraph {
 	p := rd.AddParagraph()
-	b := stypes.BreakTypePage
+	b := wml.BreakTypePage
 	p.AddRun().AddBreak(&b)
 
 	return p
