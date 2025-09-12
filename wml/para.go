@@ -152,6 +152,7 @@ func (p *Paragraph) addText(text string) *Run {
 		Text: t,
 	})
 	run := &Run{
+		Property: &RunProperty{},
 		Children: runChildren,
 	}
 

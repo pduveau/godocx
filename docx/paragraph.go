@@ -38,9 +38,9 @@ func newParagraph(root *RootDoc) *Paragraph {
 }
 
 // GetCT returns a pointer to the underlying Paragraph Complex Type.
-func (p *Paragraph) GetCT() *wml.Paragraph {
-	return &p.ct
-}
+//func (p *Paragraph) GetCT() *wml.Paragraph {
+//	return &p.ct
+//}
 
 // AddParagraph adds a new paragraph with the specified text to the document.
 // It returns the created Paragraph instance.
@@ -72,11 +72,11 @@ func (rd *RootDoc) AddParagraph() *Paragraph {
 	return p
 }
 
-// Appends a new text to the Paragraph.
+// Appends a new text (run) to the Paragraph.
 // Example:
 //
 //	paragraph := AddParagraph()
-//	modifiedParagraph := paragraph.AddText("Hello, World!")
+//	run := paragraph.AddText("Hello, World!")
 //
 // Parameters:
 //   - text: A string representing the text to be added to the Paragraph.
@@ -91,21 +91,32 @@ func (p *Paragraph) AddText(text string) *Run {
 		Text: t,
 	})
 	run := &wml.Run{
+		Property: &wml.RunProperty{},
 		Children: runChildren,
 	}
 
 	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Run: run})
 
-	return newRun(p.root, run)
+	return &Run{ct: run}
 }
 
+// Appends a new run to the Paragraph.
+// Example:
+//
+//	paragraph := AddParagraph()
+//	run := paragraph.AddRun()
+//
+// Returns:
+//   - *Run: The newly created Run instance added to the Paragraph.
 func (p *Paragraph) AddRun() *Run {
 
-	run := &wml.Run{}
+	run := &wml.Run{
+		Property: &wml.RunProperty{},
+	}
 
 	p.ct.Children = append(p.ct.Children, wml.ParagraphChild{Run: run})
 
-	return newRun(p.root, run)
+	return &Run{ct: run}
 }
 
 // GetStyle retrieves the style information applied to the Paragraph.
@@ -152,7 +163,7 @@ func (p *Paragraph) AddLink(text string, link string) *Hyperlink {
 	return newHyperlink(p.root, hyperLink)
 }
 
-// AddDrawing adds a new drawing (image) to the Paragraph.
+// addDrawing adds a new drawing (image) to the Paragraph.
 //
 // Parameters:
 //   - rID: The relationship ID of the image in the document.
@@ -211,7 +222,7 @@ func fileToByte(fileName string) ([]byte, error) {
 	return fileBytes, err
 }
 
-// Spacing set the paragraph Spacing
+// AddPicture adds a picture to the paragraph
 //
 // Parameters:
 // - path: path to the file to add

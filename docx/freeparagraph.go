@@ -10,9 +10,9 @@ type FreeParagraph struct {
 }
 
 // GetCT returns a pointer to the underlying Paragraph Complex Type.
-func (p *FreeParagraph) GetCT() *wml.Paragraph {
-	return p._paragraph.GetCT()
-}
+//func (p *FreeParagraph) GetCT() *wml.Paragraph {
+//	return p._paragraph.GetCT()
+//}
 
 // NewFreeParagraphText Create a free paragraph with the specified text.
 // It returns the created FreeParagraph instance.

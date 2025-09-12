@@ -26,7 +26,7 @@ type CoreProperties struct {
 	Keywords       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties keywords,omitempty"`
 	Description    string        `xml:"http://purl.org/dc/elements/1.1/ description,omitempty"`
 	LastModifiedBy string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties lastModifiedBy,omitempty"`
-	Revision       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties revision,omitempty,omitempty"`
+	Revision       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties revision,omitempty"`
 	Created        decodeDcTerms `xml:"http://purl.org/dc/terms/ created,omitempty"`
 	Modified       decodeDcTerms `xml:"http://purl.org/dc/terms/ modified,omitempty"`
 	Category       string        `xml:"http://schemas.openxmlformats.org/package/2006/metadata/core-properties category,omitempty"`
@@ -122,68 +122,6 @@ func (cp CoreProperties) MarshalXML(e *xml.Encoder, start xml.StartElement) (err
 	}
 	return e.EncodeToken(xml.EndElement{Name: start.Name})
 }
-
-// ExtendedProperties represents extended properties of a document, such as application details and statistics.
-// It is used to store additional metadata information about the document.
-// type ExtendedProperties struct {
-// 	Application       string
-// 	ScaleCrop         bool
-// 	DocSecurity       int
-// 	Company           string
-// 	LinksUpToDate     bool
-// 	HyperlinksChanged bool
-// 	AppVersion        string
-// }
-
-// ctExtendedProperties is the structure used for encoding extended properties data to XML.
-// type ctExtendedProperties struct {
-// 	filename             string
-// 	XMLName              xml.Name       `xml:"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties Properties"`
-// 	VT                   string         `xml:"xmlns:vt,attr"`
-// 	Template             *string        `xml:"Template,omitempty"`
-// 	TotalTime            *int           `xml:"TotalTime,omitempty"`
-// 	Pages                *int           `xml:"Pages,omitempty"`
-// 	Words                *int           `xml:"Words,omitempty"`
-// 	Characters           *int           `xml:"Characters,omitempty"`
-// 	Application          *string        `xml:"Application,omitempty"`
-// 	DocSecurity          *int           `xml:"DocSecurity,omitempty"`
-// 	Lines                *int           `xml:"Lines,omitempty"`
-// 	Paragraphs           *int           `xml:"Paragraphs,omitempty"`
-// 	ScaleCrop            *bool          `xml:"ScaleCrop,omitempty"`
-// 	HeadingPairs         *HeadingPairs  `xml:"HeadingPairs,omitempty"`
-// 	TitlesOfParts        *TitlesOfParts `xml:"TitlesOfParts,omitempty"`
-// 	Manager              *string        `xml:"Manager,omitempty"`
-// 	Company              *string        `xml:"Company,omitempty"`
-// 	LinksUpToDate        *bool          `xml:"LinksUpToDate,omitempty"`
-// 	CharactersWithSpaces *int           `xml:"CharactersWithSpaces,omitempty"`
-// 	SharedDoc            *bool          `xml:"SharedDoc,omitempty"`
-// 	HyperlinkBase        *string        `xml:"HyperlinkBase,omitempty"`
-// 	HyperlinksChanged    *bool          `xml:"HyperlinksChanged,omitempty"`
-// 	AppVersion           *string        `xml:"AppVersion,omitempty"`
-// }
-
-// HeadingPairs represents a set of heading pairs used in extended properties.
-// type HeadingPairs struct {
-// 	Vector Vector `xml:"HeadingPairs"`
-// }
-
-// TitlesOfParts represents a set of titles of parts used in extended properties.
-// type TitlesOfParts struct {
-// 	Vector Vector `xml:"TitlesOfParts"`
-// }
-
-// Vector represents a vector structure used in extended properties.
-// type Vector struct {
-// 	Size     int       `xml:"size,attr"`
-// 	BaseType string    `xml:"baseType,attr"`
-// 	Variant  []Variant `xml:"variant,omitempty"`
-// }
-
-// Variant represents a variant structure used in extended properties.
-// type Variant struct {
-// 	LPStr string `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes lpstr,omitempty"`
-// 	I4    int    `xml:"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes i4,omitempty"`
-// }
 
 // LoadDocProps decodes the provided XML data and returns a CoreProperties instance.
 // It is used to load core properties from the document file.

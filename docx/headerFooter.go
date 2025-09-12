@@ -58,7 +58,7 @@ func (h *HeaderFooter) AddParagraph() *Paragraph {
 
 // AddEmptyParagraph adds a table to the header/footer
 func (h *HeaderFooter) AddTable() *Table {
-	t := NewTable(h.root)
+	t := h.root.AddTable()
 	h.children = append(h.children, DocumentChild{Table: t})
 	return t
 }

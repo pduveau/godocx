@@ -170,6 +170,7 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 					Children: []ParagraphChild{
 						{
 							Run: &Run{
+								Property: &RunProperty{},
 								Children: []RunChild{
 									{
 										Text: &Text{Text: title},
@@ -184,6 +185,7 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 					Children: []ParagraphChild{
 						{
 							Run: &Run{
+								Property: &RunProperty{},
 								Children: []RunChild{
 									{
 										FldChar: &FldChar{FldCharType: "begin"},
@@ -193,6 +195,7 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 						},
 						{
 							Run: &Run{
+								Property: &RunProperty{},
 								Children: []RunChild{
 									{
 										InstrText: RawTextFromString(tocdef),
@@ -202,6 +205,7 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 						},
 						{
 							Run: &Run{
+								Property: &RunProperty{},
 								Children: []RunChild{
 									{
 										FldChar: &FldChar{FldCharType: "separate"},
@@ -241,9 +245,7 @@ func NewTableOfContents(title, style, font, help string, fontsz uint64, maxLevel
 		},
 	}
 	if style != "" {
-		sdt.SdtContent.P[0].Children[0].Run.Property = &RunProperty{
-			Style_v: NewCTString(style),
-		}
+		sdt.SdtContent.P[0].Children[0].Run.Property.Style_v = NewCTString(style)
 	}
 
 	return &sdt

@@ -53,7 +53,7 @@ func (rd *RootDoc) AddTableOfItems(itemSelector, styleName string) {
 	rd.AddOrReplaceStyle(paraStyle)
 
 	p := rd.AddParagraph().Style(styleID).AddTab(wml.CustTabStopRight, 9736, wml.CustLeadCharDot)
-	p.GetCT().Property.RunProperty = &wml.RunProperty{NoGrammar_v: &wml.OnOff{}}
+	p.ct.Property.RunProperty = &wml.RunProperty{NoGrammar_v: &wml.OnOff{}}
 	r := p.AddRun()
 	r.ct.Children = append(r.ct.Children, wml.RunChild{
 		FldChar: &wml.FldChar{FldCharType: wml.FieldCharTypeBegin},

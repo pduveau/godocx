@@ -12,7 +12,7 @@ func assertParaText(t *testing.T, para *docx.Paragraph, expected string) {
 	t.Helper()
 
 	assert.NotNil(t, para)
-	ct := para.GetCT()
+	ct := para.GetCTTest()
 	assert.NotNil(t, ct)
 	assert.GreaterOrEqual(t, len(ct.Children), 1)
 	run := ct.Children[0].Run

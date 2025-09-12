@@ -167,6 +167,8 @@ func (r *Run) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err error) {
 		}
 	}
 
+	r.Property = &RunProperty{}
+
 loop:
 	for {
 		currentToken, err := d.Token()
@@ -220,7 +222,6 @@ loop:
 
 			switch elem.Name.Local {
 			case "rPr":
-				r.Property = &RunProperty{}
 				if err = d.DecodeElement(r.Property, &elem); err != nil {
 					return err
 				}

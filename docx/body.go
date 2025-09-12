@@ -89,7 +89,7 @@ func (body *Body) UnmarshalXML(d *xml.Decoder, start xml.StartElement) (err erro
 				}
 				body.Children = append(body.Children, DocumentChild{Para: para})
 			case "tbl":
-				tbl := NewTable(body.root)
+				tbl := body.root.AddTable()
 				if err := tbl.unmarshalXML(d, elem); err != nil {
 					return err
 				}
